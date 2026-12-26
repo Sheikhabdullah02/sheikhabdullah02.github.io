@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react'
+import { profile } from '../content'
+
+type Data = {
+  updated: string; total: number; repoCount: number
+  days: { week: number; day: number; date: string; count: number; level: number }[]
+  languages: { name: string; share: number }[]
+  published: string[]
+  repos: { name: string; description: string | null; url: string; stars: number; language: string | null }[]
+}
+const plural = (n: number, word: string) => `${n.toLocaleString('en')} ${n === 1 ? word : word + 's'}`
+const months = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
+
+function Calendar({ days, total }: Data) {
+  const starts = days.filter((d) => d.date.endsWith('-01') && d.week < 51)
+  return (
+    <svg className="calendar" viewBox="0 0 742 118" role="img" aria-label={`Contribution calendar: ${plural(total, 'contribution')} in the last year`}>
+      {starts.map((d) => <text key={d.date} x={d.week * 14} y="10">{months.format(new Date(d.date))}</text>)}
+      {days.map((d) => <rect key={d.date} x={d.week * 14} y={20 + d.day * 14} width="11" height="11" rx="2.500" data-level={d.level}><title>{`${plural(d.count, 'contribution')} on ${d.date}`}</title></rect>)}
+    </svg>
+  )
+}
+
+export function GitHub({ onData }: { onData: (levels: number[], published: string[]) => void }) {
+  const [data, setData] = useState<Data | null>(null)
+
+  useEffect(() => {
+    fetch('./github.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: Data | null) => {
+        if (!d) return
+        setData(d)
+        const levels: number[] = []
+        for (const day of d.days) levels[day.week * 7 + day.day] = day.level
+        onData(levels, d.published)
+      })
+      .catch(() => {}) // Offline or blocked: the empty state below already explains what to do.
+  }, [onData])
+
+  return (
+    <section id="github">
+      <h2>{data ? `${plural(data.total, 'contribution')} in the last year` : 'On GitHub'}</h2>
+      {data ? <>
+        <Calendar {...data} />
+        <div className="split">
+          <div>
+            <h3>{data.repos.length ? 'Recent public repositories' : 'No public repositories yet'}</h3>
+            <ul className="repos">
+              {data.repos.map((r) => (
+                <li key={r.name}>
+                  <a href={r.url}>{r.name}</a>
+                  <p>{r.description ?? 'No description yet.'}</p>
+                  <small>{[r.language, r.stars > 0 && plural(r.stars, 'star')].filter(Boolean).join(', ')}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {data.languages.length > 0 && <div>
+            <h3>Languages in public code</h3>
+            <ul className="languages">
+              {data.languages.map((l) => <li key={l.name}><span>{l.name}</span><span>{Math.round(l.share * 100) || '<1'}%</span><i style={{ width: `${l.share * 100}%` }} /></li>)}
+            </ul>
+          </div>}
+        </div>
+        <p className="updated">Updated from GitHub on {data.updated}. <a href={profile.github}>Open my profile</a></p>
+      </> : <>
+        <p className="lead">Activity isn't available in this copy of the site. My profile has the live version.</p>
+        <a className="button" href={profile.github}>Open my GitHub profile</a>
+      </>}
+    </section>
+  )
+}

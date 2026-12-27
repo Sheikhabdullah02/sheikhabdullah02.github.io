@@ -12,8 +12,8 @@ const replies: Record<Rhythm, string> = {
   flat: 'Flat. Check the sensor.',
 }
 
-export function Terminal({ rhythm, onRhythm }: { rhythm: Rhythm; onRhythm: (r: Rhythm) => void }) {
-  const [lines, setLines] = useState<Line[]>([{ output: 'Change the signal behind this page, or type help.' }])
+export function Terminal({ onRhythm }: { onRhythm: (r: Rhythm) => void }) {
+  const [lines, setLines] = useState<Line[]>([{ output: 'This box moves you around the page and changes the drawing above. It runs nothing else. Type help for the list.' }])
   const [value, setValue] = useState('')
   const log = useRef<HTMLDivElement>(null)
 
@@ -33,7 +33,7 @@ export function Terminal({ rhythm, onRhythm }: { rhythm: Rhythm; onRhythm: (r: R
     } else if (command === 'whoami') {
       output = `${profile.name}, ${profile.title}. I work in: ${Object.values(areas).map((a) => a.name).join(', ')}.`
     } else if (command === 'skills') {
-      output = channels.map((c) => `${c.name}: ${c.tools.join(', ')}`).join('\n')
+      output = channels.map((c) => `${c.name}: ${[...c.core, ...c.used].join(', ')}`).join('\n')
     } else if (command === 'work') {
       output = Object.entries(areas).map(([k, a]) => `${a.name}: ${projects.filter((p) => p.area === k).map((p) => p.title).join(', ')}`).join('\n')
     } else if (sections.some((s) => s.id === command)) {
@@ -54,9 +54,6 @@ export function Terminal({ rhythm, onRhythm }: { rhythm: Rhythm; onRhythm: (r: R
         <label htmlFor="cmd">Command</label>
         <input id="cmd" value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="help" />
       </form>
-      <div className="presets">
-        {(Object.keys(rhythms) as Rhythm[]).map((r) => <button key={r} aria-pressed={rhythm === r} onClick={() => run(r)}>{r}</button>)}
-      </div>
     </div>
   )
 }

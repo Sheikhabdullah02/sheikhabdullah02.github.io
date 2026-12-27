@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sheikhabdullah-dev.github.io/sitemap.xml

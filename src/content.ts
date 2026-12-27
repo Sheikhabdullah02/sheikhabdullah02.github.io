@@ -1,17 +1,21 @@
 // Every fact on the site lives here. Empty links are not rendered.
 export const profile = {
   name: 'Sheikh Abdullah',
-  title: 'AI and cybersecurity developer',
+  title: 'software engineer and AI/ML developer',
   login: 'sheikhabdullah-dev',
   github: 'https://github.com/sheikhabdullah-dev',
   linkedin: 'https://www.linkedin.com/in/sheikh-abdullah-4587b1247',
   email: 'sheikhabdullah098760@gmail.com',
+  // PLACEHOLDER: put the file at public/cv.pdf and set this to './cv.pdf'. The Download CV button then appears.
+  cv: '',
 }
 
 export const sections = [
   { id: 'about', label: 'About' },
-  { id: 'tools', label: 'Tools' },
+  { id: 'tools', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'research', label: 'Research' },
   { id: 'github', label: 'GitHub' },
   { id: 'contact', label: 'Contact' },
 ] as const
@@ -27,22 +31,38 @@ export const areas = {
 }
 export type Area = keyof typeof areas
 
-export const path: { verb: string; text: string; areas: Area[] }[] = [
-  { verb: 'Learn', text: 'Models that find the pattern, tested on data they have never seen.', areas: ['ai', 'vision'] },
-  { verb: 'Protect', text: 'Tools that spot attacks, examine files and keep networks apart.', areas: ['security', 'networks'] },
-  { verb: 'Measure', text: 'Signals, circuits and machines, simulated before they are built.', areas: ['matlab'] },
-  { verb: 'Build', text: 'Apps and dashboards that people can open and use.', areas: ['apps', 'data'] },
+export const pillars: { name: string; text: string; detail: string; areas: Area[] }[] = [
+  { name: 'Intelligent Systems', text: 'I train models and build assistants, then test them on examples they have never seen. An assistant has to show where its answer came from.', detail: 'Machine learning, deep learning and computer vision. Now exploring language models that run on my own computer.', areas: ['ai', 'vision'] },
+  { name: 'Software & Systems Engineering', text: 'I build the whole thing, from the database to the screen, and the networks and devices under it.', detail: 'Web apps, automation, cloud and network design, connected sensors and simulation.', areas: ['apps', 'networks', 'matlab'] },
+  { name: 'Data & Applied Research', text: 'I start with a question, clean the data, and report the answer even when it is “no difference”.', detail: 'Data analytics, EEG signal processing, biomedical computing and cybersecurity.', areas: ['data', 'security'] },
 ]
 
-export const channels = [
-  { name: 'Programming languages', tools: ['Python', 'C++', 'C#', 'SQL', 'MATLAB', 'Java', 'JavaScript', 'TypeScript', 'PHP'] },
-  { name: 'Data and AI', tools: ['Machine learning', 'scikit-learn', 'XGBoost', 'TensorFlow', 'pandas', 'Llama 3', 'Gemini', 'PySpark', 'Tableau', 'PostgreSQL', 'Excel'] },
-  { name: 'Cloud and infrastructure', tools: ['Linux', 'Docker', 'Azure', 'Railway'] },
-  { name: 'Security and networks', tools: ['Cisco Packet Tracer', 'Snort', 'Kali Linux', 'Hydra', 'SQLMap', 'nftables'] },
-  { name: 'IoT and circuits', tools: ['Arduino', 'ESP32', 'Simulink', 'EEGLAB', 'Ansys HFSS', 'Multisim'] },
-  { name: 'Development tools', tools: ['React', 'Node.js', 'Laravel', 'MySQL', 'Git', 'GitHub'] },
-  { name: 'Project management', tools: ['Jira', 'Trello', 'MS Project'] },
-] as { name: string; tools: string[] }[]
+/** `does` is practical experience, `core` the main technologies, `used` the familiar ones. */
+export const channels: { name: string; does: string[]; core: string[]; used: string[]; exploring?: string }[] = [
+  { name: 'AI and machine learning', does: ['Training and testing classifiers', 'Computer vision and transfer learning', 'Assistants that cite their sources'], core: ['Python', 'PyTorch', 'scikit-learn'], used: ['TensorFlow', 'XGBoost', 'Llama 3', 'Gemini'], exploring: 'Running Qwen models locally with Ollama' },
+  { name: 'Data science and analytics', does: ['Cleaning messy data', 'Statistical testing', 'Dashboards and reports'], core: ['Python', 'SQL', 'pandas'], used: ['PySpark', 'PostgreSQL', 'Tableau', 'Excel'] },
+  { name: 'Cybersecurity and networks', does: ['Attack detection', 'Web app testing and repair', 'File and log forensics', 'Threat modelling'], core: ['Python', 'Linux', 'Cisco Packet Tracer'], used: ['Snort', 'Kali Linux', 'Hydra', 'SQLMap', 'nftables'] },
+  { name: 'Software engineering', does: ['Web apps from database to screen', 'Database design', 'Automated tests'], core: ['Python', 'JavaScript', 'TypeScript', 'SQL'], used: ['C++', 'C#', 'Java', 'PHP', 'React', 'Node.js', 'Laravel', 'three.js', 'MySQL'] },
+  { name: 'Biomedical signal processing', does: ['Filtering EEG recordings', 'Frequency-band analysis', 'Comparing groups of patients'], core: ['MATLAB', 'EEGLAB'], used: ['Muse 2 EEG headset'] },
+  { name: 'Tools and technologies', does: ['Version control', 'Circuits and simulation', 'Project coordination'], core: ['Git', 'GitHub'], used: ['Docker', 'Azure', 'Railway', 'Arduino', 'ESP32', 'Simulink', 'Ansys HFSS', 'Multisim', 'Jira', 'Trello', 'MS Project'] },
+]
+
+type Link = { text: string; href: string }
+export const experience: { name: string; role: string; kind: string; text: string; links?: Link[] }[] = [
+  { kind: 'Internship', name: 'PIA Engineering & Maintenance', role: 'Engineering intern', text: 'I spent time in Base Maintenance and the Digital Systems shops, and saw how cockpit equipment is looked after.' },
+  { kind: 'Internship', name: 'CodeAlpha', role: 'Data science intern', text: 'I built Rotten Food Detection, a PyTorch image classifier that uses transfer learning to tell acceptable food from spoiled food, and evaluated the model.' },
+  { kind: 'Website project', name: 'XTREME Systems and Technologies', role: 'Website redesign, live since December 2026', text: 'A security and energy company with 53 products. Visitors can now open the products in 3D and see how they connect.', links: [{ text: 'Visit the website', href: 'https://xs-technologies.com/' }, { text: 'Read the case study', href: `${profile.github}/sheikhabdullah-dev.github.io/tree/main/case-studies/xtreme` }] },
+  { kind: 'Website project', name: 'Academia Assistance', role: 'Website, live', text: 'A study support service, with learning guides, a contact form and a calculator that estimates the cost.', links: [{ text: 'Visit the website', href: 'https://academiaassistance.com/' }] },
+]
+
+export const education = { name: 'Computer Systems Engineering', where: 'UIT University, Karachi', when: 'In progress' }
+
+/** Work with no public code or results yet. Add a score here only when its report can be linked. */
+export const unpublished = [
+  { kind: 'Academic research', title: 'EEG-based dementia classification', text: 'Can a short EEG recording help separate people with dementia from people without it? I recorded with a Muse 2 headset, filtered the signal into frequency bands, compared SVM and KNN classifiers, and stored the data in a database.', limit: 'A research experiment, not a way to diagnose anyone.', stack: 'Python, SVM, KNN, Muse 2, SQL' },
+  { kind: 'Internship project', title: 'Rotten Food Detection', text: 'A convolutional neural network that looks at a photo of food and decides whether it is acceptable or spoiled. It starts from a network already trained on other images, so it needs fewer food photos.', limit: 'It judges a photo, not whether food is safe to eat.', stack: 'Python, PyTorch, CNN, transfer learning' },
+  { kind: 'Prototype', title: 'StudentHubAI', text: 'An experiment in running AI on my own computer instead of in the cloud. Python connects Qwen models, served by Ollama, to small automated tasks.', limit: 'A prototype, not a released product.', stack: 'Python, Ollama, Qwen' },
+]
 
 export type Status = 'Completed' | 'In progress' | 'Research' | 'Prototype'
 
@@ -52,6 +72,8 @@ export type Project = {
   what: string
   status: Status
   summary: string
+  /** Featured projects tell this story. The stack fills in the technologies. */
+  study?: { problem: string; approach: string; result: string; limit: string }
   stack: string[]
   /** Repository name. Linked once the daily build finds it public on GitHub. */
   repo?: string
@@ -76,7 +98,7 @@ export const projects: Project[] = [
     repo: 'socratide',
     summary: 'Answers questions about your notes with a nudge, then a stronger hint, and always names the section it came from. When the notes do not cover something, it says so. Built with AI assistance and checked by 152 tests.',
     stack: ['Python', 'JavaScript'],
-    image: { src: './projects/socratide.webp', screenshot: true, width: 1280, height: 800, alt: 'The tutor answers a question about for loops with a first hint and a link to its source.', caption: 'The tutor giving a first hint' },
+    image: { src: './projects/socratide.webp', screenshot: true, width: 1200, height: 705, alt: 'The tutor answers a question about for loops with its second hint of three and names its source.', caption: 'The tutor giving its second hint' },
   },
   {
     area: 'ai',
@@ -85,8 +107,14 @@ export const projects: Project[] = [
     status: 'Completed',
     repo: 'clausewright',
     summary: 'Answers questions about policy documents, and every sentence points to its clause. On 34 hand-labelled questions, the right clause was in the top three 96% of the time. Built with AI assistance.',
+    study: {
+      problem: 'Long policies hide their answers, and a chatbot can sound sure when it is wrong.',
+      approach: 'It splits policies into numbered clauses, answers only from the best matches, and checks each sentence against the clause it cites.',
+      result: 'The right clause was in the top three for 96% of 34 test questions. 79% of answers were judged correct, and none made a claim without support.',
+      limit: 'It wrongly declined two questions and answered one it should have declined. The sample policies are invented.',
+    },
     stack: ['Python', 'BM25 search', 'Gemini'],
-    image: { src: './projects/clausewright.webp', screenshot: true, width: 1280, height: 800, alt: 'A policy question answered in short sentences, each with a numbered link to its clause.', caption: 'An answer linked to its clauses' },
+    image: { src: './projects/clausewright.webp', screenshot: true, width: 1200, height: 705, alt: 'A policy question answered in short sentences, each with a numbered link to its clause.', caption: 'An answer linked to its clauses' },
   },
   {
     area: 'ai',
@@ -105,6 +133,12 @@ export const projects: Project[] = [
     status: 'Completed',
     repo: 'mirrorbeat',
     summary: 'A popular heart disease file makes a model look 99.5% accurate. The file repeats the same patients: only 302 of its 1,025 rows are different people. Count each patient once and the score drops to 82%.',
+    study: {
+      problem: 'A popular heart disease file makes models look 99.5% accurate.',
+      approach: 'I looked for repeated rows, kept each patient once, and tested six models again.',
+      result: 'Only 302 of the 1,025 rows are different patients. Count each one once and the best score is 82.9%, from the simplest model.',
+      limit: '302 patients is a small group. This is a lesson about data, not a medical tool.',
+    },
     stack: ['Python', 'scikit-learn'],
     image: { src: './projects/mirrorbeat.webp', width: 1200, height: 705, alt: 'Bar chart of six models. Scores near 99% with repeated patients fall to between 73% and 83% when each patient is counted once.' },
   },
@@ -226,6 +260,12 @@ export const projects: Project[] = [
     status: 'Completed',
     repo: 'breachwright',
     summary: 'Two weak web apps are broken into, then repaired, and tests prove the same attack no longer works. In a Kali Linux lab, the repaired sign-in logged 23,116 blocked guesses.',
+    study: {
+      problem: 'Two small web apps trust whatever a visitor types.',
+      approach: 'I broke in by guessing passwords and by SQL injection. Then I repaired both apps and wrote tests that run each attack against both versions.',
+      result: 'The same search now returns nothing. In a Kali Linux lab, the repaired sign-in logged 23,116 blocked guesses.',
+      limit: 'The repairs cover these two attacks only.',
+    },
     stack: ['Python', 'Flask', 'Hydra', 'SQLMap'],
     output: { command: 'search for:  1 OR 1=1', text: 'Weak version\n  1   alice    alice@example.com\n  2   bob      bob@example.com\n  3   charlie  charlie@example.com\n  99  admin    admin@example.com\n\nFixed version\n  no results' },
   },
@@ -246,6 +286,12 @@ export const projects: Project[] = [
     status: 'Completed',
     repo: 'packetarium',
     summary: 'Ten models on public network traffic. They score 99% on familiar attacks, so I tested five again on attacks they had never seen. The best fell to 82%, and the winner changed.',
+    study: {
+      problem: 'Attack detectors often score 99% because the test repeats attacks they already know.',
+      approach: 'I compared ten models on two public datasets, then tested five again on a file with attacks they had never seen.',
+      result: 'The best fell to 82%, and a different model won.',
+      limit: 'None of them is good enough to guard a network alone.',
+    },
     stack: ['Python', 'scikit-learn', 'TensorFlow'],
     image: { src: './projects/packetarium.webp', width: 1200, height: 705, alt: 'Chart of five models. All drop on the official test, and the neural network keeps the most, at 82%.' },
   },
@@ -529,6 +575,12 @@ export const projects: Project[] = [
     folder: 'case-studies/xtreme',
     linkText: 'Read the case study',
     summary: 'The redesigned website of a security and energy company, now live with 109 pages. Scrolling takes its products apart in 3D and follows one cable from a camera to a battery and a fire suppression system.',
+    study: {
+      problem: 'A company with 53 security and energy products, and one website to explain them.',
+      approach: 'Scrolling opens a camera in 3D, follows its cable to a battery and ends at a fire suppression cabinet. Devices without 3D get a still picture.',
+      result: 'Live since December 2026 with 109 pages. All of them open, and all 372 linked files load.',
+      limit: 'Not yet tested on real phones, in Safari or with a screen reader.',
+    },
     stack: ['three.js', 'JavaScript', 'PHP'],
     live: 'https://xs-technologies.com/',
     image: { src: './projects/xtreme.webp', screenshot: true, width: 1200, height: 675, alt: 'A security camera separated into its dome cover, lights, lens, circuit board and base, with a red cable behind it.', caption: 'The camera opened into its parts' },

@@ -1,5 +1,5 @@
-import { areas, channels, path, profile, type Area } from '../content'
-import { inArea } from './Projects'
+import { areas, channels, education, experience, pillars, profile, projects, type Area } from '../content'
+import { inArea, Links } from './Projects'
 
 export function About({ onSelect }: { onSelect: (a: Area) => void }) {
   return (
@@ -7,16 +7,21 @@ export function About({ onSelect }: { onSelect: (a: Area) => void }) {
       <div className="about">
         <h2>I build it, then I try to break it.</h2>
         <div>
-          <p>I'm {profile.name}, an {profile.title} in Karachi, Pakistan. I make assistants that show their sources, tools that catch attacks, networks that keep departments apart, and engineering models that run before anything is built.</p>
-          <p>Every project here says what it found, and what it could not prove. A model that scores 99% often has a mistake in its test, and I would rather find it myself.</p>
+          <p>My foundation is computer systems engineering, so I am comfortable from the circuit up to the screen: sensors and signals, networks, databases and the software that joins them.</p>
+          <p>I have seen engineering where mistakes are expensive, in aircraft maintenance at PIA, and trained image models as a data science intern at CodeAlpha. In between I build things, more than fifty so far.</p>
+          <p>I test them hard too. A model that scores 99% often has a mistake in its test, and I would rather find it myself. That is why the featured projects below state their limits.</p>
+          <p>Next, I want to do more AI engineering, applied machine learning and automation that people can rely on.</p>
         </div>
       </div>
-      <ul className="path">
-        {path.map((step) => (
-          <li key={step.verb}>
-            <h3>{step.verb}</h3>
-            <p>{step.text}</p>
-            <ul>{step.areas.map((a) => <li key={a}><a href="#projects" onClick={() => onSelect(a)}>{areas[a].name}</a><small>{inArea(a).length} projects</small></li>)}</ul>
+      <ul className="pillars">
+        {pillars.map((pillar) => (
+          <li key={pillar.name}>
+            <h3>{pillar.name}</h3>
+            <div>
+              <p>{pillar.text}</p>
+              <p>{pillar.detail}</p>
+            </div>
+            <ul>{pillar.areas.map((a) => <li key={a}><a href="#all-projects" onClick={() => onSelect(a)}>{areas[a].name}</a> <small>{inArea(a).length} projects</small></li>)}</ul>
           </li>
         ))}
       </ul>
@@ -24,27 +29,70 @@ export function About({ onSelect }: { onSelect: (a: Area) => void }) {
   )
 }
 
-// A small trace per channel: more cycles further down, like the bands in the background.
-const wave = (cycles: number) =>
-  'M' + Array.from({ length: 201 }, (_, i) => {
-    const u = i / 200
-    return `${i * 2} ${(20 - 15 * Math.sin(u * Math.PI) * Math.sin(u * Math.PI * 2 * cycles)).toFixed(1)}`
-  }).join('L')
-
-export function Tools({ selected, onSelect }: { selected: number; onSelect: (i: number) => void }) {
+export function Skills() {
   return (
-    <section id="tools">
-      <h2>Tools I work with</h2>
-      <p className="lead">Each group is one channel of the signal. Choose one to bring it forward.</p>
-      <ul className="channels">
-        {channels.map((c, i) => (
-          <li key={c.name} data-on={i === selected || undefined} onPointerEnter={(e) => e.pointerType === 'mouse' && onSelect(i)}>
-            <button aria-pressed={i === selected} onClick={() => onSelect(i)}>{c.name}</button>
-            <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d={wave(2 + i * 2.5)} /></svg>
-            <p>{c.tools.map((t) => <span key={t}>{t}</span>)}</p>
+    <section id="tools" className="alt">
+      <h2>What I do, and what I use</h2>
+      <ul className="skills">
+        {channels.map((c) => (
+          <li key={c.name}>
+            <h3>{c.name}</h3>
+            <ul>{c.does.map((t) => <li key={t}>{t}</li>)}</ul>
+            <div>
+              <p className="core">{c.core.join(', ')}</p>
+              <p>Also used: {c.used.join(', ')}</p>
+              {c.exploring && <p>Exploring: {c.exploring}</p>}
+            </div>
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+export function Experience() {
+  return (
+    <section id="experience" className="alt">
+      <div className="career">
+        <h2>Experience</h2>
+        <ol>
+          {experience.map((e) => (
+            <li key={e.name}>
+              <p className="when">{e.kind}</p>
+              <div>
+                <h3>{e.name}</h3>
+                <p className="what">{e.role}</p>
+                <p>{e.text}</p>
+                {e.links && <p className="go">{e.links.map((l) => <a key={l.href} href={l.href} aria-label={`${l.text}: ${e.name}`}>{l.text}</a>)}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h2 id="education">Education</h2>
+        <ol>
+          <li><p className="when">{education.when}</p><div><h3>{education.name}</h3><p className="what">{education.where}</p></div></li>
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+export function Research({ published }: { published: string[] | null }) {
+  return (
+    <section id="research">
+      <h2>Research, in the open</h2>
+      <p className="lead">Neither study gave a clean win, and both say so. The code and results are public, so anyone can check them.</p>
+      <div className="papers">
+        {projects.filter((p) => p.status === 'Research').map((p) => (
+          <article key={p.title}>
+            <h3>{p.title}</h3>
+            <p className="what">{p.what}</p>
+            <p>{p.summary}</p>
+            <p className="stack">{p.stack.join(', ')}</p>
+            <Links p={p} published={published} />
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
@@ -62,7 +110,7 @@ export function Contact() {
     { label: 'GitHub', text: `@${profile.login}`, href: profile.github },
   ].filter((l) => l.href)
   return (
-    <section id="contact">
+    <section id="contact" className="dark">
       <h2>Have something to build, test or protect?</h2>
       <p className="lead">Tell me what it should do and what worries you about it. These are good places to start.</p>
       <ul className="asks">

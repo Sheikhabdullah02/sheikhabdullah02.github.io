@@ -44,12 +44,12 @@ export function signalSvg({ days, total }) {
   const font = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"'
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 200" role="img" aria-label="${label}, drawn as a signal trace">
 <style>.p{stroke-dasharray:60 2000;animation:p 7s linear infinite}@keyframes p{from{stroke-dashoffset:60}to{stroke-dashoffset:-2000}}@media(prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}</style>
-<defs><linearGradient id="g"><stop stop-color="#4c8dff"/><stop offset="1" stop-color="#2ce5d0"/></linearGradient></defs>
-<rect width="${W}" height="200" rx="14" fill="#050b16"/>
+<defs><linearGradient id="g"><stop stop-color="#a88b62"/><stop offset="1" stop-color="#252525"/></linearGradient></defs>
+<rect width="${W}" height="200" fill="#f5f1e9"/>
 <path d="${line}L${W - 30} ${base}L${x0} ${base}Z" fill="url(#g)" opacity=".12"/>
 <path d="${line}" fill="none" stroke="url(#g)" stroke-width="1.6" stroke-linejoin="round"/>
-<path class="p" d="${line}" fill="none" stroke="#e8f6fa" stroke-width="2.6" stroke-linecap="round" pathLength="2000"/>
-<text x="30" y="180" ${font} font-size="17" fill="#e8f2f7">${label}</text>
+<path class="p" d="${line}" fill="none" stroke="#a88b62" stroke-width="2.6" stroke-linecap="round" pathLength="2000"/>
+<text x="30" y="180" ${font} font-size="17" fill="#252525">${label}</text>
 </svg>
 `
 }

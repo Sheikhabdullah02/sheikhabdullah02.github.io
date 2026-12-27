@@ -1,5 +1,5 @@
 {
-  "name": "abdullah-sheikh-portfolio",
+  "name": "sheikh-abdullah-portfolio",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,8 +12,9 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@fontsource-variable/martian-mono": "^6.0.0",
-    "@fontsource-variable/mona-sans": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/martian-mono": "^6.0.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

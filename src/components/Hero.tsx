@@ -1,14 +1,29 @@
-import { useRef, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { profile } from '../content'
-import type { Rhythm } from '../field'
+import { createField, rhythms, type Field, type Rhythm } from '../field'
 import { Terminal } from './Terminal'
 
-type Props = { rhythm: Rhythm; onRhythm: (r: Rhythm) => void; paused: boolean; onPause: (p: boolean) => void; onTurn: (yaw: number) => void }
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function Hero({ rhythm, onRhythm, paused, onPause, onTurn }: Props) {
+export function Hero() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const field = useRef<Field>(null)
   const drag = useRef({ x: 0, yaw: 0, on: false })
+  const [rhythm, setRhythm] = useState<Rhythm>('raw')
+  const [paused, setPaused] = useState(reducedMotion)
+  const [drawable, setDrawable] = useState(true)
+
+  useEffect(() => {
+    field.current = createField(canvas.current!, () => setPaused(true))
+    setDrawable(field.current !== null)
+    return () => field.current?.destroy()
+  }, [])
+  useEffect(() => { field.current?.set({ rhythm }) }, [rhythm])
+  useEffect(() => { field.current?.set({ paused }) }, [paused])
+
+  const choose = (r: Rhythm) => { setRhythm(r); if (!reducedMotion()) setPaused(false) }
+
   const down = (e: PointerEvent<HTMLElement>) => {
-    if ((e.target as Element).closest('a, button, input, .terminal, h1, p')) return
     drag.current = { ...drag.current, x: e.clientX, on: true }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -18,27 +33,35 @@ export function Hero({ rhythm, onRhythm, paused, onPause, onTurn }: Props) {
     // Beyond about 0.5 radians the rows stop hiding each other correctly.
     d.yaw = Math.max(-0.5, Math.min(0.5, d.yaw + (e.clientX - d.x) / 700))
     d.x = e.clientX
-    onTurn(d.yaw)
+    field.current?.set({ yaw: d.yaw })
   }
   const up = () => { drag.current.on = false }
 
   return (
-    <section id="top" className="hero" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-      <h1 aria-label={profile.name}>
-        {profile.name.split(' ').map((word) => <span key={word} aria-hidden="true">{word}</span>)}
-      </h1>
+    <section id="top" className="hero">
+      <h1><span>Building Software. </span><span>Developing Intelligent Systems. </span><span>Solving <span className="whole">Real-World</span> Problems.</span></h1>
       <div className="intro">
-        <p>{profile.title} in Karachi, Pakistan. I build smart tools, defend systems, and check whether the results hold up.</p>
+        <p>I'm <strong>{profile.name}, a {profile.title}</strong> in Karachi, Pakistan. My work spans machine learning, computer vision, EEG signals, data science and secure systems. I like hard technical problems, and turning ideas into things that work.</p>
         <div className="actions">
-          <a className="button primary" href="#projects">See projects</a>
+          <a className="button primary" href="#projects">View my projects</a>
+          {profile.cv && <a className="button" href={profile.cv} download>Download CV</a>}
           <a className="button" href={profile.github}>GitHub profile</a>
+          <a className="button" href={profile.linkedin}>LinkedIn</a>
         </div>
       </div>
-      <Terminal rhythm={rhythm} onRhythm={onRhythm} />
-      <div className="hero-foot">
-        <a href="#about" className="scroll">Scroll to follow the signal</a>
-        <button className="quiet" onClick={() => onPause(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
-      </div>
+      <figure className="signal" hidden={!drawable}>
+        <canvas ref={canvas} role="img" aria-label="Rows of moving signal traces, drawn like hills in ink with a few in bronze." onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+        <figcaption>
+          <div className="rhythms" role="group" aria-label="Signal shape">
+            {(Object.keys(rhythms) as Rhythm[]).map((r) => <button key={r} aria-pressed={rhythm === r} onClick={() => choose(r)}>{r}</button>)}
+          </div>
+          <button onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
+        </figcaption>
+      </figure>
+      <details className="console">
+        <summary>Explore this site by typing</summary>
+        <Terminal onRhythm={choose} />
+      </details>
     </section>
   )
 }

@@ -1,6 +1,6 @@
 # Portfolio
 
-The website of Sheikh Abdullah: one live signal that changes shape as you scroll. Built with React, TypeScript, Vite and a hand-written canvas renderer.
+The website of Sheikh Abdullah, software engineer and AI/ML developer. One page in warm ivory, charcoal and bronze, built with React, TypeScript, Vite and a hand-written canvas drawing.
 
 ## Run it
 
@@ -20,14 +20,18 @@ npm run dev
 | `npm run preview` | Serves the built site |
 | `npm test` | Tests the GitHub data script |
 
-Without a token, the GitHub section shows its empty state. To see real activity locally, set `GITHUB_TOKEN` to a token of your own before running a command. Never commit it.
+Without a token, the GitHub section shows a link to the live profile instead. To see real activity locally, set `GITHUB_TOKEN` to a token of your own before running a command. Never commit it.
 
 ## Change the content
 
 Everything written on the site is in [`src/content.ts`](src/content.ts).
 
-- **Contact:** fill in `linkedin` or `email` and the link appears.
-- **Projects:** set `repo` to the repository name. The link appears by itself once that repository is public. Put screenshots in `public/projects/` and point `image` at them.
+- **Contact:** change `linkedin` or `email` in `profile`.
+- **CV:** put the file at `public/cv.pdf` and set `cv` to `'./cv.pdf'`. The Download CV button then appears.
+- **Experience, education and skills:** edit `experience`, `education` and `channels`.
+- **Featured projects:** give a project a `study`, then add its title to `featured` in `src/components/Projects.tsx`.
+- **Projects without public results:** these are in `unpublished`. Add a score only when its report can be linked.
+- **Projects:** set `repo` to the repository name. The link is hidden while GitHub reports that the repository is not public. Put screenshots in `public/projects/` and point `image` at them.
 
 ## Deploy
 
@@ -43,6 +47,7 @@ If the site moves to another address, update the links in `index.html`.
 
 | Path | Contents |
 |---|---|
-| `src/field.ts` | The 3D signal behind the page |
+| `src/styles.css` | The whole design. Colours are the variables at the top. |
+| `src/field.ts` | The signal drawing in the hero |
 | `src/components/` | Page sections and the terminal |
 | `scripts/github-data.mjs` | Fetches GitHub activity at build time |

@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import type { Area } from './content'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
-import { About, Skills, Experience, Research, Contact } from './components/Sections'
-import { Projects } from './components/Projects'
+import { About, Skills, Research, Experience, Contact } from './components/Sections'
+import { Archive, Featured } from './components/Projects'
 import { GitHub } from './components/GitHub'
 
 export function App() {
@@ -14,7 +14,7 @@ export function App() {
 
   useEffect(() => {
     const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id === 'all-projects' ? 'projects' : e.target.id)),
       { rootMargin: '-50% 0px -50% 0px' },
     )
     document.querySelectorAll('main > section').forEach((s) => seen.observe(s))
@@ -29,9 +29,10 @@ export function App() {
         <Hero />
         <About onSelect={setArea} />
         <Skills />
-        <Projects area={area} onSelect={setArea} published={published} />
-        <Experience />
+        <Featured published={published} />
         <Research published={published} />
+        <Archive area={area} onSelect={setArea} published={published} />
+        <Experience />
         <GitHub onData={setPublished} />
         <Contact />
       </main>

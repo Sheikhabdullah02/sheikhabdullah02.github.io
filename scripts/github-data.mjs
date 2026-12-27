@@ -45,7 +45,7 @@ export function signalSvg({ days, total }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 200" role="img" aria-label="${label}, drawn as a signal trace">
 <style>.p{stroke-dasharray:60 2000;animation:p 7s linear infinite}@keyframes p{from{stroke-dashoffset:60}to{stroke-dashoffset:-2000}}@media(prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}</style>
 <defs><linearGradient id="g"><stop stop-color="#c8663d"/><stop offset="1" stop-color="#252525"/></linearGradient></defs>
-<rect width="${W}" height="200" fill="#f5f1e9"/>
+<rect width="${W}" height="200" fill="#f4efe6"/>
 <path d="${line}L${W - 30} ${base}L${x0} ${base}Z" fill="url(#g)" opacity=".12"/>
 <path d="${line}" fill="none" stroke="url(#g)" stroke-width="1.6" stroke-linejoin="round"/>
 <path class="p" d="${line}" fill="none" stroke="#c8663d" stroke-width="2.6" stroke-linecap="round" pathLength="2000"/>

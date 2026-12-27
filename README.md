@@ -29,9 +29,9 @@ Everything written on the site is in [`src/content.ts`](src/content.ts).
 - **Contact:** change `linkedin` or `email` in `profile`.
 - **CV:** put the file at `public/cv.pdf` and set `cv` to `'./cv.pdf'`. The Download CV button then appears.
 - **Experience, education and skills:** edit `experience`, `education` and `channels`.
-- **Featured projects:** give a project a `study`, then add its title to `featured` in `src/components/Projects.tsx`.
-- **Projects without public results:** these are in `unpublished`. Add a score only when its report can be linked.
-- **Projects:** set `repo` to the repository name. The link is hidden while GitHub reports that the repository is not public. Put screenshots in `public/projects/` and point `image` at them.
+- **Featured projects:** give its `study` a `result`, then add its title to `featured` in `src/components/Projects.tsx`.
+- **Projects without public results:** these are in `experiments`. Add a score only when its report can be linked.
+- **Projects:** every project needs a `study` with its problem, method, tests and limits. Set `repo` to the repository name. The link is hidden while GitHub reports that the repository is not public. Put screenshots in `public/projects/` and point `image` at them. `image.dark` is the version for the charcoal and green sections.
 
 ## Deploy
 
@@ -49,6 +49,6 @@ If the site moves to another address, update the links in `index.html`.
 |---|---|
 | `src/styles.css` | The whole design. Colours are the variables at the top. |
 | `src/field.ts` | The moving drawing in the hero |
-| `src/components/Diagrams.tsx` | Drawings that explain a method |
+| `src/components/Diagrams.tsx` | Drawings that explain a method or a circuit |
 | `src/components/` | Page sections and the terminal |
 | `scripts/github-data.mjs` | Fetches GitHub activity at build time |

@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/mona-sans/wght.css'
+import '@fontsource-variable/inter/wght.css'
 import '@fontsource-variable/martian-mono/wght.css'
 import '@fontsource-variable/manrope/wght.css'
 import './styles.css'

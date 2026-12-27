@@ -39,7 +39,7 @@ export function Hero() {
 
   return (
     <section id="top" className="hero">
-      <h1><span>Building Software. </span><span>Developing Intelligent Systems. </span><span>Solving <span className="whole">Real-World</span> Problems.</span></h1>
+      <h1><span>Building <b>Software.</b> </span><span>Developing <b>Intelligent Systems.</b> </span><span>Solving <b><span className="whole">Real-World</span> Problems.</b></span></h1>
       <div className="intro">
         <p className="motto">I build it, then I try to break it.</p>
         <p>I'm {profile.name}, a software developer in Karachi working on AI and intelligent systems. I build software, experiment with AI, and test how both behave until I know where they fail and how to improve them.</p>

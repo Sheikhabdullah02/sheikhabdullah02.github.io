@@ -13,7 +13,7 @@ const replies: Record<Rhythm, string> = {
 }
 
 export function Terminal({ onRhythm }: { onRhythm: (r: Rhythm) => void }) {
-  const [lines, setLines] = useState<Line[]>([{ output: 'This box moves you around the page and changes the drawing above. It runs nothing else. Type help for the list.' }])
+  const [lines, setLines] = useState<Line[]>([{ output: 'This box moves you around the page and changes the drawing. It runs nothing else. Type help for the list.' }])
   const [value, setValue] = useState('')
   const log = useRef<HTMLDivElement>(null)
 

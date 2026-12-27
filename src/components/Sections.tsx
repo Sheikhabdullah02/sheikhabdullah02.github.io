@@ -1,10 +1,10 @@
-import { areas, channels, education, experience, pillars, profile, projects, type Area } from '../content'
-import { Loop } from './Diagrams'
+import { areas, channels, education, experience, experiments, pillars, profile, projects, type Area } from '../content'
+import { Loop, Pipeline } from './Diagrams'
 import { inArea, Links, Visual } from './Projects'
 
 export function About({ onSelect }: { onSelect: (a: Area) => void }) {
   return (
-    <section id="about" className="white">
+    <section id="about">
       <div className="about">
         <div>
           <h2>How I work</h2>
@@ -34,13 +34,13 @@ export function About({ onSelect }: { onSelect: (a: Area) => void }) {
 
 export function Skills() {
   return (
-    <section id="tools" className="peach">
+    <section id="tools">
       <h2>What I do, and what I use</h2>
       <ul className="skills">
         {channels.map((c) => (
           <li key={c.name}>
             <h3>{c.name}</h3>
-            <ul>{c.does.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p>{c.does.map((t, i) => (i ? t[0].toLowerCase() + t.slice(1) : t)).join(', ')}</p>
             <div>
               <p className="core">{c.core.join(', ')}</p>
               <p>Also used: {c.used.join(', ')}</p>
@@ -83,17 +83,34 @@ export function Experience() {
 export function Research({ published }: { published: string[] | null }) {
   return (
     <section id="research" className="forest">
-      <h2>Research, in the open</h2>
-      <p className="lead">Neither study gave a clean win, and both say so. The code and results are public, so anyone can check them.</p>
+      <h2>Research and experiments</h2>
+      <p className="lead">Two published studies. Neither gave a clean win, and both say so. Anyone can check the code and results.</p>
       <div className="papers">
         {projects.filter((p) => p.status === 'Research').map((p) => (
           <article key={p.title}>
-            <Visual p={p} />
+            <Visual p={p} dark />
             <h3>{p.title}</h3>
             <p className="what">{p.what}</p>
             <p>{p.summary}</p>
             <p className="stack">{p.stack.join(', ')}</p>
             <Links p={p} published={published} />
+          </article>
+        ))}
+      </div>
+      <h2 className="second">Three more, explained</h2>
+      <p className="lead">A study, an internship project and a prototype. Their code is not public, so I show the method and give no scores.</p>
+      <div className="experiments">
+        {experiments.map((e) => (
+          <article key={e.title}>
+            <div>
+              <p className="kind">{e.kind}</p>
+              <h3>{e.title}</h3>
+              <p>{e.problem}</p>
+              <p className="what">{e.text}</p>
+              <p className="what">{e.limit}</p>
+              <p className="stack">{e.stack}</p>
+            </div>
+            <Pipeline name={e.concept} />
           </article>
         ))}
       </div>
@@ -117,6 +134,7 @@ export function Contact() {
     <section id="contact" className="dark">
       <h2>Have something to build, test or protect?</h2>
       <p className="lead">Tell me what it should do and what worries you about it. These are good places to start.</p>
+      <a className="button primary" href={`mailto:${profile.email}`}>Email me</a>
       <ul className="asks">
         {asks.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
       </ul>

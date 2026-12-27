@@ -18,7 +18,7 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
   const ctx = canvas.getContext('2d')!
   if (!ctx) return null
   const colour = (name: string) => getComputedStyle(canvas).getPropertyValue(name)
-  const ivory = colour('--ivory'), orange = colour('--tertiary'), ink = colour('--ink'), label = `12px ${colour('--mono')}`
+  const ivory = colour('--ivory'), peach = colour('--peach'), deep = colour('--primary'), orange = colour('--tertiary'), label = `12px ${colour('--mono')}`
   const state = { rhythm: 'raw' as Rhythm, yaw: 0, paused: false }
   const cur = { yaw: 0, freq: 1, amp: 0 }
   const pointer = { x: -999, y: -999 }
@@ -36,7 +36,7 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
     const hidden = [0, 1, 2, 3].map((i): [number, number] => [mid + (i - 1.5) * w * 0.17, h * (i % 2 ? 0.27 : 0.23)])
     const top: [number, number] = [mid - sin(turn) * 40, h * 0.07]
     const edges = [...inputs.flatMap((a, i) => hidden.filter((_, j) => abs(i / 1.67 - j) < 1.5).map((b) => [a, b])), ...hidden.map((a) => [a, top])]
-    ctx.strokeStyle = ctx.fillStyle = orange
+    ctx.strokeStyle = ctx.fillStyle = peach
     ctx.lineWidth = 1
     edges.forEach(([a, b], i) => {
       ctx.globalAlpha = 0.6
@@ -51,10 +51,10 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
     })
     inputs.forEach(([x, y]) => dot(x, y, 4))
     dot(...top, 8)
-    ctx.strokeStyle = ink
-    ctx.lineWidth = 1.5
-    hidden.forEach(([x, y]) => { ctx.fillStyle = ivory; dot(x, y, 5.5); ctx.stroke() })
-    ctx.fillStyle = ink
+    ctx.strokeStyle = ivory
+    ctx.lineWidth = 2
+    hidden.forEach(([x, y]) => { ctx.fillStyle = deep; dot(x, y, 5.5); ctx.stroke() })
+    ctx.fillStyle = ivory
     ctx.font = label
     ctx.fillText('Answer', top[0] + 18, top[1] + 4)
     ctx.fillText('Features', max(0, hidden[0][0] - 78), hidden[0][1] - 12)
@@ -90,15 +90,20 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
         else { ctx.moveTo(sx, sy); x0 = sx }
         x1 = sx
       }
-      const accent = r % 6 === 3
-      ctx.strokeStyle = accent ? orange : `rgba(37,37,37,${mix(0.18, 0.8, v)})`
-      ctx.lineWidth = accent ? 1.5 : mix(0.6, 1.1, v)
+      ctx.strokeStyle = r % 6 === 3 ? peach : ivory
+      ctx.lineWidth = r % 6 === 3 ? 1.8 : mix(0.5, 1.1, v)
+      ctx.globalAlpha = r % 6 === 3 ? 1 : mix(0.3, 0.85, v)
       ctx.stroke()
+      ctx.globalAlpha = 1
       ctx.lineTo(x1, h + 4)
       ctx.lineTo(x0, h + 4)
       ctx.closePath()
-      ctx.fillStyle = ivory
+      ctx.fillStyle = deep
       ctx.fill()
+      ctx.fillStyle = orange // Nearer rows are lighter.
+      ctx.globalAlpha = v * v
+      ctx.fill()
+      ctx.globalAlpha = 1
     }
     network(inputs, yaw)
   }

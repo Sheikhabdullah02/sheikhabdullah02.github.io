@@ -2,8 +2,8 @@
 export const profile = {
   name: 'Sheikh Abdullah',
   title: 'AI and cybersecurity developer',
-  login: 'Sheikhabdullah02',
-  github: 'https://github.com/Sheikhabdullah02',
+  login: 'sheikhabdullah-dev',
+  github: 'https://github.com/sheikhabdullah-dev',
   linkedin: 'https://www.linkedin.com/in/sheikh-abdullah-4587b1247',
   email: 'sheikhabdullah098760@gmail.com',
 }
@@ -525,7 +525,7 @@ export const projects: Project[] = [
     title: 'XTREME website',
     what: 'A camera that opens as you scroll',
     status: 'Completed',
-    repo: 'sheikhabdullah02.github.io',
+    repo: 'sheikhabdullah-dev.github.io',
     folder: 'case-studies/xtreme',
     linkText: 'Read the case study',
     summary: 'The redesigned website of a security and energy company, now live with 109 pages. Scrolling takes its products apart in 3D and follows one cable from a camera to a battery and a fire suppression system.',

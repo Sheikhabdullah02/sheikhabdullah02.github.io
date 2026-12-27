@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-const LOGIN = 'Sheikhabdullah02'
+const LOGIN = 'sheikhabdullah-dev'
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
 const QUERY = `query($login:String!){user(login:$login){
   followers{totalCount}

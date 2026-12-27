@@ -31,7 +31,7 @@ Everything written on the site is in [`src/content.ts`](src/content.ts).
 
 ## Deploy
 
-1. Push to a **public** repository named `sheikhabdullah02.github.io`.
+1. Push to a **public** repository named `sheikhabdullah-dev.github.io`.
 2. In **Settings > Pages**, set **Source** to **GitHub Actions**.
 3. In **Actions**, run **Build and deploy** once.
 

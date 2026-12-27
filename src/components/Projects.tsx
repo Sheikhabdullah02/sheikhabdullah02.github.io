@@ -27,7 +27,7 @@ export function Projects({ area, onSelect, published }: { area: Area; onSelect: 
               <p>{p.summary}</p>
               <p className="stack">{p.stack.join(', ')}{p.status !== 'Completed' && ` (${p.status.toLowerCase()})`}</p>
               {p.live && <a href={p.live}>Open {p.title}</a>}
-              {p.repo && published.includes(p.repo) && <a href={`${profile.github}/${p.repo}`} aria-label={`Code for ${p.title}`}>View the code</a>}
+              {p.repo && published.includes(p.repo) && <a href={`${profile.github}/${p.repo}${p.folder ? `/tree/main/${p.folder}` : ''}`} aria-label={`${p.linkText ?? 'View the code'}: ${p.title}`}>{p.linkText ?? 'View the code'}</a>}
             </div>
           </li>
         ))}

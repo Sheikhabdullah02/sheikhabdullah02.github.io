@@ -23,7 +23,7 @@ export const areas = {
   vision: { name: 'Images and vision', text: 'Models that read pictures, and what they cost to train.' },
   matlab: { name: 'MATLAB and engineering', text: 'Brain signals, radio, power, batteries and a car in the air.' },
   data: { name: 'Data and business', text: 'Dashboards, pipelines and workbooks that answer a real question.' },
-  apps: { name: 'Web and apps', text: 'Shops, a league site and a booking system, from the database to the screen.' },
+  apps: { name: 'Web and apps', text: 'Company websites, shops and booking systems, from the database to the screen.' },
 }
 export type Area = keyof typeof areas
 
@@ -55,6 +55,10 @@ export type Project = {
   stack: string[]
   /** Repository name. Linked once the daily build finds it public on GitHub. */
   repo?: string
+  /** Folder inside that repository, when the project shares it. */
+  folder?: string
+  /** Link text, when it is not the code. */
+  linkText?: string
   /** A live version people can open. */
   live?: string
   /** A real figure or screenshot in public/. Every project has either this or output. */
@@ -137,6 +141,7 @@ export const projects: Project[] = [
   {
     area: 'ai',
     title: 'Shop reviews',
+    folder: 'shop-reviews',
     what: 'When angry reviews sound happy',
     status: 'Completed',
     repo: 'reelverdict',
@@ -439,7 +444,8 @@ export const projects: Project[] = [
     title: 'Strutwise',
     what: 'Will the frame hold?',
     status: 'Completed',
-    repo: 'strutwise',
+    repo: 'strataforge',
+    folder: 'strutwise',
     summary: 'Works out the forces in a steel frame, how far it moves and which bar would buckle. Hand calculations, my program and Tekla Tedds all agree.',
     stack: ['Python', 'Tekla Tedds'],
     image: { src: './projects/strutwise.webp', width: 1200, height: 705, alt: 'Four-bar frame with forces of 180, 120, 144 and 0 kilonewtons. The diagonal is marked as too thin.' },
@@ -516,6 +522,19 @@ export const projects: Project[] = [
   },
   {
     area: 'apps',
+    title: 'XTREME website',
+    what: 'A camera that opens as you scroll',
+    status: 'Completed',
+    repo: 'sheikhabdullah02.github.io',
+    folder: 'case-studies/xtreme',
+    linkText: 'Read the case study',
+    summary: 'The redesigned website of a security and energy company, now live with 109 pages. Scrolling takes its products apart in 3D and follows one cable from a camera to a battery and a fire suppression system.',
+    stack: ['three.js', 'JavaScript', 'PHP'],
+    live: 'https://xs-technologies.com/',
+    image: { src: './projects/xtreme.webp', screenshot: true, width: 1200, height: 675, alt: 'A security camera separated into its dome cover, lights, lens, circuit board and base, with a red cable behind it.', caption: 'The camera opened into its parts' },
+  },
+  {
+    area: 'apps',
     title: 'Weftmarket',
     what: 'A clothes shop with stock',
     status: 'Completed',
@@ -559,7 +578,8 @@ export const projects: Project[] = [
     title: 'Mixtapestry',
     what: 'Playlists in the terminal',
     status: 'Completed',
-    repo: 'mixtapestry',
+    repo: 'slotsmith',
+    folder: 'mixtapestry',
     summary: 'Search a music library, build playlists, reorder them and watch the running time update. Changing a copy never touches the original.',
     stack: ['Java'],
     output: { command: 'java Mixtapestry', text: 'Enter search term: position\n1. Good Position (3:39)\n2. Position (Live) (4:29)\nEnter song number to add: 1\nSong added to playlist.\n\nRoad trip (6:43)' },

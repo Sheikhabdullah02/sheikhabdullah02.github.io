@@ -4,7 +4,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
-import { areas, profile, projects } from '../src/content.ts'
+import { read } from './articles.mjs'
+import { areas, caseStudies, notes, profile, projects } from '../src/content.ts'
 
 test('every project is complete and its pictures exist', () => {
   assert.equal(new Set(projects.map((p) => p.title)).size, projects.length, 'two projects share a title')
@@ -15,7 +16,7 @@ test('every project is complete and its pictures exist', () => {
     assert.ok(p.stack.length, `${p.title}: stack is empty`)
     assert.ok(p.image || p.output, `${p.title}: needs a picture or an output`)
     if (p.image) assert.ok(p.image.alt.length > 15, `${p.title}: describe the picture`)
-    for (const src of [p.image?.src, p.image?.dark]) if (src) assert.ok(existsSync(`public/${src}`), `${p.title}: ${src} is missing`)
+    for (const src of [p.image?.src]) if (src) assert.ok(existsSync(`public/${src}`), `${p.title}: ${src} is missing`)
     if (p.live) assert.equal(new URL(p.live).protocol, 'https:')
     if (p.repo) assert.match(p.repo, /^[\w.-]+$/)
   }
@@ -46,6 +47,20 @@ test('the built page can be read without JavaScript', () => {
   assert.ok(ids.includes(data[1].mainEntity['@id']))
   assert.equal(data[3].itemListElement.length, projects.length)
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `#${id} leads nowhere`)
+})
+
+test('every article is linked, complete and leads nowhere wrong', () => {
+  assert.deepEqual(read('work').map((a) => a.slug).sort(), Object.values(caseStudies).sort())
+  assert.deepEqual(read('notes').map((a) => [a.slug, a.title]).sort(), notes.map(([slug, title]) => [slug, title]).sort())
+  for (const title of Object.keys(caseStudies)) assert.ok(projects.some((p) => p.title === title), `${title} is not a project`)
+  const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
+  for (const a of [...read('work'), ...read('notes')]) {
+    const html = readFileSync(`dist/${a.kind}/${a.slug}/index.html`, 'utf8')
+    assert.ok(sitemap.includes(`/${a.kind}/${a.slug}/`), `${a.slug} is not in the sitemap`)
+    assert.ok(a.description.length >= 70 && a.description.length <= 160, `${a.slug}: the description has ${a.description.length} characters`)
+    assert.equal(html.match(/<h1/g).length, 1, a.slug)
+    for (const [, path] of html.matchAll(/(?:src|href)="\.\.\/\.\.\/([^"#]*)/g)) assert.ok(existsSync(`dist/${path}`), `${a.slug}: ${path} is missing`)
+  }
 })
 
 // Compressed kilobytes. Raise a limit only for something visitors will notice.

@@ -44,33 +44,39 @@ export function signalSvg({ days, total }) {
   const font = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"'
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 200" role="img" aria-label="${label}, drawn as a signal trace">
 <style>.p{stroke-dasharray:60 2000;animation:p 7s linear infinite}@keyframes p{from{stroke-dashoffset:60}to{stroke-dashoffset:-2000}}@media(prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}</style>
-<defs><linearGradient id="g"><stop stop-color="#c8663d"/><stop offset="1" stop-color="#252525"/></linearGradient></defs>
-<rect width="${W}" height="200" fill="#f4efe6"/>
+<defs><linearGradient id="g"><stop stop-color="#F2351F"/><stop offset="1" stop-color="#0F4A3C"/></linearGradient></defs>
+<rect width="${W}" height="200" fill="#E6E1C6"/>
 <path d="${line}L${W - 30} ${base}L${x0} ${base}Z" fill="url(#g)" opacity=".12"/>
 <path d="${line}" fill="none" stroke="url(#g)" stroke-width="1.6" stroke-linejoin="round"/>
-<path class="p" d="${line}" fill="none" stroke="#c8663d" stroke-width="2.6" stroke-linecap="round" pathLength="2000"/>
-<text x="30" y="180" ${font} font-size="17" fill="#252525">${label}</text>
+<path class="p" d="${line}" fill="none" stroke="#F2351F" stroke-width="2.6" stroke-linecap="round" pathLength="2000"/>
+<text x="30" y="180" ${font} font-size="17" fill="#0F4A3C">${label}</text>
 </svg>
 `
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const token = process.env.GITHUB_TOKEN
-  if (!token) {
-    if (process.env.CI) throw new Error('GITHUB_TOKEN is missing')
-    writeFileSync('public/github.json', 'null')
-    console.log('No GITHUB_TOKEN set: the GitHub section will show its empty state.')
-  } else {
-    const res = await fetch('https://api.github.com/graphql', {
+/** Asks GitHub first. If that fails, reuses the data on the live site, so a bad token never stops a build. */
+export async function load(token, get = fetch) {
+  const json = async (url, options) => { const res = await get(url, { signal: AbortSignal.timeout(20_000), ...options }); if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`); return res.json() }
+  try {
+    if (!token) throw new Error('GITHUB_TOKEN is missing')
+    const body = await json('https://api.github.com/graphql', {
       method: 'POST',
       headers: { authorization: `bearer ${token}`, 'content-type': 'application/json', 'user-agent': 'portfolio-build' },
       body: JSON.stringify({ query: QUERY, variables: { login: LOGIN } }),
     })
-    const body = await res.json()
-    if (!res.ok || body.errors || !body.data?.user) throw new Error(`GitHub API ${res.status}: ${JSON.stringify(body.errors ?? body)}`)
-    const data = shape(body.data.user)
-    writeFileSync('public/github.json', JSON.stringify(data))
-    writeFileSync('public/signal.svg', signalSvg(data))
-    console.log(`Saved ${data.days.length} days and ${data.repos.length} repositories.`)
+    if (!body.data?.user) throw new Error('GitHub returned no account')
+    return shape(body.data.user)
+  } catch (e) {
+    console.warn(`GitHub data: ${e.message}. Using the last published copy.`)
+    if (process.env.CI) console.log('::warning::GitHub data is from the last published copy.')
+    const old = await json(`https://${LOGIN}.github.io/github.json`).catch(() => null)
+    return Array.isArray(old?.days) && Array.isArray(old.repos) ? old : null
   }
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const data = await load(process.env.GITHUB_TOKEN)
+  writeFileSync('public/github.json', JSON.stringify(data))
+  if (data) writeFileSync('public/signal.svg', signalSvg(data))
+  console.log(data ? `Saved ${data.days.length} days and ${data.repos.length} repositories, from ${data.updated}.` : 'No GitHub data: the section will show its empty state.')
 }

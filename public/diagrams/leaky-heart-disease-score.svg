@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif">
+<title id="t">How a copied patient crosses a random split</title>
+<desc id="d">Three identical rows for one patient are divided between training and test, so the model is tested on a row it has already seen.</desc>
+<rect width="960" height="480" fill="#F7F5EA"/>
+<rect x="25" y="150" width="250" height="180" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="150" y="215.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">One patient</text>
+<text x="150" y="249.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">three identical</text>
+<text x="150" y="283.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">rows in the file</text>
+<rect x="375" y="40" width="270" height="150" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="510" y="107.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Training rows</text>
+<text x="510" y="141.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">2 copies here</text>
+<rect x="375" y="290" width="270" height="150" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="510" y="357.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Test rows</text>
+<text x="510" y="391.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">1 copy here</text>
+<polyline points="275,200 325,200 325,115 361,115" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="375,115 361,107 361,123" fill="#F2351F"/>
+<polyline points="275,280 325,280 325,365 361,365" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="375,365 361,357 361,373" fill="#F2351F"/>
+<rect x="715" y="40" width="220" height="150" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="825" y="107.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Model</text>
+<text x="825" y="141.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">learns the row</text>
+<polyline points="645,115 701,115" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="715,115 701,107 701,123" fill="#0F4A3C"/>
+<rect x="715" y="290" width="220" height="150" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="825" y="357.1" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F5EA">Scored right</text>
+<text x="825" y="391.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">from memory</text>
+<polyline points="645,365 701,365" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="715,365 701,357 701,373" fill="#F2351F"/>
+<polyline points="825,190 825,276" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="825,290 817,276 833,276" fill="#F2351F"/>
+</svg>

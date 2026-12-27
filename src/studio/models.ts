@@ -91,7 +91,7 @@ const assembly: Build = () => {
   for (const [lid, a] of [[left, PI / 2], [right, -PI / 2]] as const) for (let i = 1; i < 6; i++) { const slot = at(box(0.17, 0.03, 0.035, coal(), 0.012), cos(a + i * PI / 6) * 0.24, 0.09, sin(a + i * PI / 6) * 0.24); slot.rotation.y = -(a + i * PI / 6); lid.add(slot) }
   const band = group(ring(0.63, 0.74, 0.26, copper(), 0.03), ...[0.4, 1.97, 3.54, 5.11].map((a) => at(ball(0.045, coal()), cos(a) * 0.74, 0, sin(a) * 0.74))), bolts = [0.5, 2.64, 3.64, 5.78].map((a) => ({ a, o: disc(0.055, 0.12, steel(), 0.012, 24) }))
   const press = group(at(disc(0.13, 0.7, coal()), 0, 0.42, 0), at(disc(0.2, 0.08, orange()), 0, 0.03, 0))
-  const lamps = [0, 1, 2].map((i) => at(ball(0.045, new MeshStandardMaterial({ color: '#4b4f4b', emissive: '#c9572a', emissiveIntensity: 0, roughness: 0.5 })), 0.2 + i * 0.17, 0.12, 0.68))
+  const lamps = [0, 1, 2].map((i) => at(ball(0.045, new MeshStandardMaterial({ color: '#3b4a44', emissive: '#F2351F', emissiveIntensity: 0, roughness: 0.5 })), 0.2 + i * 0.17, 0.12, 0.68))
   base.add(...lamps)
   const root = group(base, big, small, column, pin, left, right, band, press, ...bolts.map((b) => b.o))
   root.position.y = 0
@@ -130,14 +130,14 @@ const network: Build = (narrow) => {
   const sizes = [[5, 7, 0.2], [4, 5, 0.34], [3, 4, 0.42], [1, 3, 0.5]], xs = narrow ? [-1.25, -0.4, 0.45, 1.2] : [-1.75, -0.6, 0.6, 1.7]
   const spots = sizes.map(([c, r, gap]) => Array.from({ length: c * r }, (_, i) => v(0, ((r - 1) / 2 - floor(i / c)) * gap, ((i % c) - (c - 1) / 2) * gap)))
   const lit = seven.join('').split('').map((x) => x === '#')
-  const grey = new Color('#cfc4b3'), hot = new Color('#c9572a'), green = new Color('#3c6353'), dark = new Color('#3a403c'), c = new Color()
+  const grey = new Color('#cfccb4'), hot = new Color('#F2351F'), green = new Color('#1f6350'), dark = new Color('#22332c'), c = new Color()
   const pixels = new Copies(box(0.07, 0.175, 0.175, ivory(), 0.02).geometry, new MeshStandardMaterial({ roughness: 0.65 }), 35)
   const nodes = [1, 2, 3].map((l) => balls(l === 3 ? 0.13 : 0.092, new MeshStandardMaterial({ roughness: 0.5 }), spots[l].length))
   const frames = [1, 2, 3].map((l) => { const [cc, r, g] = sizes[l], h = (r - 1) * g + 0.42, d = (cc - 1) * g + 0.42; const m = coal(); return group(at(box(0.05, 0.045, d, m, 0.015), 0, h / 2, 0), at(box(0.05, 0.045, d, m, 0.015), 0, -h / 2, 0), at(box(0.05, h, 0.045, m, 0.015), 0, 0, d / 2), at(box(0.05, h, 0.045, m, 0.015), 0, 0, -d / 2)) })
   const layers = [group(pixels), ...nodes.map((n, i) => group(n, frames[i]))]
   // Each node reads its nearest neighbours in the layer before it.
   const links = [1, 2, 3].flatMap((l) => spots[l].flatMap((b, j) => spots[l - 1].map((a, i) => ({ l, i, j, d: hypot(a.y * 0.8 - b.y, a.z * 0.8 - b.z) })).filter((e) => l > 1 || lit[e.i]).sort((a, b) => a.d - b.d).slice(0, 3)))
-  const wires = rods(0.0085, new MeshStandardMaterial({ color: '#a08a74', roughness: 0.5, metalness: 0.6 }), links.length), beads = balls(0.034, orange(), 30)
+  const wires = rods(0.0085, new MeshStandardMaterial({ color: '#8b917c', roughness: 0.5, metalness: 0.6 }), links.length), beads = balls(0.034, orange(), 30)
   const root = group(wires, beads, ...layers), a = v(0, 0, 0), b = v(0, 0, 0)
   const spread = narrow ? 1.12 : 1.22
   return {
@@ -276,7 +276,7 @@ const security: Build = (narrow) => {
   at(wall, -1.15, 0, 0)
   const hub = group(at(box(0.8, 0.2, 0.9, forest(), 0.05), 0, 0.16, 0), ...[0, 1, 2, 3, 4].map((i) => at(box(0.03, 0.07, 0.09, copper(), 0.01), -0.4, 0.16, -0.3 + i * 0.15)))
   at(hub, 0.05, 0, 0)
-  const lamp = () => new MeshStandardMaterial({ color: '#4a7061', roughness: 0.4 }), lamps: MeshStandardMaterial[] = []
+  const lamp = () => new MeshStandardMaterial({ color: '#4f8a78', roughness: 0.4 }), lamps: MeshStandardMaterial[] = []
   const racks = [-0.82, 0, 0.82].map((z) => {
     const g = group(at(box(0.62, 0.96, 0.56, ivory(), 0.04), 0, 0.48, 0))
     for (let i = 0; i < 4; i++) { const m = lamp(); lamps.push(m); g.add(at(box(0.03, 0.14, 0.44, coal(), 0.012), -0.31, 0.2 + i * 0.2, 0), at(ball(0.026, m), -0.335, 0.2 + i * 0.2, 0.15)) }
@@ -286,12 +286,12 @@ const security: Build = (narrow) => {
   const fence = group(...[[1.05, -1.36, 2.9, 0.05], [1.05, 1.36, 2.9, 0.05], [2.5, 0, 0.05, 2.77]].map(([x, z, w, d]) => at(box(w, 0.12, d, forest(), 0.02), x, 0.06, z)))
   const servers = label(group(...racks), 1.6, 1.12, 0), sources = label(group(...outside), -2.35, 0.75, 0)
   label(wall, 0, 0.95, 0); label(hub, 0, 0.35, 0)
-  const plate = at(box(2.94, 0.05, 2.7, new MeshStandardMaterial({ color: '#36413b', roughness: 0.85 }), 0.02), 1.04, -0.03, 0)
+  const plate = at(box(2.94, 0.05, 2.7, new MeshStandardMaterial({ color: '#0a3329', roughness: 0.85 }), 0.02), 1.04, -0.03, 0)
   const scan = ring(0.5, 0.545, 0.035, orange()), scanner = group(scan)
   const inbound = [-1, 0, 1].map((i) => curve(v(-2.1, 0.12, i * 0.95), v(-1.6, 0.12, i * 0.4), v(-1.15, 0.12, 0), v(-0.4, 0.12, 0))), out = [-1, 0, 1].map((i) => curve(v(0.45, 0.12, 0), v(0.8, 0.12, i * 0.3), v(1.05, 0.12, i * 0.75), v(1.42, 0.12, i * 0.82)))
   const pipes = group(...inbound.map((c) => tube(c, 0.018, bronze())), ...out.map((c) => tube(c, 0.022, copper())))
   const beads = balls(0.055, pale(), 6), blocked = ball(0.07, orange())
-  const root = group(plate, fence, sources, wall, hub, servers, scanner, pipes, beads, blocked), p = v(0, 0, 0), sick = new Color('#c9572a'), well = new Color('#5d8a77')
+  const root = group(plate, fence, sources, wall, hub, servers, scanner, pipes, beads, blocked), p = v(0, 0, 0), sick = new Color('#F2351F'), well = new Color('#5fa088')
   root.position.y = -0.3
   if (narrow) root.scale.setScalar(0.68)
   return {
@@ -315,7 +315,7 @@ const security: Build = (narrow) => {
       const b = wrap(t * 0.11)
       blocked.position.set(mix(-2.1, -1.32, ease(b * 1.6)), 0.14, mix(0.95, 0.6, ease(b * 1.6)))
       hide(blocked, flow * min(1, b * 12) * ease((1 - b) * 4))
-      // The inspection visits each server. The weak one shows orange until it has been checked.
+      // The inspection visits each server. The weak one shows red until it has been checked.
       const s = clamp(t / 7), z = mix(-0.82, 0.82, ease(s * 1.15))
       hide(scanner, flow)
       scanner.position.set(1.75 + 0.12 * open, 0.1 + 0.98 * (0.5 + 0.5 * sin(t * 1.5)), z)
@@ -326,7 +326,7 @@ const security: Build = (narrow) => {
 
 /* 7. Data: 178 real wines. Two measurements mix the varieties, all thirteen separate them. */
 const data: Build = (narrow) => {
-  const tone = [new Color('#bd5226'), new Color('#f0e4d0'), new Color('#355a4c')], H = narrow ? 1.25 : 1.35, W = narrow ? 1.35 : 1.7
+  const tone = [new Color('#F2351F'), new Color('#E6E1C6'), new Color('#1f6350')], H = narrow ? 1.25 : 1.35, W = narrow ? 1.35 : 1.7
   const points = balls(0.046, new MeshStandardMaterial({ roughness: 0.5 }), wines.length)
   const all = wines.map(([, x, y, z]) => v(x / 100 * W * 0.92, 0.42 + (y / 100 + 1) * 0.72, z / 100 * H * 0.88)), two = wines.map(([, , , , a, m]) => v(a / 100 * W * 0.92, 0.16, m / 100 * H * 0.88))
   wines.forEach(([kind], i) => points.tint(i, tone[kind]))
@@ -338,7 +338,7 @@ const data: Build = (narrow) => {
   // The surface is higher where more wines sit close together.
   const n = narrow ? 36 : 56, land = new PlaneGeometry(W * 2, H * 2, n, n).rotateX(-PI / 2), lp = land.attributes.position as BufferAttribute, dense = new Float32Array(lp.count)
   for (let i = 0; i < lp.count; i++) { let s = 0; for (const q of all) s += exp(-((q.x - lp.getX(i)) ** 2 + (q.z - lp.getZ(i)) ** 2) * 16); dense[i] = s }
-  const top = max(...dense), tint = new Float32Array(lp.count * 3), low = new Color('#3a413d'), high = new Color('#b9582e'), c = new Color()
+  const top = max(...dense), tint = new Float32Array(lp.count * 3), low = new Color('#1b3a31'), high = new Color('#F2351F'), c = new Color()
   dense.forEach((s, i) => { c.copy(low).lerp(high, s / top); tint.set([c.r, c.g, c.b], i * 3); lp.setY(i, (s / top) * 0.5) })
   land.setAttribute('color', new BufferAttribute(tint, 3))
   land.computeVertexNormals()

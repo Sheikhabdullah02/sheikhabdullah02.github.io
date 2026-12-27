@@ -1,4 +1,4 @@
-import { areas, channels, education, experience, experiments, pillars, profile, projects, type Area } from '../content'
+import { areas, certificates, channels, education, experience, experiments, pillars, profile, projects, type Area, notes, websites } from '../content'
 import type { Rhythm } from '../rhythms'
 import { Pipeline } from './Diagrams'
 import { Model, type Motion } from './Model'
@@ -93,14 +93,14 @@ export function Skills({ onSelect, motion }: { onSelect: (a: Area) => void; moti
           </article>
         ))}
       </section>
-      <section id="security" className="dark">
+      <section id="security" className="green">
         <div>
           <h2>Cybersecurity and networks</h2>
           <Channel name="Cybersecurity and networks" title={false} />
         </div>
         <Model name="security" shape={[1.75, 1.05]} motion={motion}
           label="A 3D model of a network. Three outside computers reach a wall with one gate. Behind it, a switch connects three servers, and a ring inspects them one by one."
-          caption="Traffic has one way in. An inspection finds the weak server, shown in orange, until it is repaired. An illustration, not a live system."
+          caption="Traffic has one way in. An inspection finds the weak server, shown in red, until it is repaired. An illustration, not a live system."
           inspect={['Inspect the network', 'Close', '']}
           parts={[
             ['Outside', 'Anyone can knock.'],
@@ -109,32 +109,68 @@ export function Skills({ onSelect, motion }: { onSelect: (a: Area) => void; moti
             ['Servers', 'The part worth protecting, inside its own boundary.'],
             ['Inspection', 'Checks each server, because walls alone are not enough.'],
           ]} />
+        <p className="script">A result is only as good as its test.</p>
       </section>
     </>
   )
 }
 
+export function Writing() {
+  return (
+    <section id="writing">
+      <h2>Writing</h2>
+      <p className="lead">What a project taught me, with the code and the numbers, so you can check it yourself.</p>
+      <ul className="writing">
+        {notes.map(([slug, title, text]) => <li key={slug}><a href={`./notes/${slug}/`}><h3>{title}</h3><span>{text}</span></a></li>)}
+      </ul>
+    </section>
+  )
+}
+
+const role = (e: (typeof experience)[number]) => (
+  <li key={e.name + e.role}>
+    <p className="when">{e.when}</p>
+    <div>
+      <h3>{e.role}</h3>
+      <p className="what">{e.name}</p>
+      <p>{e.text}</p>
+    </div>
+  </li>
+)
+
 export function Experience() {
   return (
-    <section id="experience" className="white">
+    <section id="experience" className="surface">
       <div className="career">
-        <h2>Experience</h2>
+        <div>
+          <h2>Experience</h2>
+          <a className="button" href={profile.cv} download>Download CV</a>
+        </div>
         <ol>
-          {experience.map((e) => (
-            <li key={e.name}>
-              <p className="when">{e.kind}</p>
+          {experience.slice(0, 3).map(role)}
+          <li className="wide">
+            <details>
+              <summary>Earlier roles and internships</summary>
+              <ol>{experience.slice(3).map(role)}</ol>
+            </details>
+          </li>
+        </ol>
+        <h2>Live websites</h2>
+        <ol>
+          {websites.map((w) => (
+            <li key={w.name} className="wide">
               <div>
-                <h3>{e.name}</h3>
-                <p className="what">{e.role}</p>
-                <p>{e.text}</p>
-                {e.links && <p className="go">{e.links.map((l) => <a key={l.href} href={l.href} aria-label={`${l.text}: ${e.name}`}>{l.text}</a>)}</p>}
+                <h3>{w.name}</h3>
+                <p>{w.text}</p>
+                <p className="go">{w.links.map((l) => <a key={l.href} href={l.href} aria-label={`${l.text}: ${w.name}`}>{l.text}</a>)}</p>
               </div>
             </li>
           ))}
         </ol>
-        <h2 id="education">Education</h2>
+        <h2 id="education">Education and certificates</h2>
         <ol>
           <li><p className="when">{education.when}</p><div><h3>{education.name}</h3><p className="what">{education.where}</p></div></li>
+          <li><p className="when">Certificates</p><ul>{certificates.map((c) => <li key={c} className="plain">{c}</li>)}</ul></li>
         </ol>
       </div>
     </section>
@@ -143,7 +179,7 @@ export function Experience() {
 
 export function Research({ published, motion, rhythm, onRhythm }: { published: string[] | null; motion: Motion; rhythm: Rhythm; onRhythm: (r: Rhythm) => void }) {
   return (
-    <section id="research" className="forest">
+    <section id="research" className="green">
       <div className="opening">
         <h2>Research and experiments</h2>
         <div>
@@ -165,12 +201,12 @@ export function Research({ published, motion, rhythm, onRhythm }: { published: s
           ['Filter', 'Removes what is too fast or too slow to come from the rhythm.'],
           ['Bands', 'The clean signal is measured in slow, middle and fast bands.'],
         ]} />
-      <h2 className="second">Two published studies</h2>
-      <p className="lead">Neither gave a clean win, and both say so. Anyone can check the code and results.</p>
+      <h2 className="second">Two studies you can repeat</h2>
+      <p className="lead">Neither gave a clean win, and both say so. The code and results are public.</p>
       <div className="papers">
         {projects.filter((p) => p.status === 'Research').map((p) => (
           <article key={p.title}>
-            <Visual p={p} dark />
+            <Visual p={p} />
             <h3>{p.title}</h3>
             <p className="what">{p.what}</p>
             <p>{p.summary}</p>
@@ -181,21 +217,24 @@ export function Research({ published, motion, rhythm, onRhythm }: { published: s
       </div>
       <h2 className="second">Three more, explained</h2>
       <p className="lead">A study, an internship project and a prototype. Their code is not public, so I show the method and give no scores.</p>
-      <div className="experiments">
+      <ul className="work experiments">
         {experiments.map((e) => (
-          <article key={e.title}>
-            <div>
-              <p className="kind">{e.kind}</p>
-              <h3>{e.title}</h3>
-              <p>{e.problem}</p>
-              <p className="what">{e.text}</p>
-              <p className="what">{e.limit}</p>
-              <p className="stack">{e.stack}</p>
-            </div>
-            <Pipeline name={e.concept} />
-          </article>
+          <li key={e.title}>
+            <details>
+              <summary><h3>{e.title}</h3><span>{e.problem}</span></summary>
+              <div className="entry">
+                <div>
+                  <p className="kind">{e.kind}</p>
+                  <p>{e.text}</p>
+                  <p className="what">{e.limit}</p>
+                  <p className="stack">{e.stack}</p>
+                </div>
+                <Pipeline name={e.concept} />
+              </div>
+            </details>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }
@@ -213,14 +252,14 @@ export function Contact({ motion }: { motion: Motion }) {
     { label: 'GitHub', text: `@${profile.login}`, href: profile.github },
   ].filter((l) => l.href)
   return (
-    <section id="contact" className="dark">
+    <section id="contact" className="green">
       <div className="opening">
         <div>
           <h2>Have something to build, test or protect?</h2>
           <p className="lead">Tell me what it should do and what worries you about it. These are good places to start.</p>
           <a className="button primary" href={`mailto:${profile.email}`}>Email me</a>
         </div>
-        <Model name="together" shape={[1.4, 1.6]} motion={motion} label="A small 3D model of five linked discs. The orange one joins last." />
+        <Model name="together" shape={[1.4, 1.6]} motion={motion} label="A small 3D model of five linked discs. The red one joins last." />
       </div>
       <ul className="asks">
         {asks.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}

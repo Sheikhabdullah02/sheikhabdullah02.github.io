@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif">
+<title id="t">Two ways to test an attack detector</title>
+<desc id="d">Mixing both files before the split puts every kind of attack in training. Keeping the official files apart leaves 3,750 connections of new kinds in the test.</desc>
+<rect width="960" height="480" fill="#F7F5EA"/>
+<text x="25" y="42" text-anchor="start" font-size="28" font-weight="600" fill="#14231E">Random split</text>
+<rect x="25" y="60" width="255" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="152.5" y="117.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Mix both files</text>
+<text x="152.5" y="151.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">then cut 80/20</text>
+<rect x="350" y="60" width="275" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="487.5" y="117.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Test</text>
+<text x="487.5" y="151.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">familiar attacks</text>
+<rect x="695" y="60" width="240" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="815" y="116.8" text-anchor="middle" font-size="28" font-weight="600" fill="#14231E">99.0%</text>
+<text x="815" y="152.8" text-anchor="middle" font-size="28" font-weight="400" fill="#14231E">neural network</text>
+<polyline points="280,125 336,125" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="350,125 336,117 336,133" fill="#0F4A3C"/>
+<polyline points="625,125 681,125" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="695,125 681,117 681,133" fill="#0F4A3C"/>
+<text x="25" y="267" text-anchor="start" font-size="28" font-weight="600" fill="#14231E">Official split</text>
+<rect x="25" y="285" width="255" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="152.5" y="342.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Training file</text>
+<text x="152.5" y="376.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">learn from this</text>
+<rect x="350" y="285" width="275" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="487.5" y="342.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Test file</text>
+<text x="487.5" y="376.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">3,750 new kinds</text>
+<rect x="695" y="285" width="240" height="130" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="815" y="341.8" text-anchor="middle" font-size="28" font-weight="600" fill="#F7F5EA">82.0%</text>
+<text x="815" y="377.8" text-anchor="middle" font-size="28" font-weight="400" fill="#F7F5EA">neural network</text>
+<polyline points="280,350 336,350" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="350,350 336,342 336,358" fill="#F2351F"/>
+<polyline points="625,350 681,350" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="695,350 681,342 681,358" fill="#F2351F"/>
+<text x="25" y="455" text-anchor="start" font-size="24" font-weight="400" fill="#14231E">New kinds: attack types missing from the training file.</text>
+</svg>

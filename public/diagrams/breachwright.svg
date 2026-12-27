@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif">
+<title id="t">Each attack runs against both versions of the app</title>
+<desc id="d">Password guessing and SQL injection succeed on the weak apps and fail on the fixed apps.</desc>
+<rect width="960" height="480" fill="#F7F5EA"/>
+<text x="135" y="45" text-anchor="middle" font-size="28" font-weight="600" fill="#14231E">Attack</text>
+<text x="465" y="45" text-anchor="middle" font-size="28" font-weight="600" fill="#14231E">Weak app</text>
+<text x="785" y="45" text-anchor="middle" font-size="28" font-weight="600" fill="#0F4A3C">Fixed app</text>
+<rect x="25" y="70" width="220" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="135" y="127.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Guess the</text>
+<text x="135" y="161.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">password</text>
+<rect x="325" y="70" width="280" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="465" y="127.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">20 wrong guesses,</text>
+<text x="465" y="161.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">then it lets you in</text>
+<rect x="655" y="70" width="280" height="130" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="795" y="127.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">Locked after</text>
+<text x="795" y="161.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">5 wrong guesses</text>
+<polyline points="245,135 311,135" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="325,135 311,127 311,143" fill="#F2351F"/>
+<polyline points="605,135 641,135" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="655,135 641,127 641,143" fill="#0F4A3C"/>
+<rect x="25" y="240" width="220" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="135" y="297.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Search for</text>
+<text x="135" y="331.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">1 OR 1=1</text>
+<rect x="325" y="240" width="280" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="465" y="297.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">Shows all four</text>
+<text x="465" y="331.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">users</text>
+<rect x="655" y="240" width="280" height="130" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="795" y="297.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">Shows no</text>
+<text x="795" y="331.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">users</text>
+<polyline points="245,305 311,305" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="325,305 311,297 311,313" fill="#F2351F"/>
+<polyline points="605,305 641,305" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="655,305 641,297 641,313" fill="#0F4A3C"/>
+<rect x="25" y="400" width="910" height="60" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="480" y="439.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">Four pytest checks, one for each result</text>
+</svg>

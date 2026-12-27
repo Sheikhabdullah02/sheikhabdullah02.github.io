@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif">
+<title id="t">Two devices, each from sensor to output</title>
+<desc id="d">The meter samples voltage and current for one second and shows power and cost. The irrigation controller compares soil dryness with two limits and drives a pump.</desc>
+<rect width="960" height="480" fill="#F7F5EA"/>
+<text x="25" y="45" text-anchor="start" font-size="28" font-weight="600" fill="#14231E">Energy meter</text>
+<rect x="25" y="65" width="250" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="150" y="122.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Two sensors</text>
+<text x="150" y="156.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">voltage, current</text>
+<rect x="345" y="65" width="270" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="480" y="122.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">ESP32</text>
+<text x="480" y="156.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">samples for 1 s</text>
+<rect x="685" y="65" width="250" height="130" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="810" y="122.1" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F5EA">Display</text>
+<text x="810" y="156.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">power and cost</text>
+<polyline points="275,130 331,130" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="345,130 331,122 331,138" fill="#F2351F"/>
+<polyline points="615,130 671,130" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="685,130 671,122 671,138" fill="#F2351F"/>
+<text x="25" y="280" text-anchor="start" font-size="28" font-weight="600" fill="#14231E">Irrigation</text>
+<rect x="25" y="300" width="250" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="150" y="357.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Soil sensor</text>
+<text x="150" y="391.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">how dry?</text>
+<rect x="345" y="300" width="270" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="480" y="357.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Arduino Uno</text>
+<text x="480" y="391.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">2 limits, 2 timers</text>
+<rect x="685" y="300" width="250" height="130" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="810" y="357.1" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F5EA">Relay</text>
+<text x="810" y="391.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">switches pump</text>
+<polyline points="275,365 331,365" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="345,365 331,357 331,373" fill="#0F4A3C"/>
+<polyline points="615,365 671,365" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="685,365 671,357 671,373" fill="#0F4A3C"/>
+</svg>

@@ -1,10 +1,11 @@
 // Monthly report: health.md, also shown on the workflow's page. Ends with an error only for real problems.
 import { spawnSync } from 'node:child_process'
+import { stripVTControlCharacters } from 'node:util'
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 
 const run = (command) => {
   const { status, stdout, stderr } = spawnSync(command, { shell: true, encoding: 'utf8', maxBuffer: 1e8 })
-  return { ok: status === 0, out: `${stdout}${stderr}`.replace(/\u001b\[\d+m/g, '').trim() }
+  return { ok: status === 0, out: stripVTControlCharacters(`${stdout}${stderr}`).trim() }
 }
 const must = [], maybe = []
 const need = (name, { ok, out }) => must.push([name, ok, ok ? '' : out.slice(-2500)])

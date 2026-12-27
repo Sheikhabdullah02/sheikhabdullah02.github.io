@@ -32,7 +32,7 @@ To put an earlier version back without changing code, open **Actions**, choose t
 
 Open the red run in **Actions**.
 
-- **Build:** a type error, or GitHub's data did not arrive. For the second, run it again.
+- **Build:** a type error or an article with a missing field. Missing GitHub data does not stop a build: the site reuses the data it last published, and the run shows a warning.
 - **npm test:** the message names the project, link or file.
 - **npm run e2e:** download `failed-tests` at the bottom of the run to see pictures.
 

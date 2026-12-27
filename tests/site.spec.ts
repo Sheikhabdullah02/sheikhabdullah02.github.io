@@ -23,8 +23,8 @@ test('loads, starts its first model and reports no errors', async ({ page }) => 
 test('every project can be read without JavaScript', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage()
   await page.goto('/')
-  await expect(page.locator('.work > li').last()).toBeVisible()
-  expect(await page.locator('.work > li').count()).toBeGreaterThan(40)
+  await expect(page.locator('#all-projects .work > li').last()).toBeVisible()
+  expect(await page.locator('#all-projects .work > li').count()).toBeGreaterThan(40)
 })
 
 test('the menu, project areas and project details work', async ({ page }) => {
@@ -34,8 +34,8 @@ test('the menu, project areas and project details work', async ({ page }) => {
   const area = page.getByRole('group', { name: 'Project areas' }).getByRole('button', { name: /Cybersecurity/ })
   await area.click()
   await expect(area).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.work:visible')).toHaveCount(1)
-  const first = page.locator('.work:visible > li').first()
+  await expect(page.locator('#all-projects .work:visible')).toHaveCount(1)
+  const first = page.locator('#all-projects .work:visible > li').first()
   await first.locator('summary').click()
   await expect(first.locator('.facts')).toBeVisible()
 })
@@ -81,7 +81,14 @@ for (const width of [390, 1440])
   test(`passes the automatic accessibility rules at ${width} pixels`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
     const page = await context.newPage()
-    await page.goto('/')
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
-    expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([])
+    for (const path of ['/', '/work/xtreme/', '/notes/leaky-heart-disease-score/']) {
+      const errors = watch(page)
+      await page.goto(path)
+      // Open every fold, so its text is checked too.
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true }))
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(violations.map((v) => `${path} ${v.id}: ${v.nodes[0].target}`)).toEqual([])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      expect(errors).toEqual([])
+    }
   })

@@ -1,6 +1,6 @@
 # Portfolio
 
-The website of Sheikh Abdullah, software developer working on AI and intelligent systems. One page in warm ivory, charcoal and terracotta, built with React, TypeScript, Vite and three.js. Each main section has its own 3D model that visitors can take apart.
+The website of Sheikh Abdullah, software developer working on AI and intelligent systems. One page and ten articles in cream, green and scarlet, built with React, TypeScript, Vite and three.js. Each main section has its own 3D model that visitors can take apart.
 
 ## Run it
 
@@ -23,18 +23,19 @@ npm run dev
 | `npm run links` | Opens every outside link |
 | `npm run check` | Lint, build and all tests |
 
-Without a token, the GitHub section shows a link to the live profile instead. To see real activity locally, set `GITHUB_TOKEN` to a token of your own before running a command. Never commit it.
+Without a working token, the GitHub section uses the data already on the live site, or a link to the profile if that is missing too. To fetch fresh activity, set `GITHUB_TOKEN` to a token of your own before running a command. Never commit it.
 
 ## Change the content
 
 Everything written on the site is in [`src/content.ts`](src/content.ts).
 
 - **Contact:** change `linkedin` or `email` in `profile`.
-- **CV:** put the file at `public/cv.pdf` and set `cv` to `'./cv.pdf'`. The Download CV button then appears.
+- **CV:** replace `public/Sheikh_Abdullah_Resume.pdf`. This public copy leaves out the phone number.
 - **Experience, education and skills:** edit `experience`, `education` and `channels`.
 - **Featured projects:** give its `study` a `result`, then add its title to `featured` in `src/components/Projects.tsx`.
 - **Projects without public results:** these are in `experiments`. Add a score only when its report can be linked.
-- **Projects:** every project needs a `study` with its problem, method, tests and limits. Set `repo` to the repository name. The link is hidden while GitHub reports that the repository is not public. Put screenshots in `public/projects/` and point `image` at them. `image.dark` is the version for the charcoal and green sections.
+- **Projects:** every project needs a `study` with its problem, method, tests and limits. Set `repo` to the repository name. The link is hidden while GitHub reports that the repository is not public. Put screenshots in `public/projects/` and point `image` at them.
+- **Case studies and articles:** write `content/work/<slug>.md` or `content/notes/<slug>.md`, then list it in `caseStudies` or `notes`. `npm test` compares the two.
 
 ## Deploy
 
@@ -50,7 +51,9 @@ If the site moves to another address, update the links in `index.html`.
 
 | Path | Contents |
 |---|---|
-| `src/styles.css` | The whole design. Colours are the variables at the top. |
+| `src/styles.css` | The whole design. Colours are the variables at the top: `#E6E1C6`, `#0F4A3C` and `#F2351F`, with a few supporting shades. |
+| `content/` | Case studies and articles, in Markdown |
+| `scripts/articles.mjs` | Turns them into pages |
 | `src/studio/models.ts` | The eight 3D models |
 | `src/studio/stage.ts` | Light, camera and motion shared by all models |
 | `src/studio/kit.ts` | Materials and basic shapes |

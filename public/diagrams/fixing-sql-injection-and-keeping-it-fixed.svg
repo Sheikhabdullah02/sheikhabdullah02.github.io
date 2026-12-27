@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif">
+<title id="t">One input, two ways to build the query</title>
+<desc id="d">Joined into the SQL text, the input changes the query and returns four rows. Sent as a bound value, it matches no id.</desc>
+<rect width="960" height="480" fill="#F7F5EA"/>
+<rect x="25" y="170" width="215" height="140" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="132.5" y="232.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Input</text>
+<text x="132.5" y="266.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">1 OR 1=1</text>
+<polyline points="240,205 265,205 265,97 286,97" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="300,97 286,89 286,105" fill="#F2351F"/>
+<polyline points="240,275 265,275 265,383 286,383" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="300,383 286,375 286,391" fill="#0F4A3C"/>
+<rect x="300" y="30" width="360" height="135" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="480" y="89.6" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Joined into the SQL</text>
+<text x="480" y="123.6" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">WHERE id = 1 OR 1=1</text>
+<rect x="730" y="30" width="205" height="135" fill="#F7F5EA" stroke="#F2351F" stroke-width="5"/>
+<text x="832.5" y="89.6" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">4 rows</text>
+<text x="832.5" y="123.6" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">every user</text>
+<polyline points="660,97 716,97" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="730,97 716,89 716,105" fill="#F2351F"/>
+<rect x="300" y="315" width="360" height="135" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="480" y="374.6" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Sent as a value</text>
+<text x="480" y="408.6" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">WHERE id = ?</text>
+<rect x="730" y="315" width="205" height="135" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="832.5" y="374.6" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F5EA">0 rows</text>
+<text x="832.5" y="408.6" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">no such id</text>
+<polyline points="660,383 716,383" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="730,383 716,375 716,391" fill="#0F4A3C"/>
+<text x="300" y="232" text-anchor="start" font-size="26" font-weight="400" fill="#14231E">Above, the input becomes code.</text>
+<text x="300" y="268" text-anchor="start" font-size="26" font-weight="400" fill="#14231E">Below, it stays data.</text>
+</svg>

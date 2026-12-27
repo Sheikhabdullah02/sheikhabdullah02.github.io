@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/inter/wght.css'
 import '@fontsource-variable/martian-mono/wght.css'
 import '@fontsource-variable/manrope/wght.css'
+import '@fontsource/imperial-script/latin-400.css'
 import './styles.css'
 import { App } from './App'
 

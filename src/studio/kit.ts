@@ -3,8 +3,8 @@ import { BoxGeometry, BufferGeometry, CatmullRomCurve3, Color, CylinderGeometry,
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 const matte = (color: string, roughness = 0.72, metalness = 0) => () => new MeshStandardMaterial({ color, roughness, metalness })
-export const ivory = matte('#e6dac8'), clay = matte('#a1451f', 0.62), orange = matte('#bd5226', 0.55), forest = matte('#2f4c41', 0.55),
-  coal = matte('#282c2a', 0.42, 0.55), copper = matte('#c07048', 0.32, 1), bronze = matte('#8f6c49', 0.36, 1), steel = matte('#b8b1a5', 0.38, 1), pale = matte('#fff8ee', 0.6)
+export const ivory = matte('#E6E1C6'), clay = matte('#1f6350', 0.62), orange = matte('#F2351F', 0.55), forest = matte('#0F4A3C', 0.55),
+  coal = matte('#14231e', 0.42, 0.55), copper = matte('#5f8f7e', 0.32, 1), bronze = matte('#8b917c', 0.36, 1), steel = matte('#b9bdb0', 0.38, 1), pale = matte('#f7f5ea', 0.6)
 
 export const v = (x: number, y: number, z: number) => new Vector3(x, y, z)
 /** Where a numbered label points, measured from the part. */

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif">
+<title id="t">How a visitor receives the XTREME site</title>
+<desc id="d">PHP builds pages from the existing database. Capable devices get 3D scenes and other devices get a still picture.</desc>
+<rect width="960" height="480" fill="#F7F5EA"/>
+<rect x="25" y="30" width="250" height="130" fill="#F7F5EA" stroke="#C9C5A8" stroke-width="2"/>
+<text x="150" y="87.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Database</text>
+<text x="150" y="121.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">and admin panel</text>
+<rect x="355" y="30" width="250" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="480" y="87.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">PHP 8.3</text>
+<text x="480" y="121.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">builds the page</text>
+<rect x="685" y="30" width="250" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="810" y="87.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Browser</text>
+<text x="810" y="121.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">can it show 3D?</text>
+<polyline points="275,95 341,95" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="355,95 341,87 341,103" fill="#0F4A3C"/>
+<polyline points="605,95 671,95" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="685,95 671,87 671,103" fill="#F2351F"/>
+<rect x="500" y="315" width="435" height="130" fill="#0F4A3C" stroke="#0F4A3C" stroke-width="3"/>
+<text x="717.5" y="372.1" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F5EA">three.js scene</text>
+<text x="717.5" y="406.1" text-anchor="middle" font-size="26" font-weight="400" fill="#F7F5EA">opens as you scroll</text>
+<rect x="25" y="315" width="400" height="130" fill="#F7F5EA" stroke="#0F4A3C" stroke-width="3"/>
+<text x="225" y="372.1" text-anchor="middle" font-size="26" font-weight="600" fill="#14231E">Still picture</text>
+<text x="225" y="406.1" text-anchor="middle" font-size="26" font-weight="400" fill="#14231E">WebP, several sizes</text>
+<polyline points="840,160 840,301" fill="none" stroke="#F2351F" stroke-width="3"/>
+<polygon points="840,315 832,301 848,301" fill="#F2351F"/>
+<polyline points="750,160 750,235 225,235 225,301" fill="none" stroke="#0F4A3C" stroke-width="3"/>
+<polygon points="225,315 217,301 233,301" fill="#0F4A3C"/>
+<text x="858" y="245" text-anchor="start" font-size="28" font-weight="600" fill="#14231E">Yes</text>
+<text x="440" y="222" text-anchor="start" font-size="28" font-weight="600" fill="#0F4A3C">No</text>
+</svg>

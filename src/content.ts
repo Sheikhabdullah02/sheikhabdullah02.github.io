@@ -6,8 +6,7 @@ export const profile = {
   github: 'https://github.com/sheikhabdullah-dev',
   linkedin: 'https://www.linkedin.com/in/sheikh-abdullah-4587b1247',
   email: 'sheikhabdullah098760@gmail.com',
-  // PLACEHOLDER: put the file at public/cv.pdf and set this to './cv.pdf'. The Download CV button then appears.
-  cv: '',
+  cv: './Sheikh_Abdullah_Resume.pdf',
 }
 
 export const sections = [
@@ -48,20 +47,42 @@ export const channels: { name: string; does: string[]; core: string[]; used: str
 ]
 
 type Link = { text: string; href: string }
-export const experience: { name: string; role: string; kind: string; text: string; links?: Link[] }[] = [
-  { kind: 'Internship', name: 'PIA Engineering & Maintenance', role: 'Engineering intern', text: 'I spent time in Base Maintenance and the Digital Systems shops, and saw how cockpit equipment is looked after.' },
-  { kind: 'Internship', name: 'CodeAlpha', role: 'Data science intern', text: 'I built Rotten Food Detection, a PyTorch image classifier that uses transfer learning to tell acceptable food from spoiled food, and evaluated the model.' },
-  { kind: 'Website project', name: 'XTREME Systems and Technologies', role: 'Website redesign, live since December 2026', text: 'A security and energy company with 53 products. Visitors can now open the products in 3D and see how they connect.', links: [{ text: 'Visit the website', href: 'https://xs-technologies.com/' }, { text: 'Read the case study', href: `${profile.github}/sheikhabdullah-dev.github.io/tree/main/case-studies/xtreme` }] },
-  { kind: 'Website project', name: 'Academia Assistance', role: 'Website, live', text: 'A study support service, with learning guides, a contact form and a calculator that estimates the cost.', links: [{ text: 'Visit the website', href: 'https://academiaassistance.com/' }] },
+export const experience: { name: string; role: string; when: string; text: string; links?: Link[] }[] = [
+  { when: 'Jul 2025 to present', name: 'Xclusive Solutions', role: 'Software Head', text: 'I lead system design and full-cycle development, turn business goals into technical roadmaps, and mentor the developers.' },
+  { when: 'Jul 2024 to Jul 2025', name: 'Xclusive Solutions', role: 'Team Lead', text: 'I guided a team through software development, system design and architecture, and kept stakeholders informed about quality and deadlines.' },
+  { when: 'Jan 2023 to present', name: 'Freelance', role: 'Developer', text: 'I build data tools, databases, websites and machine learning models, and explain the results to the people who use them.' },
+  { when: 'Jul to Aug 2024', name: 'PIA Engineering & Maintenance', role: 'Engineering Intern', text: 'I assisted with aircraft maintenance and inspections, and saw how cockpit equipment is looked after in the Digital Systems shops.' },
+  { when: 'Jan to Jun 2024', name: 'System Nexgen', role: 'Odoo Developer', text: 'I customised Odoo and wrote modules in Python and PostgreSQL for sales, inventory and accounting.' },
+  { when: 'Jun to Jul 2024', name: 'M-Labs', role: 'Game Development Intern', text: 'I made small modules and interactive simulations with visual scripting.' },
+  { when: 'Internship', name: 'Code Alpha', role: 'Data Science Intern', text: 'I built Rotten Food Detection, a PyTorch image classifier that uses transfer learning to tell acceptable food from spoiled food, and evaluated the model.' },
+  { when: 'Internship', name: 'Code Alpha', role: 'Machine Learning Intern', text: 'I developed machine learning workflows and built models to support predictions.' },
 ]
 
-export const education = { name: 'Computer Systems Engineering', where: 'UIT University, Karachi, Pakistan', when: 'In progress' }
+/** Websites that are live now. */
+export const websites: { name: string; text: string; links: Link[] }[] = [
+  { name: 'XTREME Systems and Technologies', text: 'A security and energy company with 53 products, live since December 2026. Visitors can open the products in 3D and see how they connect.', links: [{ text: 'Visit the website', href: 'https://xs-technologies.com/' }, { text: 'Read the case study', href: './work/xtreme/' }] },
+  { name: 'Academia Assistance', text: 'A study support service, with learning guides, a contact form and a calculator that estimates the cost.', links: [{ text: 'Visit the website', href: 'https://academiaassistance.com/' }] },
+]
+
+export const education = { name: 'Computer Systems Engineering', where: 'UIT University (UIT-NED), Karachi', when: '2025' }
+
+export const certificates = ['Introduction to IoT, Cisco Networking Academy', 'Introduction to Cloud Security, Simplilearn', 'Introduction to Ethical Hacking', 'Foundations: Data, Data, Everywhere, Google', 'Software Development Life Cycle Fundamentals, Great Learning', 'From Nand to Tetris, Hebrew University of Jerusalem']
 
 /** Work with no public code or results yet. Add a score here only when its report can be linked. */
 export const experiments: { concept: 'eeg' | 'food' | 'local'; kind: string; title: string; problem: string; text: string; limit: string; stack: string }[] = [
   { concept: 'eeg', kind: 'Academic research', title: 'EEG-based dementia classification', problem: 'Can a short EEG recording help separate people with dementia from people without it?', text: 'I worked with a Muse 2 headset to collect and test EEG data, split the signal into frequency bands, and compared two classifiers, SVM and KNN. The data is kept in a database.', limit: 'A research experiment, not a way to diagnose anyone.', stack: 'Python, SVM, KNN, Muse 2, SQL' },
   { concept: 'food', kind: 'Internship project', title: 'Rotten Food Detection', problem: 'Can a photo show whether food is acceptable or spoiled?', text: 'A convolutional neural network that starts from layers already trained on other images, so it needs fewer food photos. Only its last part learns about food.', limit: 'It judges a photo, not whether food is safe to eat.', stack: 'Python, PyTorch, CNN, transfer learning' },
   { concept: 'local', kind: 'Prototype', title: 'StudentHubAI', problem: 'Can small tasks be automated without sending anything to the cloud?', text: 'Python sends a task to Ollama, which runs a Qwen language model on my own computer and returns the reply.', limit: 'A prototype, not a released product.', stack: 'Python, Ollama, Qwen' },
+]
+
+/** Titles with a page of their own, written in content/work/<slug>.md */
+export const caseStudies: Record<string, string> = { 'XTREME website': 'xtreme', Clausewright: 'clausewright', Mirrorbeat: 'mirrorbeat', Breachwright: 'breachwright', Terravolt: 'terravolt', Nodeweaver: 'nodeweaver', Ripplecortex: 'ripplecortex' }
+
+/** Articles, written in content/notes/<slug>.md */
+export const notes: [slug: string, title: string, text: string][] = [
+  ['leaky-heart-disease-score', 'Why a 99.5% heart disease score was really about 82%', 'Repeated patients let a model remember the answers. How to find the copies and test fairly.'],
+  ['attack-detectors-and-new-attacks', 'Why 99% became 82% when the attacks were new', 'Five attack detectors look excellent on one test. On the official test file, the order changes.'],
+  ['fixing-sql-injection-and-keeping-it-fixed', 'Fixing SQL injection and keeping it fixed', 'The repair takes two lines. A test stops the old bug from coming back.'],
 ]
 
 export type Status = 'Completed' | 'In progress' | 'Research' | 'Prototype'
@@ -84,7 +105,7 @@ export type Project = {
   /** A live version people can open. */
   live?: string
   /** A real figure or screenshot in public/. Every project has either this or output. */
-  image?: { src: string; dark?: string; alt: string; caption?: string; width: number; height: number; screenshot?: boolean }
+  image?: { src: string; alt: string; caption?: string; width: number; height: number; screenshot?: boolean }
   /** What the program printed when it was run, shortened. */
   output?: { command: string; text: string }
 }
@@ -112,16 +133,16 @@ export const projects: Project[] = [
     what: 'Policy answers with proof',
     status: 'Completed',
     repo: 'clausewright',
-    summary: 'Answers questions about policy documents, and every sentence points to its clause. On 34 hand-labelled questions, the right clause was in the top three 96% of the time. Built with AI assistance.',
+    summary: 'Answers questions about policy documents, and every sentence points to its clause. The right clause was in the top three for 23 of 24 answerable test questions. Built with AI assistance.',
     study: {
       problem: 'Long policies hide their answers, and a chatbot can sound sure when it is wrong.',
       approach: 'It splits policies into numbered clauses, answers only from the best matches, and checks each sentence against the clause it cites.',
-      result: 'The right clause was in the top three for 96% of 34 test questions. 79% of answers were judged correct, and none made a claim without support.',
+      result: 'The right clause was in the top three for 23 of 24 answerable test questions. An automatic check marked 19 of the 24 answers correct.',
       tested: '34 questions labelled by hand, plus 82 automated tests. It ran offline, without a language model.',
       limit: 'It wrongly declined two questions and answered one it should have declined. The sample policies are invented.',
     },
     stack: ['Python', 'BM25 search', 'Gemini'],
-    image: { src: './projects/clausewright.webp', dark: './projects/clausewright-dark.webp', screenshot: true, width: 1200, height: 705, alt: 'A policy question answered in short sentences, each with a numbered link to its clause.', caption: 'An answer linked to its clauses' },
+    image: { src: './projects/clausewright.webp', screenshot: true, width: 1200, height: 705, alt: 'A policy question answered in short sentences, each with a numbered link to its clause.', caption: 'An answer linked to its clauses' },
   },
   {
     area: 'ai',
@@ -154,7 +175,7 @@ export const projects: Project[] = [
       limit: '302 patients is a small group. This is a lesson about data, not a medical tool.',
     },
     stack: ['Python', 'scikit-learn'],
-    image: { src: './projects/mirrorbeat.webp', dark: './projects/mirrorbeat-dark.webp', width: 1200, height: 705, alt: 'Bar chart of six models. Scores near 99% with repeated patients fall to between 73% and 83% when each patient is counted once.' },
+    image: { src: './projects/mirrorbeat.webp', width: 1200, height: 705, alt: 'Bar chart of six models. Scores near 99% with repeated patients fall to between 73% and 83% when each patient is counted once.' },
   },
   {
     area: 'ai',
@@ -315,7 +336,7 @@ export const projects: Project[] = [
       limit: 'The dataset has no addresses or times, so matching is rough. The live run raised only 12 alerts, none from the custom rules.',
     },
     stack: ['Python', 'XGBoost', 'Snort'],
-    image: { src: './projects/intruvane.webp', dark: './projects/intruvane-dark.webp', width: 1200, height: 705, alt: 'Bar chart of false alarms. Alerting when either one says so: 63.9%. The model alone: 3.0%. A weighted mix: 2.4%. Only when both agree: 0.1%.' },
+    image: { src: './projects/intruvane.webp', width: 1200, height: 705, alt: 'Bar chart of false alarms. Alerting when either one says so: 63.9%. The model alone: 3.0%. A weighted mix: 2.4%. Only when both agree: 0.1%.' },
   },
   {
     area: 'security',
@@ -372,16 +393,16 @@ export const projects: Project[] = [
     what: 'Ten attack detectors compared',
     status: 'Completed',
     repo: 'packetarium',
-    summary: 'Ten models on public network traffic. They score 99% on familiar attacks, so I tested five again on attacks they had never seen. The best fell to 82%, and the winner changed.',
+    summary: 'Ten models on public network traffic. They score 99% on familiar traffic, so I tested five again on a harder file with new kinds of attack. The best fell to 82%, and the winner changed.',
     study: {
       problem: 'Attack detectors often score 99% because the test repeats attacks they already know.',
-      approach: 'I compared ten models on two public datasets, then tested five again on a file with attacks they had never seen.',
+      approach: 'I compared ten models on two public datasets, then tested five again on a harder file that includes new kinds of attack.',
       result: 'The best fell to 82%, and a different model won.',
       tested: 'The official test file, where 3,750 of 22,544 connections are kinds of attack no model has seen.',
       limit: 'None of them is good enough to guard a network alone.',
     },
     stack: ['Python', 'scikit-learn', 'TensorFlow'],
-    image: { src: './projects/packetarium.webp', dark: './projects/packetarium-dark.webp', width: 1200, height: 705, alt: 'Chart of five models. All drop on the official test, and the neural network keeps the most, at 82%.' },
+    image: { src: './projects/packetarium.webp', width: 1200, height: 705, alt: 'Chart of five models. All drop on the official test, and the neural network keeps the most, at 82%.' },
   },
   {
     area: 'security',
@@ -457,10 +478,10 @@ export const projects: Project[] = [
     study: {
       problem: 'Adding computers does not always add speed.',
       approach: 'MPI shares slices of one sum between a head machine and two workers, which then combine the total.',
-      tested: 'The best of five runs at one, two, four and six processes.',
+      tested: 'Timed runs at one, two, four and six processes.',
       limit: 'The Azure times came from an earlier version. The published script is a rewrite, so its times will differ.',
     },
-    stack: ['Azure', 'C', 'MPI', 'Linux'],
+    stack: ['Azure', 'Python', 'MPI', 'Linux'],
     image: { src: './projects/nodeweaver.webp', width: 1200, height: 705, alt: 'Line chart of measured speed against perfect speed, reaching 3.44 times on six processes.' },
   },
   {
@@ -536,12 +557,12 @@ export const projects: Project[] = [
     summary: 'Cleans sleep EEG from 30 patients in a public dataset, finds fast 80 to 250 Hz ripples and compares two types of epilepsy. Ripples looked more frequent in the focal group, but the difference was not statistically significant.',
     study: {
       problem: 'Fast brain ripples may differ between types of epilepsy, but they are hard to separate from muscle activity.',
-      approach: 'The recordings are filtered and cleaned with ICA. Ripples are then detected in deep sleep and compared by group.',
+      approach: 'The recordings are filtered. Ripples are then detected in deep sleep and compared by group.',
       tested: 'Welch and permutation tests on 21 focal and 8 generalized patients (p = 0.077 and 0.267).',
       limit: 'Small, uneven groups, and scalp EEG picks up muscle activity in the same range. Treat it as exploratory.',
     },
     stack: ['MATLAB', 'EEGLAB'],
-    image: { src: './projects/eeg-ripple-map.webp', dark: './projects/eeg-ripple-map-dark.webp', width: 1200, height: 705, alt: 'Two scalp maps of ripple rate. Focal epilepsy is warmer overall, strongest at the front left. Generalized epilepsy is cooler, with one peak in the centre.' },
+    image: { src: './projects/eeg-ripple-map.webp', width: 1200, height: 705, alt: 'Two scalp maps of ripple rate. Focal epilepsy is warmer overall, strongest at the front left. Generalized epilepsy is cooler, with one peak in the centre.' },
   },
   {
     area: 'matlab',
@@ -822,9 +843,6 @@ export const projects: Project[] = [
     title: 'XTREME website',
     what: 'A camera that opens as you scroll',
     status: 'Completed',
-    repo: 'sheikhabdullah-dev.github.io',
-    folder: 'case-studies/xtreme',
-    linkText: 'Read the case study',
     summary: 'The redesigned website of a security and energy company, now live with 109 pages. Scrolling takes its products apart in 3D and follows one cable from a camera to a battery and a fire suppression system.',
     study: {
       problem: 'A company with 53 security and energy products, and one website to explain them.',

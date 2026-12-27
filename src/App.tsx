@@ -3,12 +3,12 @@ import type { Area } from './content'
 import type { Rhythm } from './rhythms'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
-import { About, Skills, Research, Experience, Contact } from './components/Sections'
+import { About, Skills, Research, Experience, Writing, Contact } from './components/Sections'
 import { Archive, Featured } from './components/Projects'
 import { GitHub } from './components/GitHub'
 
 // Sections without their own entry in the menu.
-const home: Record<string, string> = { 'all-projects': 'projects', security: 'tools' }
+const home: Record<string, string> = { 'all-projects': 'projects', security: 'tools', writing: 'projects' }
 
 export function App() {
   const [active, setActive] = useState('top')
@@ -41,6 +41,7 @@ export function App() {
         <Featured published={published} />
         <Research published={published} motion={motion} rhythm={rhythm} onRhythm={setRhythm} />
         <Archive area={area} onSelect={setArea} published={published} />
+        <Writing />
         <Experience />
         <GitHub onData={setPublished} />
         <Contact motion={motion} />

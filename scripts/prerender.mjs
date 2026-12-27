@@ -2,6 +2,7 @@
 // dist/index.html, so readers without JavaScript (most AI crawlers, some search bots) see everything.
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { writeArticles } from './articles.mjs'
 
 process.env.NODE_ENV = 'production'
 const { createServer } = await import('vite')
@@ -57,9 +58,11 @@ put('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv=
 put('</head>', `  <script type="application/ld+json">${json}</script>\n  </head>`)
 put('<div id="root"></div>', `<div id="root">${body}</div>`)
 writeFileSync(file, html)
+const pages = writeArticles({ site, profile, policy, css: html.match(/href="\.\/(assets\/index-[^"]+\.css)"/)[1] })
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site}</loc><lastmod>${modified}</lastmod></url>
+${pages.map((p) => `  <url><loc>${p.url}</loc><lastmod>${p.date}</lastmod></url>`).join('\n')}
 </urlset>
 `)
-console.log(`Wrote ${projects.length} projects into the page.`)
+console.log(`Wrote ${projects.length} projects into the page, and ${pages.length} articles.`)

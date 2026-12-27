@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { shape, signalSvg } from './github-data.mjs'
+import { load, shape, signalSvg } from './github-data.mjs'
 
 const user = (nodes, counts) => ({
   followers: { totalCount: 1 },
@@ -20,4 +20,13 @@ test('an empty account gives a flat, valid trace', () => {
   const svg = signalSvg(shape(user([], [0, 0, 0])))
   assert.doesNotMatch(svg, /NaN|Infinity/)
   assert.match(svg, /0 contributions/)
+})
+
+test('a refused token falls back to the last published data, then to nothing', async () => {
+  const old = { updated: '2026-01-01', days: [], repos: [] }
+  const site = (answer) => async (url) => url.includes('api.github.com') ? { ok: false, status: 401 } : answer
+  assert.deepEqual(await load('bad', site({ ok: true, json: async () => old })), old)
+  assert.equal(await load('bad', site({ ok: false, status: 404 })), null)
+  assert.equal(await load('bad', site({ ok: true, json: async () => null })), null)
+  assert.equal(await load('', async () => { throw new Error('offline') }), null)
 })

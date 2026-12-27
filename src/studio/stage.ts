@@ -99,7 +99,7 @@ class View {
     const [hw, hh] = this.model.size, reach = max(hw, hh) * 1.3
     this.scene.environment = light
     this.scene.environmentIntensity = 0.5
-    const sun = new DirectionalLight('#ffeedd', 2.7)
+    const sun = new DirectionalLight('#fff7e8', 2.7)
     sun.position.set(-3.2, 6.5, 4.6)
     sun.castShadow = true
     sun.shadow.mapSize.setScalar(1024)
@@ -107,12 +107,12 @@ class View {
     sun.shadow.normalBias = 0.025
     sun.shadow.bias = -0.0008
     Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 18 })
-    const ground = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ color: '#2b1c12', opacity: 0.3 }))
+    const ground = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ color: '#0c1f19', opacity: 0.3 }))
     ground.rotation.x = -PI / 2
     ground.position.y = this.model.floor
     ground.receiveShadow = true
     this.model.root.traverse((o) => { if (o instanceof Mesh) o.castShadow = o.receiveShadow = true })
-    this.scene.add(sun, new HemisphereLight('#fff6ea', '#7a5a45', 0.35), ground, this.model.root)
+    this.scene.add(sun, new HemisphereLight('#fffaf0', '#5b6e62', 0.35), ground, this.model.root)
     this.sizes = new ResizeObserver(() => this.resize())
     this.sizes.observe(canvas)
     // Assembles once enough of it can be seen. A picture that has started keeps its state when it leaves.
@@ -229,11 +229,17 @@ class View {
     gl.render(this.scene, camera)
     this.ctx.clearRect(0, 0, W, H)
     this.ctx.drawImage(el, 0, el.height - H, W, H, 0, 0, W, H)
+    const placed: [number, number][] = []
     model.parts?.forEach((_, i) => {
       const p = model.parts![i]
       p.localToWorld(part.copy(p.userData.label ?? ORIGIN)).project(camera)
       const mark = this.options.marks[i]
-      if (mark) mark.style.transform = `translate(${round(((part.x + 1) / 2) * this.w)}px, ${round(((1 - part.y) / 2) * this.h)}px)`
+      let x = ((part.x + 1) / 2) * this.w
+      const y = ((1 - part.y) / 2) * this.h
+      // A label that would cover an earlier one moves aside.
+      for (const [px, py] of [...placed].sort((a, b) => a[0] - b[0])) if (Math.abs(px - x) < 28 && Math.abs(py - y) < 28) x = px + 28
+      placed.push([x, y])
+      if (mark) mark.style.transform = `translate(${round(x)}px, ${round(y)}px)`
     })
   }
 

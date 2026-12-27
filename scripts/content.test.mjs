@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { read } from './articles.mjs'
+import { items } from '../src/hero-topics.ts'
 import { areas, caseStudies, notes, profile, projects } from '../src/content.ts'
 
 test('every project is complete and its pictures exist', () => {
@@ -27,7 +28,8 @@ test('every project is complete and its pictures exist', () => {
 test('the built page can be read without JavaScript', () => {
   const html = readFileSync('dist/index.html', 'utf8')
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!-- -->/g, '').replaceAll('&#x27;', "'").replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&gt;', '>').replaceAll('&lt;', '<')
-  assert.ok(text.includes('I build it, then I try to break it.'))
+  // The approved opening, word for word.
+  for (const line of ['I build it. Break it. Understand it. Rebuild it.', 'Curiosity builds. Skepticism makes it better.', 'I have a habit of asking one question too many. A business problem can lead me into building an application, a curious pattern can turn into an AI experiment, and a brain signal can send me down a biomedical rabbit hole. I follow the trail and build things along the way. Before long, I’m trying my hardest to break them, questioning the results and finding things I wasn’t even looking for. I guess I just have trouble leaving things unexplored.']) assert.ok(text.replace(/<[^>]+>/g, '').includes(line), line)
   for (const p of projects) assert.ok(text.includes(p.summary), `${p.title} is not in the page`)
   assert.equal(html.match(/<h1/g).length, 1)
   assert.doesNotMatch(html, /noindex/)
@@ -47,6 +49,10 @@ test('the built page can be read without JavaScript', () => {
   assert.ok(ids.includes(data[1].mainEntity['@id']))
   assert.equal(data[3].itemListElement.length, projects.length)
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `#${id} leads nowhere`)
+})
+
+test('every topic in the hero leads to a page or a project that exists', () => {
+  for (const { id, link } of items) assert.ok(link.startsWith('./') ? existsSync(`dist/${link}index.html`) : projects.some((p) => link === `${profile.github}/${p.repo}`), `${id}: ${link}`)
 })
 
 test('every article is linked, complete and leads nowhere wrong', () => {
@@ -70,7 +76,7 @@ test('the page stays within its size budget', () => {
   const js = readdirSync('dist/assets').find((x) => /^index-.*\.js$/.test(x)), css = readdirSync('dist/assets').find((x) => /^index-.*\.css$/.test(x))
   for (const [what, kb, limit, least = 0] of [
     ['page', size('dist/index.html'), 45, 20], ['first JavaScript', size(`dist/assets/${js}`), 110, 40], ['styles', size(`dist/assets/${css}`), 15, 4],
-    ['3D engine (loaded later)', built('stage'), 160], ['3D models (loaded later)', built('models'), 15],
+    ['3D engine (loaded later)', readdirSync('dist/assets').filter((x) => x.endsWith('.js') && x !== js && !x.startsWith('models')).reduce((sum, x) => sum + size(`dist/assets/${x}`), 0), 170, 100], ['3D models (loaded later)', built('models'), 20],
     ['brain, wide', size('public/models/brain-wide.bin'), 600], ['brain, phone', size('public/models/brain-phone.bin'), 300],
   ]) {
     console.log(`${what}: ${kb.toFixed(0)} kB of ${limit}`)

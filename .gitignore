@@ -5,3 +5,4 @@ public/signal.svg
 test-results
 playwright-report
 health.md
+tsconfig.tsbuildinfo

@@ -1,8 +1,8 @@
 // One WebGL renderer draws every model on the page, then copies the picture to that model's own canvas.
 // A model never animates itself: its pose is calculated from the progress values in Pose. So a part always
 // returns to exactly where it started, and two animations can never pull on it at once.
-import { NeutralToneMapping, DirectionalLight, HemisphereLight, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, Vector3, WebGLRenderer, type Group, type Object3D, type Texture } from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { BackSide, BoxGeometry, MeshBasicMaterial, NeutralToneMapping, DirectionalLight, HemisphereLight, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, Vector3, WebGLRenderer, type Group, type Object3D, type Texture } from 'three'
+import { Spring } from './physics'
 
 export type Pose = {
   enter: number // 0 to 1 while the model assembles.
@@ -11,6 +11,7 @@ export type Pose = {
   t: number // Seconds of motion so far.
   amp: number
   freq: number
+  push: number // Turning force on the model, which loose cables feel.
 }
 type Aim = { yaw: number; pitch: number; zoom?: number }
 export type Model = {
@@ -43,6 +44,16 @@ let light: Texture
 const views = new Set<View>()
 let raf = 0, last = 0
 
+/** The room that metal and lacquer reflect: a dim studio with one large soft lamp above, a tall one on each side and a warm card in front. */
+function studio() {
+  const s = new Scene(), lamp = (color: string, power: number, w: number, h: number, d: number, x: number, y: number, z: number) => {
+    const m = new MeshBasicMaterial({ color, side: BackSide }); m.color.multiplyScalar(power); if (w < 20) m.side = 0
+    const o = new Mesh(new BoxGeometry(w, h, d), m); o.position.set(x, y, z); s.add(o)
+  }
+  lamp('#8d9286', 0.55, 24, 16, 24, 0, 0, 0); lamp('#fffdf5', 9, 9, 0.2, 6, -1, 7, 1); lamp('#fff6e6', 9, 0.2, 9, 2.2, -10, 1, 3); lamp('#eefaf4', 5, 0.2, 9, 1.4, 10, 2, -2); lamp('#E6E1C6', 2.2, 10, 3, 0.2, 2, -1, 11); lamp('#a9ab98', 0.9, 22, 0.2, 22, 0, -7.5, 0)
+  return s
+}
+
 /** Throws when the browser has no WebGL. The caller then keeps the still picture. */
 function renderer() {
   if (gl) return gl
@@ -52,16 +63,14 @@ function renderer() {
   r.shadowMap.enabled = true
   r.shadowMap.type = PCFShadowMap
   r.autoClear = false
-  const room = new RoomEnvironment()
-  light = new PMREMGenerator(r).fromScene(room, 0.05).texture
-  room.dispose()
+  light = new PMREMGenerator(r).fromScene(studio(), 0.02).texture
   // After a lost context the canvases keep their last picture.
   r.domElement.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); views.clear() })
   return (gl = r)
 }
 
 class View {
-  pose: Pose = { enter: 0, open: 0, step: 0, t: 0, amp: 1, freq: 1 }
+  pose: Pose = { enter: 0, open: 0, step: 0, t: 0, amp: 1, freq: 1, push: 0 }
   scene = new Scene()
   camera = new PerspectiveCamera(FOV, 1, 1, 60)
   ctx: CanvasRenderingContext2D
@@ -73,7 +82,8 @@ class View {
   stepping = 0
   wave = { amp: 1, freq: 1 }
   want = { open: 0, step: 0, paused: false, auto: false, held: 0 }
-  aim = { yaw: 0, pitch: 0, toYaw: 0, toPitch: 0, drag: 0, spin: 0, held: false }
+  aim = { yaw: 0, pitch: 0, toYaw: 0, toPitch: 0, drag: 0, held: false }
+  table = new Spring(0.55, 0.42) // The turntable under a dragged model: it has weight, so it swings back and settles.
   turned = 0
   life = PLAY
   pace = 16
@@ -98,8 +108,8 @@ class View {
     this.want.auto = !!this.model.steps
     const [hw, hh] = this.model.size, reach = max(hw, hh) * 1.3
     this.scene.environment = light
-    this.scene.environmentIntensity = 0.5
-    const sun = new DirectionalLight('#fff7e8', 2.7)
+    this.scene.environmentIntensity = 0.6
+    const sun = new DirectionalLight('#fff7e8', 2.3)
     sun.position.set(-3.2, 6.5, 4.6)
     sun.castShadow = true
     sun.shadow.mapSize.setScalar(1024)
@@ -111,8 +121,15 @@ class View {
     ground.rotation.x = -PI / 2
     ground.position.y = this.model.floor
     ground.receiveShadow = true
-    this.model.root.traverse((o) => { if (o instanceof Mesh) o.castShadow = o.receiveShadow = true })
-    this.scene.add(sun, new HemisphereLight('#fffaf0', '#5b6e62', 0.35), ground, this.model.root)
+    this.model.root.traverse((o) => { if (o instanceof Mesh) o.castShadow = o.receiveShadow = !o.material.transparent })
+    // A wide lamp overhead leaves the soft, dark edge where a part touches the ground. Phones do without it.
+    if (!narrow) {
+      const top = new DirectionalLight('#fffdf5', 0.45)
+      top.position.set(0.6, 8, 0.4); top.castShadow = true; top.shadow.mapSize.setScalar(512); top.shadow.radius = 7; top.shadow.normalBias = 0.04; top.shadow.bias = -0.001
+      Object.assign(top.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 18 })
+      this.scene.add(top)
+    }
+    this.scene.add(sun, new HemisphereLight('#fffaf0', '#5b6e62', 0.2), ground, this.model.root)
     this.sizes = new ResizeObserver(() => this.resize())
     this.sizes.observe(canvas)
     // Assembles once enough of it can be seen. A picture that has started keeps its state when it leaves.
@@ -188,9 +205,12 @@ class View {
       busy = true
       return now + (goal - now) * k
     }
-    if (!aim.held && !want.open) aim.drag = glide(aim.drag, 0)
+    const { table } = this, before = table.v
+    if (aim.held) { const to = glide(table.x, aim.drag); table.v += ((to - table.x) / dt - table.v) * min(1, dt * 14); table.x = to }
+    else if (want.open) { if (Math.abs(table.v) > 0.002) { busy = true; table.v *= exp(-dt * 3); table.x += table.v * dt } } // Rolls out against friction, and stays.
+    else if (table.x || table.v) { busy = true; for (let i = 0; i < 8; i++) table.step(dt / 8, 0); if (Math.abs(table.x) + Math.abs(table.v) < 0.002) table.x = table.v = 0; aim.drag = table.x }
+    pose.push = dt ? clamp((table.v - before) / dt, -60, 60) : 0
     aim.yaw = glide(aim.yaw, aim.toYaw)
-    aim.spin = glide(aim.spin, aim.drag)
     aim.pitch = glide(aim.pitch, aim.toPitch)
     pose.amp = glide(pose.amp, this.wave.amp)
     pose.freq = glide(pose.freq, this.wave.freq)
@@ -208,8 +228,8 @@ class View {
     const o = pose.open, a = model.closed, b = model.open ?? a, blend = (x: number, y: number) => x + (y - x) * o
     // A turned model comes back to the front by the shorter way, and returns to the same angle on closing.
     const full = 2 * PI, spun = ((((this.turned + PI) % full) + full) % full) - PI
-    model.root.rotation.y = blend(a.yaw, b.yaw) + spun * (1 - o) + aim.yaw + (model.turn ? 0 : aim.spin)
-    if (model.turn) model.turn.rotation.y = aim.spin
+    model.root.rotation.y = blend(a.yaw, b.yaw) + spun * (1 - o) + aim.yaw + (model.turn ? 0 : this.table.x)
+    if (model.turn) model.turn.rotation.y = this.table.x
     const pitch = blend(a.pitch, b.pitch) + aim.pitch, [hw, hh] = model.size
     const far = hh / LENS + 2
     camera.position.set(0, Math.sin(pitch) * far, Math.cos(pitch) * far)

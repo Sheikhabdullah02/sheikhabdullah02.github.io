@@ -1,7 +1,10 @@
-import { Color, DoubleSide, MeshStandardMaterial, PlaneGeometry, Shape, BufferAttribute, Mesh, type Object3D } from 'three'
-import { at, ball, balls, bronze, box, clay, coal, Copies, copper, curve, disc, extrude, forest, group, ivory, label, lathe, lay, orange, pale, ring, rod, rods, steel, tube, v } from './kit'
+import { BoxGeometry, Color, DoubleSide, MeshStandardMaterial, PlaneGeometry, Shape, BufferAttribute, Mesh, type Object3D } from 'three'
+import { at, ball, balls, bolt, box, bronze, clay, coal, coil, Copies, copper, curve, disc, extrude, forest, gold, group, ivory, label, lay, many, orange, pale, print, ring, rod, rods, sheet, steel, tube, v } from './kit'
 import { anatomy, type Anatomy } from './anatomy'
 import { clamp, ease, type Build, type Model } from './stage'
+import { clauses, lens, patients } from './evidence'
+import { drive, fins, lock, meter, security } from './hardware'
+import { globe } from './globe'
 import { wines } from './wines'
 
 const { sin, cos, PI, abs, exp, max, min, floor, hypot } = Math
@@ -11,86 +14,29 @@ const turn = (p: number, i: number, n: number, overlap = 0.6) => { const w = 1 /
 const wrap = (x: number) => x - floor(x)
 const hide = (o: Object3D, k: number) => { o.visible = k > 0.001; o.scale.setScalar(max(k, 0.001)) }
 
-/* 1. Hero: a layered core (what I build) inside three rings (how I test it). */
-const core: Build = () => {
-  const R = 0.78
-  // Slices of one sphere, so the closed core is a perfect ball.
-  const cuts = [-1, -0.52, -0.42, -0.05, 0.05, 0.42, 0.52, 1], skins = [coal(), copper(), forest(), orange(), ivory(), copper(), coal()]
-  const slices = skins.map((skin, i) => {
-    const y0 = cuts[i] * R + (i ? 0.008 : 0), y1 = cuts[i + 1] * R - (i < 6 ? 0.008 : 0), out = [1, 0.965, 1, 1.07, 1, 0.965, 1][i]
-    const edge = Array.from({ length: 25 }, (_, k): [number, number] => { const y = mix(y0, y1, k / 24); return [Math.sqrt(max(0, R * R - y * y)) * out, y] })
-    return lathe([[0, y0], ...edge, [0, y1]], skin)
-  })
-  const around = (n: number, make: (a: number) => Object3D) => Array.from({ length: n }, (_, i) => { const o = make((i / n) * 2 * PI), g = group(o); g.rotation.y = (i / n) * 2 * PI; return g })
-  // Cooling ribs on the caps, ports in the ivory layer, teeth on the middle disc, studs on the inside faces.
-  for (const [cap, s] of [[6, 1], [0, -1]]) slices[cap].add(...around(28, () => { const rib = at(box(0.2, 0.02, 0.016, bronze(), 0.006), 0.555, s * 0.575, 0); rib.rotation.z = -s * 0.8; return rib }), at(disc(0.2, 0.05, copper(), 0.015), 0, s * 0.765, 0), at(disc(0.09, 0.05, coal(), 0.015), 0, s * 0.785, 0))
-  slices[4].add(...around(12, () => at(box(0.05, 0.1, 0.17, coal(), 0.02), R * 0.965, 0.17, 0)), ...around(12, () => at(ball(0.017, orange()), R * 0.965 + 0.024, 0.17, 0.045)))
-  slices[2].add(...around(24, () => at(box(0.03, 0.17, 0.035, ivory(), 0.01), R * 0.972, -0.17, 0)))
-  slices[3].add(...around(48, () => at(box(0.04, 0.05, 0.03, copper(), 0.008), R * 1.07, 0, 0)))
-  slices.forEach((s, i) => { if (i < 6) s.add(...around(8, () => at(disc(0.03, 0.03, bronze(), 0.008, 24), 0.42, cuts[i + 1] * R, 0)), at(ring(0.2, 0.25, 0.02, copper(), 0.005), 0, cuts[i + 1] * R, 0)) })
-  const spine = rod(v(0, -1, 0), v(0, 1, 0), 0.055, steel())
-  const layers = [group(slices[6], slices[5]), group(slices[4]), group(slices[3]), group(slices[2]), group(slices[1], slices[0])]
-  ;[0.55, 0.18, 0, -0.18, -0.55].forEach((y, i) => label(layers[i], 0, y, 0.7))
-
-  const inner = group(ring(1.03, 1.09, 0.06, bronze())), middle = group(ring(1.28, 1.39, 0.05, coal()), ring(1.325, 1.345, 0.062, copper(), 0.004)), outer = group(ring(1.53, 1.6, 0.13, steel()), ring(1.6, 1.665, 0.07, coal()))
-  const beads = balls(0.032, pale(), 12)
-  const paths = Array.from({ length: 6 }, (_, i) => {
-    const a = i * PI / 3, c = curve(v(cos(a) * 0.82, 0, sin(a) * 0.82), v(cos(a + 0.1) * 0.9, 0.05, sin(a + 0.1) * 0.9), v(cos(a + 0.2) * 1.06, 0, sin(a + 0.2) * 1.06))
-    inner.add(tube(c, 0.013, copper(), 24), at(ball(i % 2 ? 0.055 : 0.075, i % 2 ? forest() : orange()), cos(a + 0.2) * 1.06, 0, sin(a + 0.2) * 1.06))
-    return c
-  })
-  inner.add(beads)
-  // Probes point at the core. They are the tests.
-  for (let i = 0; i < 8; i++) {
-    const a = i * PI / 4, probe = group(at(box(0.13, 0.1, 0.1, ivory(), 0.02), 1.335, 0, 0), rod(v(1.27, 0, 0), v(1.17, 0, 0), 0.017, steel()), at(ball(0.026, orange()), 1.17, 0, 0))
-    probe.rotation.y = a
-    middle.add(probe)
-  }
-  outer.add(...around(72, () => at(box(0.018, 0.012, 0.01, copper(), 0), 1.635, 0.038, 0)))
-  // Shield plates ride on the outer ring.
-  for (const a of [0.4, 0.4 + (2 * PI) / 3, 0.4 + (4 * PI) / 3]) { const plate = group(at(box(0.09, 0.26, 0.42, forest(), 0.035), 1.635, 0, 0), at(box(0.1, 0.04, 0.3, copper(), 0.015), 1.64, 0, 0)); plate.rotation.y = a; outer.add(plate) }
-  // Every ring has its own axle, set once. The ring turns inside it.
-  const rings = [inner, middle, outer], axles = rings.map((r) => group(r)), tilt = [[0.42, 0.25], [-0.62, 0.5], [0.95, -0.35]], drop = [0, -0.4, -0.82]
-  const root = group(spine, ...layers, ...axles), rise = [0.92, 0.5, 0, -0.48, -0.86]
-  const p = v(0, 0, 0)
-  return {
-    root, size: [1.72, 1.74], floor: -1.72, spin: 0.09, lasting: true, closed: { yaw: 0, pitch: 0.26 }, open: { yaw: 0, pitch: 0.36, zoom: 0.9 },
-    parts: [layers[0], layers[1], layers[3], layers[4], label(axles[1], -1.33, 0, 0.1), label(axles[2], 1.5, 0, 0.7)],
-    pose({ enter, open, t }) {
-      layers.forEach((l, i) => { const k = turn(enter, i, 8); l.scale.setScalar(max(k, 0.001)); l.position.y = rise[i] * open + (1 - k) * (2 - i) * 0.35 })
-      spine.scale.y = max(0.001, 2 * (0.3 + open * 0.95) * ease(enter * 2))
-      rings.forEach((r, i) => {
-        const k = turn(enter, i + 4, 8)
-        axles[i].rotation.set(tilt[i][0] * (1 - open), 0, tilt[i][1] * (1 - open) + (1 - k) * 0.9)
-        axles[i].position.y = drop[i] * open
-        r.rotation.y = t * [0.1, -0.07, 0.05][i]
-        axles[i].visible = k > 0.001
-        axles[i].scale.setScalar(1)
-        r.scale.setScalar(mix(0.7, 1, k) * (k > 0.001 ? 1 : 0.001))
-      })
-      for (let i = 0; i < 12; i++) { const s = wrap(t * 0.16 + i / 12 * 2.5), c = paths[i % 6]; beads.put(i, c.getPointAt(i < 6 ? s : 1 - s, p), sin(s * PI) * ease(enter * 4 - 3)) }
-    },
-  }
-}
+/* 1. Packetarium: see globe.ts. */
 
 /* 2. How I work: a small machine that is built, tested, broken at one part and improved. */
 function gear(r: number, teeth: number, hole: number) {
   const s = new Shape(), n = teeth * 4
   for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * PI, q = i % 4 === 0 || i % 4 === 3 ? r - 0.045 : r + 0.045; s[i ? 'lineTo' : 'moveTo'](cos(a) * q, sin(a) * q) }
   const h = new Shape(); h.absarc(0, 0, hole, 0, 2 * PI, true); s.holes.push(h)
+  // Material is cut out where it carries no load.
+  for (let i = 0; i < 5; i++) { const w = new Shape(), a = (i * 2 * PI) / 5, m = (r + hole) / 2; w.absarc(cos(a) * m, sin(a) * m, (r - hole) * 0.26, 0, 2 * PI, true); s.holes.push(w) }
   return s
 }
 const assembly: Build = () => {
   const half = () => { const s = new Shape(); s.absarc(0, 0, 0.62, -PI / 2, PI / 2, false); s.lineTo(0, -0.62); return s }
-  const base = group(box(2.5, 0.22, 1.7, coal(), 0.06)), feet = [[-1.05, -0.65], [1.05, -0.65], [-1.05, 0.65], [1.05, 0.65]].map(([x, z]) => at(disc(0.09, 0.07, bronze(), 0.015, 32), x, 0.13, z))
+  const base = group(box(2.5, 0.22, 1.7, coal(), 0.06)), feet = [[-1.05, -0.65], [1.05, -0.65], [-1.05, 0.65], [1.05, 0.65]].map(([x, z]) => at(bolt(0.09, 0.07), x, 0.13, z))
   base.add(...feet)
   const big = extrude(gear(0.62, 24, 0.2), 0.16, steel()), small = extrude(gear(0.31, 12, 0.08), 0.16, copper())
-  const column = group(disc(0.19, 0.74, ivory(), 0.02), at(disc(0.26, 0.08, bronze()), 0, -0.2, 0)), pin = disc(0.075, 0.42, steel(), 0.015, 32)
+  const column = group(disc(0.19, 0.74, ivory(), 0.02), at(ring(0.19, 0.27, 0.09, bronze()), 0, -0.2, 0), at(ring(0.27, 0.31, 0.05, gold()), 0, -0.24, 0)), pin = disc(0.075, 0.42, steel(), 0.015, 32)
   const left = extrude(half(), 0.18, clay()), right = extrude(half(), 0.18, clay())
   left.geometry.rotateY(PI)
   for (const [lid, a] of [[left, PI / 2], [right, -PI / 2]] as const) for (let i = 1; i < 6; i++) { const slot = at(box(0.17, 0.03, 0.035, coal(), 0.012), cos(a + i * PI / 6) * 0.24, 0.09, sin(a + i * PI / 6) * 0.24); slot.rotation.y = -(a + i * PI / 6); lid.add(slot) }
-  const band = group(ring(0.63, 0.74, 0.26, copper(), 0.03), ...[0.4, 1.97, 3.54, 5.11].map((a) => at(ball(0.045, coal()), cos(a) * 0.74, 0, sin(a) * 0.74))), bolts = [0.5, 2.64, 3.64, 5.78].map((a) => ({ a, o: disc(0.055, 0.12, steel(), 0.012, 24) }))
-  const press = group(at(disc(0.13, 0.7, coal()), 0, 0.42, 0), at(disc(0.2, 0.08, orange()), 0, 0.03, 0))
+  const band = group(ring(0.63, 0.74, 0.26, copper(), 0.03), ...[0.4, 1.97, 3.54, 5.11].map((a) => at(ball(0.045, coal()), cos(a) * 0.74, 0, sin(a) * 0.74))), bolts = [0.5, 2.64, 3.64, 5.78].map((a) => ({ a, o: bolt(0.058, 0.12) }))
+  const spring = coil(0.15, 0.022, 6, steel())
+  const press = group(at(disc(0.08, 0.7, steel()), 0, 0.42, 0), at(disc(0.22, 0.08, orange()), 0, 0.03, 0), at(disc(0.22, 0.07, coal()), 0, 0.78, 0), at(spring, 0, 0.07, 0))
   const lamps = [0, 1, 2].map((i) => at(ball(0.045, new MeshStandardMaterial({ color: '#3b4a44', emissive: '#F2351F', emissiveIntensity: 0, roughness: 0.5 })), 0.2 + i * 0.17, 0.12, 0.68))
   base.add(...lamps)
   const root = group(base, big, small, column, pin, left, right, band, press, ...bolts.map((b) => b.o))
@@ -111,6 +57,7 @@ const assembly: Build = () => {
       const down = clamp(step) * clamp(3 - step)
       press.visible = down > 0.001
       press.scale.setScalar(max(0.001, min(1, down * 3)))
+      spring.scale.y = 0.67 - test * 0.06 * (0.5 - 0.5 * sin(t * 5)) - broke * 0.2
       const tap = test * 0.05 * (0.5 + 0.5 * sin(t * 5))
       press.position.set(-0.28, mix(1.25, 0.33, min(1, down)) + tap - broke * 0.12, 0)
       band.visible = better > 0.001
@@ -166,30 +113,37 @@ const network: Build = (narrow) => {
 /* 4. Software: four levels, with a request running from the screen to the database and back. */
 const architecture: Build = () => {
   const slab = (m: Parameters<typeof box>[3]) => box(2.3, 0.1, 1.7, m, 0.045)
-  const card = (x: number, z: number, w: number, d: number, m: Parameters<typeof box>[3], h = 0.05) => at(box(w, h, d, m, 0.015), x, 0.05 + h / 2, z)
-  const front = group(slab(ivory()), card(0, -0.68, 2.1, 0.16, coal()), card(-0.72, 0.14, 0.62, 1.25, forest()), card(0.34, -0.14, 1.32, 0.66, pale()), card(0.0, 0.52, 0.62, 0.46, bronze()), card(0.7, 0.52, 0.6, 0.46, orange(), 0.08))
-  for (let i = 0; i < 3; i++) front.add(at(ball(0.03, [orange(), bronze(), ivory()][i]), -0.95 + i * 0.1, 0.1, -0.68))
-  const gate = group(ring(0.34, 0.44, 0.12, copper()), box(1.9, 0.06, 0.22, coal(), 0.02), box(0.22, 0.06, 1.3, coal(), 0.02), at(disc(0.24, 0.13, forest()), 0, 0, 0))
-  const service = (x: number, z: number, m: Parameters<typeof box>[3], h: number) => group(at(box(0.52, h, 0.52, m, 0.04), x, 0.05 + h / 2, z), at(box(0.3, 0.02, 0.3, copper(), 0.008), x, 0.06 + h, z))
-  const back = group(slab(coal()), service(-0.75, -0.4, ivory(), 0.3), service(-0.75, 0.4, clay(), 0.22), service(0, -0.4, forest(), 0.22), service(0, 0.4, ivory(), 0.22), service(0.75, -0.4, clay(), 0.3), service(0.75, 0.4, forest(), 0.3))
-  const drum = (x: number) => group(...[0, 1, 2].map((i) => at(disc(0.33, 0.13, i === 1 ? copper() : ivory(), 0.025), x, 0.12 + i * 0.15, 0)))
-  const store = group(slab(forest()), drum(-0.7), drum(0), drum(0.7))
+  // The screen shows a drawn page, not a real product.
+  const page = print(1100, 800, '#f3f0e0', (c) => {
+    const bar = (color: string, x: number, y: number, w: number, h: number) => { c.fillStyle = color; c.fillRect(x, y, w, h) }
+    bar('#14231e', 0, 0, 1100, 76); ['#F2351F', '#8b917c', '#E6E1C6'].forEach((k, i) => { c.fillStyle = k; c.beginPath(); c.arc(44 + i * 40, 38, 12, 0, 7); c.fill() }); bar('#2c4039', 200, 22, 620, 32)
+    bar('#0F4A3C', 0, 76, 300, 724); [0, 1, 2, 3, 4].forEach((i) => bar(i ? '#3d7563' : '#E6E1C6', 44, 130 + i * 62, 150 + ((i * 53) % 70), 20))
+    bar('#14302a', 350, 126, 420, 40); bar('#9aa396', 350, 190, 620, 16); bar('#9aa396', 350, 220, 520, 16); bar('#F2351F', 350, 270, 210, 62)
+    ;[0, 1, 2].forEach((i) => { bar('#E6E1C6', 350 + i * 236, 390, 212, 340); bar(['#1f6350', '#F2351F', '#8b917c'][i], 350 + i * 236, 390, 212, 170); bar('#14302a', 372 + i * 236, 590, 130, 18); bar('#9aa396', 372 + i * 236, 626, 160, 12); bar('#9aa396', 372 + i * 236, 650, 120, 12) })
+  }, 0.12)
+  const front = group(box(2.3, 0.09, 1.7, coal(), 0.04), at(sheet(2.18, 1.58, page), 0, 0.0465, 0))
+  const edgePins = many(new BoxGeometry(0.03, 0.02, 0.1), gold(), Array.from({ length: 24 }, (_, i) => v(-0.8 + i * 0.07, 0.035, 0.32)))
+  const gate = group(box(1.9, 0.05, 0.76, forest(), 0.012), edgePins, at(box(0.44, 0.07, 0.44, coal(), 0.015), 0, 0.06, -0.05), at(box(0.32, 0.03, 0.32, steel(), 0.01), 0, 0.105, -0.05), ...[-0.62, 0.62].flatMap((x) => [-0.18, 0.06].map((z) => at(box(0.34, 0.05, 0.16, coal(), 0.01), x, 0.05, z))), ...[[-0.88, -0.31], [0.88, -0.31], [-0.88, 0.31], [0.88, 0.31]].map(([x, z]) => at(bolt(0.03, 0.03), x, 0.04, z)))
+  const service = (x: number, z: number, m: Parameters<typeof box>[3], h: number) => group(at(box(0.54, h, 0.54, m, 0.03), x, 0.05 + h / 2, z), fins(0.4, 0.12, 0.42, steel(), x, 0.05 + h, z), ...[0, 1, 2].map((i) => at(box(0.07, 0.05, 0.012, coal(), 0), x - 0.12 + i * 0.12, 0.05 + h * 0.4, z + 0.272)))
+  const back = group(slab(coal()), service(-0.75, -0.4, ivory(), 0.24), service(-0.75, 0.4, clay(), 0.18), service(0, -0.4, forest(), 0.18), service(0, 0.4, ivory(), 0.18), service(0.75, -0.4, clay(), 0.24), service(0.75, 0.4, orange(), 0.24))
+  const drives = [-0.7, 0, 0.7].map((_, i) => drive(i * 2.3)), store = group(slab(forest()), ...drives.map((d, i) => at(d.g, (i - 1) * 0.7, 0.05, 0)))
   const levels = [front, gate, back, store], shut = [0.98, 0.52, 0.0, -0.82], wide = [1.46, 0.72, -0.16, -1.3]
   const posts = [[-1.02, -0.72], [1.02, -0.72], [-1.02, 0.72], [1.02, 0.72]], legs = posts.map(() => rod(v(0, 0, 0), v(0, 1, 0), 0.022, steel()))
   const beads = balls(0.05, orange(), 3), cables = [-0.7, 0, 0.7].map(() => rod(v(0, 0, 0), v(0, 1, 0), 0.016, copper()))
   const root = group(...levels, ...legs, ...cables, beads), a = v(0, 0, 0), b = v(0, 0, 0)
   return {
-    root, size: [1.75, 1.75], floor: -1.42, closed: { yaw: -0.62, pitch: 0.42 }, open: { yaw: -0.62, pitch: 0.3, zoom: 0.9 }, parts: levels,
+    root, size: [1.75, 1.75], floor: -1.42, closed: { yaw: -0.62, pitch: 0.42 }, open: { yaw: -0.62, pitch: 0.3, zoom: 0.9 }, parts: levels, lasting: true,
     pose({ enter, open, t }) {
       const y = levels.map((_, i) => mix(shut[i], wide[i], open))
       // Front, services, pathways, database: the order in which they join up.
       ;[0, 2, 1, 3].forEach((order, i) => { const k = turn(enter, order, 6); levels[i].position.y = y[i] + (1 - k) * (i < 2 ? 0.5 : -0.4); hide(levels[i], k) })
       const join = ease(enter * 4 - 3)
       legs.forEach((l, i) => { l.visible = join > 0; lay(l, a.set(posts[i][0], y[3], posts[i][1]), b.set(posts[i][0], mix(y[3], y[0], max(join, 0.001)), posts[i][1])) })
-      cables.forEach((c, i) => { c.visible = join > 0; const x = (i - 1) * 0.7; lay(c, a.set(x, y[3] + 0.4, 0), b.set(x, mix(y[3] + 0.4, y[2], max(join, 0.001)), 0)) })
+      cables.forEach((c, i) => { c.visible = join > 0; const x = (i - 1) * 0.7; lay(c, a.set(x, y[3] + 0.17, -0.15), b.set(x, mix(y[3] + 0.17, y[2], max(join, 0.001)), -0.15)) })
+      drives.forEach((d) => d.move(t))
       for (let i = 0; i < 3; i++) {
         const s = wrap(t * 0.14 + i / 3), down = s < 0.5 ? s * 2 : 2 - s * 2, x = (i - 1) * 0.7
-        beads.put(i, a.set(x * clamp(down * 3 - 1), mix(y[0], y[3] + 0.5, down), clamp(1 - down * 2) * 0.86 + 0.0), join * min(1, sin(s * PI) * 6))
+        beads.put(i, a.set(x * clamp(down * 3 - 1), mix(y[0], y[3] + 0.2, down), clamp(1 - down * 2) * 0.86 + 0.0), join * min(1, sin(s * PI) * 6))
       }
     },
   }
@@ -266,64 +220,6 @@ const brain = (narrow: boolean, [right, left, lower]: Anatomy): Model => {
   }
 }
 
-/* 6. Security: traffic is checked at a gate, and an inspection finds and repairs one weak point. */
-const security: Build = (narrow) => {
-  const outside = [0, 1, 2].map(() => group(at(disc(0.26, 0.07, coal()), 0, 0.035, 0), rod(v(0, 0.05, 0), v(0, 0.35, 0), 0.03, steel()), at(ball(0.17, bronze()), 0, 0.46, 0)))
-  outside.forEach((o, i) => at(o, -2.35, 0, (i - 1) * 0.95))
-  const wall = group()
-  for (let i = 0; i < 9; i++) if (i !== 4) wall.add(at(box(0.16, 0.72, 0.24, abs(i - 4) === 1 ? orange() : ivory(), 0.03), 0, 0.36, (i - 4) * 0.29))
-  wall.add(at(box(0.22, 0.09, 2.66, copper(), 0.03), 0, 0.77, 0))
-  at(wall, -1.15, 0, 0)
-  const hub = group(at(box(0.8, 0.2, 0.9, forest(), 0.05), 0, 0.16, 0), ...[0, 1, 2, 3, 4].map((i) => at(box(0.03, 0.07, 0.09, copper(), 0.01), -0.4, 0.16, -0.3 + i * 0.15)))
-  at(hub, 0.05, 0, 0)
-  const lamp = () => new MeshStandardMaterial({ color: '#4f8a78', roughness: 0.4 }), lamps: MeshStandardMaterial[] = []
-  const racks = [-0.82, 0, 0.82].map((z) => {
-    const g = group(at(box(0.62, 0.96, 0.56, ivory(), 0.04), 0, 0.48, 0))
-    for (let i = 0; i < 4; i++) { const m = lamp(); lamps.push(m); g.add(at(box(0.03, 0.14, 0.44, coal(), 0.012), -0.31, 0.2 + i * 0.2, 0), at(ball(0.026, m), -0.335, 0.2 + i * 0.2, 0.15)) }
-    return at(g, 1.75, 0, z)
-  })
-  // The boundary round the protected side.
-  const fence = group(...[[1.05, -1.36, 2.9, 0.05], [1.05, 1.36, 2.9, 0.05], [2.5, 0, 0.05, 2.77]].map(([x, z, w, d]) => at(box(w, 0.12, d, forest(), 0.02), x, 0.06, z)))
-  const servers = label(group(...racks), 1.6, 1.12, 0), sources = label(group(...outside), -2.35, 0.75, 0)
-  label(wall, 0, 0.95, 0); label(hub, 0, 0.35, 0)
-  const plate = at(box(2.94, 0.05, 2.7, new MeshStandardMaterial({ color: '#0a3329', roughness: 0.85 }), 0.02), 1.04, -0.03, 0)
-  const scan = ring(0.5, 0.545, 0.035, orange()), scanner = group(scan)
-  const inbound = [-1, 0, 1].map((i) => curve(v(-2.1, 0.12, i * 0.95), v(-1.6, 0.12, i * 0.4), v(-1.15, 0.12, 0), v(-0.4, 0.12, 0))), out = [-1, 0, 1].map((i) => curve(v(0.45, 0.12, 0), v(0.8, 0.12, i * 0.3), v(1.05, 0.12, i * 0.75), v(1.42, 0.12, i * 0.82)))
-  const pipes = group(...inbound.map((c) => tube(c, 0.018, bronze())), ...out.map((c) => tube(c, 0.022, copper())))
-  const beads = balls(0.055, pale(), 6), blocked = ball(0.07, orange())
-  const root = group(plate, fence, sources, wall, hub, servers, scanner, pipes, beads, blocked), p = v(0, 0, 0), sick = new Color('#F2351F'), well = new Color('#5fa088')
-  root.position.y = -0.3
-  if (narrow) root.scale.setScalar(0.68)
-  return {
-    root, size: narrow ? [1.75, 1.45] : [2.95, 1.35], floor: narrow ? -0.35 : -0.38, closed: { yaw: narrow ? 0.95 : 0.5, pitch: narrow ? 0.6 : 0.44 }, open: { yaw: narrow ? 0.85 : 0.36, pitch: 0.66, zoom: 0.94 },
-    parts: [sources, wall, hub, servers, scanner],
-    pose({ enter, open, t }) {
-      const come = (o: Object3D, i: number, y = -0.3) => { const k = turn(enter, i, 7); o.position.y = (1 - k) * y; hide(o, k); return k }
-      come(plate, 0); plate.position.y -= 0.03
-      sources.position.x = -0.28 * open; come(sources, 0)
-      come(hub, 1); come(servers, 2)
-      servers.position.x = 0.12 * open
-      come(fence, 4, 0.4)
-      come(wall, 3, 0.6)
-      hub.position.y += open * 0.45
-      const flow = ease(enter * 5 - 4)
-      pipes.visible = enter > 0.55
-      pipes.scale.setScalar(1)
-      pipes.children.forEach((c) => { const g = (c as Mesh).geometry; g.setDrawRange(0, floor(ease((enter - 0.55) / 0.4) * 60) * 60) })
-      for (let i = 0; i < 6; i++) { const s = wrap(t * 0.2 + i * 0.37); beads.put(i, (i < 3 ? inbound : out)[i % 3].getPointAt(s, p), flow * min(1, sin(s * PI) * 5)) }
-      // One unwanted visitor reaches the wall beside the gate and goes no further.
-      const b = wrap(t * 0.11)
-      blocked.position.set(mix(-2.1, -1.32, ease(b * 1.6)), 0.14, mix(0.95, 0.6, ease(b * 1.6)))
-      hide(blocked, flow * min(1, b * 12) * ease((1 - b) * 4))
-      // The inspection visits each server. The weak one shows red until it has been checked.
-      const s = clamp(t / 7), z = mix(-0.82, 0.82, ease(s * 1.15))
-      hide(scanner, flow)
-      scanner.position.set(1.75 + 0.12 * open, 0.1 + 0.98 * (0.5 + 0.5 * sin(t * 1.5)), z)
-      lamps.forEach((m, i) => m.color.copy(well).lerp(sick, i === 6 ? 1 - ease((s - 0.55) * 8) : 0))
-    },
-  }
-}
-
 /* 7. Data: 178 real wines. Two measurements mix the varieties, all thirteen separate them. */
 const data: Build = (narrow) => {
   const tone = [new Color('#F2351F'), new Color('#E6E1C6'), new Color('#1f6350')], H = narrow ? 1.25 : 1.35, W = narrow ? 1.35 : 1.7
@@ -383,7 +279,7 @@ const together: Build = () => {
   }
 }
 
-const models = { core, assembly, network, architecture, security, data, together }
+const models = { globe, clauses, patients, lock, meter, lens, assembly, network, architecture, security, data, together }
 export type ModelName = keyof typeof models | 'brain'
 
 export async function load(name: ModelName, narrow: boolean): Promise<Build> {

@@ -3,12 +3,12 @@ import type { Area } from './content'
 import type { Rhythm } from './rhythms'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
-import { About, Skills, Research, Experience, Writing, Contact } from './components/Sections'
+import { About, Skills, Research, Experience, Twist, Writing, Contact } from './components/Sections'
 import { Archive, Featured } from './components/Projects'
 import { GitHub } from './components/GitHub'
 
 // Sections without their own entry in the menu.
-const home: Record<string, string> = { 'all-projects': 'projects', security: 'tools', writing: 'projects' }
+const home: Record<string, string> = { 'all-projects': 'projects', security: 'tools', systems: 'tools', twist: 'tools', writing: 'projects' }
 
 export function App() {
   const [active, setActive] = useState('top')
@@ -32,15 +32,16 @@ export function App() {
 
   return (
     <>
-      <a className="skip" href="#about">Skip to content</a>
+      <a className="skip" href="#tools">Skip to content</a>
       <Nav active={active} />
       <main>
-        <Hero motion={motion} onRhythm={showRhythm} />
-        <About motion={motion} />
-        <Skills onSelect={setArea} motion={motion} />
-        <Featured published={published} />
-        <Research published={published} motion={motion} rhythm={rhythm} onRhythm={setRhythm} />
-        <Archive area={area} onSelect={setArea} published={published} />
+        <Hero motion={motion} />
+        <Skills onSelect={setArea} motion={motion} rhythm={rhythm} onRhythm={setRhythm} />
+        <Twist motion={motion} />
+        <About motion={motion} onRhythm={showRhythm} />
+        <Featured published={published} motion={motion} />
+        <Research published={published} />
+        <Archive area={area} onSelect={setArea} published={published} motion={motion} />
         <Writing />
         <Experience />
         <GitHub onData={setPublished} />

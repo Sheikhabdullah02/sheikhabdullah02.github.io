@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { areas, certificates, channels, education, experience, experiments, pillars, profile, projects, type Area, notes, websites } from '../content'
 import type { Rhythm } from '../rhythms'
+import { Terminal } from './Terminal'
 import { Pipeline } from './Diagrams'
 import { Model, type Motion } from './Model'
 import { inArea, Links, Visual } from './Projects'
@@ -20,7 +22,7 @@ function Channel({ name, title = true }: { name: string; title?: boolean }) {
   )
 }
 
-export function About({ motion }: { motion: Motion }) {
+export function About({ motion, onRhythm }: { motion: Motion; onRhythm: (r: Rhythm) => void }) {
   return (
     <section id="about">
       <div className="about">
@@ -35,8 +37,11 @@ export function About({ motion }: { motion: Motion }) {
         <div>
           <h2>How I work</h2>
           <p>I like working software more than slides about software. I build a first version quickly, then look for the input that breaks it.</p>
-          <p>That habit pays off. A heart disease model of mine scored 99.5%, until I found the same patients repeated in its test. Counted once, the honest score was 82%.</p>
           <p>I work across the whole system: models, databases, web apps, networks and circuits. I have also seen aircraft maintenance at PIA, where mistakes are expensive, and trained image models at CodeAlpha.</p>
+          <details className="console">
+            <summary>Explore this site by typing</summary>
+            <Terminal onRhythm={onRhythm} />
+          </details>
         </div>
       </div>
     </section>
@@ -76,50 +81,103 @@ const looks = {
   ),
 }
 
-export function Skills({ onSelect, motion }: { onSelect: (a: Area) => void; motion: Motion }) {
+const next = (text: string) => <p className="next">{text}</p>
+
+export function Skills({ onSelect, motion, rhythm, onRhythm }: { onSelect: (a: Area) => void; motion: Motion; rhythm: Rhythm; onRhythm: (r: Rhythm) => void }) {
+  const chapter = (n: number, name: string) => <h3><span className="number" aria-hidden="true">{n}</span>{name}</h3>
+  const shortcuts = (keys: Area[]) => <ul className="shortcuts">{keys.map((a) => <li key={a}><a href="#all-projects" onClick={() => onSelect(a)}>{areas[a].name}</a> <small>{inArea(a).length} projects</small></li>)}</ul>
   return (
     <>
-      <section id="tools">
-        <h2>What I do, and what I use</h2>
-        {pillars.map((pillar, i) => (
-          <article key={pillar.name} className="pillar">
-            {looks[pillar.model](motion)}
-            <div>
-              <h3><span className="number" aria-hidden="true">{i + 1}</span>{pillar.name}</h3>
-              <p>{pillar.text}</p>
-              {pillar.channels.map((c) => <Channel key={c} name={c} />)}
-              <ul className="shortcuts">{pillar.areas.map((a) => <li key={a}><a href="#all-projects" onClick={() => onSelect(a)}>{areas[a].name}</a> <small>{inArea(a).length} projects</small></li>)}</ul>
-            </div>
-          </article>
-        ))}
+      <section id="tools" className="green chapter">
+        <div className="opening">
+          <h2>Can a ripple tell two epilepsies apart?</h2>
+          <div>
+            {chapter(1, 'Brain signals')}
+            <p>I measured fast ripples in the sleep recordings of 30 patients. One group seemed to have more, but the difference could be chance. <a href="./work/ripplecortex/">Read the study</a></p>
+            <Channel name="Biomedical signal processing" title={false} />
+          </div>
+        </div>
+        <Model name="brain" shape={[2.25, 0.86]} motion={motion} pausable rhythm={rhythm} onRhythm={onRhythm}
+          label="A 3D anatomical model of a human brain with a headband of four sensors around it. Four signal lines run from it through a filter, which removes the fast noise, and end in small bars."
+          caption="A teaching model. The brain's shape comes from the Colin 27 reference brain. The headband, paths and signal are drawings, not recorded data."
+          inspect={['Look inside', 'Close and reset', '']}
+          parts={[
+            ['Cortex', 'The folded outer layer. EEG picks up the electrical activity of its cells. Drag the brain to turn it.'],
+            ['Cerebellum', 'The finely folded part at the back, which helps with balance and movement.'],
+            ['Brainstem', 'Joins the brain to the spinal cord.'],
+            ['Sensors', 'A Muse 2 headset reads four places: two on the forehead, two behind the ears.'],
+            ['Pathways', 'Many brain cells working together make a signal strong enough to measure. These paths are illustrative.'],
+            ['Raw signal', 'Four channels, full of noise from muscles and mains power.'],
+            ['Filter', 'Removes what is too fast or too slow to come from the rhythm.'],
+            ['Bands', 'The clean signal is measured in slow, middle and fast bands.'],
+          ]} />
+        {next('That study asked what a signal can prove. The next one asked who can get in.')}
       </section>
-      <section id="security" className="green">
+      <section id="security" className="surface chapter">
         <div>
-          <h2>Cybersecurity and networks</h2>
+          <h2>23,116 guesses. All blocked.</h2>
+          {chapter(2, 'Cybersecurity and networks')}
+          <p>I broke into two weak apps in a Kali Linux lab and repaired them. The repaired sign-in logged every guess it refused. <a href="./work/breachwright/">See the attack and the fix</a></p>
           <Channel name="Cybersecurity and networks" title={false} />
+          {shortcuts(['security', 'networks'])}
         </div>
         <Model name="security" shape={[1.75, 1.05]} motion={motion}
-          label="A 3D model of a network. Three outside computers reach a wall with one gate. Behind it, a switch connects three servers, and a ring inspects them one by one."
-          caption="Traffic has one way in. An inspection finds the weak server, shown in red, until it is repaired. An illustration, not a live system."
+          label="A 3D model of a network. Three laptops outside connect to a red firewall. Behind it, a switch feeds three racks of servers. A packet the firewall refuses bounces back."
+          caption="Traffic has one way in, and the firewall turns a bad packet away. An illustration, not a live system."
           inspect={['Inspect the network', 'Close', '']}
           parts={[
             ['Outside', 'Anyone can knock.'],
-            ['Gate', 'Rules decide what passes. One visitor is stopped here.'],
+            ['Firewall', 'Rules decide what passes. One packet is refused here.'],
             ['Switch', 'Keeps each group on its own part of the network.'],
             ['Servers', 'The part worth protecting, inside its own boundary.'],
             ['Inspection', 'Checks each server, because walls alone are not enough.'],
           ]} />
-        <p className="script">A result is only as good as its test.</p>
+        {next('A lock stops the attacks you planned for. New ones are harder.')}
+      </section>
+      <section id="systems" className="chapter">
+        {pillars.map((pillar, i) => (
+          <article key={pillar.name} className="pillar">
+            {looks[pillar.model](motion)}
+            <div>
+              <h2>{pillar.line}</h2>
+              {chapter(i + 3, pillar.name)}
+              <p>{pillar.text}</p>
+              {pillar.channels.map((c) => <Channel key={c} name={c} title={pillar.channels.length > 1} />)}
+              {shortcuts(pillar.areas)}
+            </div>
+            {pillar.next && next(pillar.next)}
+          </article>
+        ))}
+        <p className="script">Only 302 of them are different people.</p>
       </section>
     </>
   )
 }
 
+/** The turn in the story. Both numbers stay readable without motion or JavaScript. */
+export function Twist({ motion }: { motion: Motion }) {
+  const [folded, setFolded] = useState(false)
+  return (
+    <section id="twist" className="green" data-folded={folded}>
+      <div className="fall">
+        <h2>My heart disease model was almost perfect.</h2>
+        <p><strong>99.5%</strong> <span>on 1,025 records. Then I looked at who was in them.</span></p>
+        <p><strong>82.9%</strong> <span>is the best honest score. 723 records were copies, so the model had already seen the answers.</span></p>
+        <p className="go"><a href="./work/mirrorbeat/">Read how I found it</a></p>
+      </div>
+      <Model name="patients" shape={[1.35, 1.2]} motion={motion} reveal onOpen={setFolded}
+        label="A board with 98 small figures, one for about every ten records. 69 red ones are copies. They fold into 29 pale ones, the real patients, and disappear."
+        caption="Each figure stands for about ten records. The red ones repeat a patient."
+        inspect={['Remove the copies', 'Bring the copies back', 'Only real patients are left, each counted once.']} />
+    </section>
+  )
+}
+
 export function Writing() {
   return (
-    <section id="writing">
+    <section id="writing" className="green">
       <h2>Writing</h2>
-      <p className="lead">What a project taught me, with the code and the numbers, so you can check it yourself.</p>
+      <p className="lead">Lessons from my projects, with the code to check them.</p>
       <ul className="writing">
         {notes.map(([slug, title, text]) => <li key={slug}><a href={`./notes/${slug}/`}><h3>{title}</h3><span>{text}</span></a></li>)}
       </ul>
@@ -149,7 +207,7 @@ export function Experience() {
         <ol>
           {experience.slice(0, 3).map(role)}
           <li className="wide">
-            <details>
+            <details open>
               <summary>Earlier roles and internships</summary>
               <ol>{experience.slice(3).map(role)}</ol>
             </details>
@@ -177,32 +235,11 @@ export function Experience() {
   )
 }
 
-export function Research({ published, motion, rhythm, onRhythm }: { published: string[] | null; motion: Motion; rhythm: Rhythm; onRhythm: (r: Rhythm) => void }) {
+export function Research({ published }: { published: string[] | null }) {
   return (
     <section id="research" className="green">
-      <div className="opening">
-        <h2>Research and experiments</h2>
-        <div>
-          <h3>Biomedical signal processing</h3>
-          <Channel name="Biomedical signal processing" title={false} />
-        </div>
-      </div>
-      <Model name="brain" shape={[2.25, 0.86]} motion={motion} pausable rhythm={rhythm} onRhythm={onRhythm}
-        label="A 3D anatomical model of a human brain with a headband of four sensors around it. Four signal lines run from it through a filter, which removes the fast noise, and end in small bars."
-        caption="A teaching model. The brain's shape comes from the Colin 27 reference brain. The headband, paths and signal are drawings, not recorded data."
-        inspect={['Look inside', 'Close and reset', '']}
-        parts={[
-          ['Cortex', 'The folded outer layer. EEG picks up the electrical activity of its cells. Drag the brain to turn it.'],
-          ['Cerebellum', 'The finely folded part at the back, which helps with balance and movement.'],
-          ['Brainstem', 'Joins the brain to the spinal cord.'],
-          ['Sensors', 'A Muse 2 headset reads four places: two on the forehead, two behind the ears.'],
-          ['Pathways', 'Many brain cells working together make a signal strong enough to measure. These paths are illustrative.'],
-          ['Raw signal', 'Four channels, full of noise from muscles and mains power.'],
-          ['Filter', 'Removes what is too fast or too slow to come from the rhythm.'],
-          ['Bands', 'The clean signal is measured in slow, middle and fast bands.'],
-        ]} />
-      <h2 className="second">Two studies you can repeat</h2>
-      <p className="lead">Neither gave a clean win, and both say so. The code and results are public.</p>
+      <h2>Sometimes the honest answer is no.</h2>
+      <p className="lead">Two studies that ended without a clean win. The code and results are public, so you can repeat them.</p>
       <div className="papers">
         {projects.filter((p) => p.status === 'Research').map((p) => (
           <article key={p.title}>
@@ -216,11 +253,11 @@ export function Research({ published, motion, rhythm, onRhythm }: { published: s
         ))}
       </div>
       <h2 className="second">Three more, explained</h2>
-      <p className="lead">A study, an internship project and a prototype. Their code is not public, so I show the method and give no scores.</p>
+      <p className="lead">Their code is not public, so I show the method and give no scores.</p>
       <ul className="work experiments">
         {experiments.map((e) => (
           <li key={e.title}>
-            <details>
+            <details open>
               <summary><h3>{e.title}</h3><span>{e.problem}</span></summary>
               <div className="entry">
                 <div>
@@ -255,8 +292,8 @@ export function Contact({ motion }: { motion: Motion }) {
     <section id="contact" className="green">
       <div className="opening">
         <div>
-          <h2>Have something to build, test or protect?</h2>
-          <p className="lead">Tell me what it should do and what worries you about it. These are good places to start.</p>
+          <h2>What should we build?</h2>
+          <p className="lead">Tell me what it should do, and what worries you about it.</p>
           <a className="button primary" href={`mailto:${profile.email}`}>Email me</a>
         </div>
         <Model name="together" shape={[1.4, 1.6]} motion={motion} label="A small 3D model of five linked discs. The red one joins last." />

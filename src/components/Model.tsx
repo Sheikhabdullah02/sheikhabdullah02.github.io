@@ -8,7 +8,7 @@ const media = (query: string) => {
   return () => useSyncExternalStore(watch, () => matchMedia(query).matches, () => false)
 }
 export const useCalm = media('(prefers-reduced-motion: reduce)')
-const useNarrow = media('(max-width: 760px)')
+export const useNarrow = media('(max-width: 760px)')
 
 export type Motion = { paused: boolean; onPause: (paused: boolean) => void }
 type Part = [name: string, text: string]
@@ -28,9 +28,19 @@ type Props = {
   rhythm?: Rhythm
   onRhythm?: (r: Rhythm) => void
   pausable?: boolean
+  /** Opens by itself once, when the visitor reaches it. */
+  reveal?: boolean
+  onOpen?: (open: boolean) => void
 }
 
-export function Model({ name, shape, label, caption, motion, parts, inspect, steps, rhythm, onRhythm, pausable }: Props) {
+// The 3D code is large, so it waits for the visitor's first move. Until then the page shows pictures and text.
+const signs = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'] as const
+export const awake = typeof window === 'undefined' ? null : new Promise<void>((go) => {
+  const start = () => { signs.forEach((n) => removeEventListener(n, start)); go() }
+  signs.forEach((n) => addEventListener(n, start, { passive: true }))
+})
+
+export function Model({ name, shape, label, caption, motion, parts, inspect, steps, rhythm, onRhythm, pausable, reveal, onOpen }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const marks = useRef<HTMLElement[]>([])
@@ -53,6 +63,8 @@ export function Model({ name, shape, label, caption, motion, parts, inspect, ste
     const near = new IntersectionObserver(async ([e]) => {
       if (!e.isIntersecting) return
       near.disconnect()
+      await awake
+      if (gone) return
       try {
         const [{ mount }, build] = await Promise.all([import('../studio/stage'), import('../studio/models').then(({ load }) => load(name, narrow))])
         if (gone) return
@@ -73,6 +85,18 @@ export function Model({ name, shape, label, caption, motion, parts, inspect, ste
   useEffect(() => { view.current?.set({ paused: motion.paused }) }, [motion.paused])
   useEffect(() => { if (rhythm) view.current?.set({ wave: rhythms[rhythm] }) }, [rhythm])
 
+  useEffect(() => { onOpen?.(open) }, [open, onOpen])
+  useEffect(() => {
+    if (!reveal || calm || state !== 'live') return
+    let wait = 0
+    const reached = new IntersectionObserver(([e]) => {
+      clearTimeout(wait)
+      if (e.isIntersecting) wait = window.setTimeout(() => { reached.disconnect(); setOpen(true) }, 2200)
+    }, { rootMargin: '-45% 0px' })
+    reached.observe(box.current!)
+    return () => { clearTimeout(wait); reached.disconnect() }
+  }, [reveal, calm, state])
+
   const go = (i: number) => { setStep(i); view.current?.set({ step: i }) }
   const point = (e: PointerEvent) => {
     const r = box.current!.getBoundingClientRect()
@@ -91,7 +115,7 @@ export function Model({ name, shape, label, caption, motion, parts, inspect, ste
   const size = narrow ? 'phone' : 'wide'
   return (
     <figure className={`model m-${name}`} onKeyDown={escape} style={{ '--shape': shape[0], '--shape-phone': shape[1] }}>
-      <div className="view" ref={box} data-live={live} onPointerDown={grab} onPointerMove={point} onPointerUp={release} onPointerCancel={release} onPointerLeave={leave}>
+      <div className="view" ref={box} data-live={live} data-state={picture ? 'still' : state} onPointerDown={grab} onPointerMove={point} onPointerUp={release} onPointerCancel={release} onPointerLeave={leave}>
         {still && <img src={`./models/${name}-${size}.webp`} alt="" loading="lazy" />}
         <canvas ref={canvas} role="img" aria-label={label} />
         {parts && <div className="marks" data-on={open && live} aria-hidden="true">{parts.map(([n], i) => <span key={n} ref={(e) => { if (e) marks.current[i] = e }}><i data-on={i === part}>{i + 1}</i></span>)}</div>}

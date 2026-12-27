@@ -1,5 +1,5 @@
 ---
-title: Why 99% became 82% when the attacks were new
+title: Why 99% became 82% on a harder test
 description: Five attack detectors look excellent on a random split. On the official test file, with new kinds of attack, the order changes.
 date: 2026-12-27
 repo: packetarium

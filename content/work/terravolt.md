@@ -1,17 +1,17 @@
 ---
-title: Terravolt, an energy meter and a watering system
-description: An ESP32 meter that shows power and cost, and an Arduino controller that waters dry soil. Both are tested with simulated sensors.
+title: IoT-based Smart Energy Meter System, with a watering system
+description: An ESP32 meter with a phone app that shows power and cost, and an Arduino controller that waters dry soil.
 date: 2026-12-27
 repo: terravolt
 area: matlab
-stack: C++, ESP32, Arduino Uno, ZMPT101B, SCT-013
+stack: C++, ESP32, Blynk, Arduino Uno, ZMPT101B, SCT-013
 ---
 
 ## Problem
 
 An electricity bill arrives too late to change anything. A plant watered on a fixed timer gets water whether it needs it or not. In both cases, a small device could measure first and act on the result.
 
-Terravolt contains two such devices. One is a meter that shows what electricity costs as it is used. The other is a watering system that runs only when the soil is dry.
+This project contains two such devices. One is an IoT-based Smart Energy Meter System, built under my supervision. It is a meter that shows what electricity costs as it is used, on its own display and in a phone app. The other is a watering system that runs only when the soil is dry.
 
 ## Objectives
 
@@ -29,7 +29,7 @@ Terravolt contains two such devices. One is a meter that shows what electricity 
 |---|---|---|
 | Board | ESP32 | Arduino Uno |
 | Sensors | ZMPT101B voltage, SCT-013 current | Soil moisture |
-| Output | 16x2 display and serial log | Relay and water pump |
+| Output | 16x2 display, phone app, load relay | Relay and water pump |
 
 The meter's arithmetic lives in its own file, `power.h`, with no Arduino code in it. A computer can therefore compile and test exactly the same calculation.
 
@@ -46,6 +46,8 @@ r.powerFactor = apparent > 0 ? r.watts / apparent : 0;
 ```
 
 The sensors sit at a resting voltage above zero. Subtracting the averages removes it. Power comes from multiplying each pair of samples, so a delay between voltage and current is counted properly. Energy is added up from the time that really passed between readings.
+
+**The phone app.** The meter connects to an app made with Blynk. It shows the readings, sends alerts and can switch a load off from a distance through a relay. The app is not part of the published code.
 
 **The watering system.** A higher reading means drier soil. The pump starts above 400 and stops below 350. Between the two limits it keeps doing what it was doing. It never runs for more than 60 seconds at a time. If the soil still reads dry after that, it rests for 10 minutes before trying again.
 
@@ -71,7 +73,7 @@ The watering code also compiles for the Arduino Uno and fills about a tenth of i
 
 ## Results
 
-The meter was built on a circuit board. In the photo its display reads 189.03 volts and 1.140 amps.
+The meter was built on a circuit board and used with its phone app. The readings, alerts and remote switch-off all worked. In the photo its display reads 189.03 volts and 1.140 amps.
 
 ![The energy meter on its circuit board, reading 189.03 volts and 1.140 amps](/projects/terravolt-photo.webp)
 
@@ -80,6 +82,7 @@ That photo proves the device runs. It does not prove the reading is right. In th
 ## Limits
 
 - **Mains voltage can kill.** The wiring must be done or checked by a qualified person.
+- The repository holds the meter's code only. The phone app, alerts and remote switch-off are not in it, so they cannot be checked there.
 - The meter has not been compared with a multimeter, so its numbers should not be trusted yet.
 - The photo and video show an earlier version of the code. The current meter code has not been compiled for the ESP32 or run on the board.
 - The watering code has not been tried on hardware.

@@ -21,6 +21,14 @@ function Calendar({ days, total }: Data) {
   )
 }
 
+const shades = ['#0F4A3C', '#F2351F', '#669080', '#14231e', '#9db59c', '#ff9282']
+const Ring = ({ languages }: { languages: Data['languages'] }) => (
+  <svg className="ring" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="78" stroke="var(--line)" />
+    {languages.map((l, i) => <circle key={l.name} cx="100" cy="100" r="78" pathLength="1" stroke={shades[i]} strokeDasharray={`${Math.max(l.share - 0.006, 0.004)} 1`} strokeDashoffset={-languages.slice(0, i).reduce((sum, x) => sum + x.share, 0)} />)}
+  </svg>
+)
+
 export function GitHub({ onData }: { onData: (published: string[]) => void }) {
   const [data, setData] = useState<Data | 'loading' | null>('loading')
 
@@ -35,7 +43,7 @@ export function GitHub({ onData }: { onData: (published: string[]) => void }) {
       .catch(() => setData(null)) // Offline or blocked: the text below points to the live profile.
   }, [onData])
 
-  if (data === 'loading') return <section id="github" className="waiting"><h2>On GitHub</h2><p className="lead" role="status">Loading my activity.</p></section>
+  if (data === 'loading') return <section id="github" className="waiting"><h2>On GitHub</h2><p className="lead" role="status">Loading my activity.</p><div className="skeleton" aria-hidden="true"><i /><i /><i /></div></section>
 
   return (
     <section id="github">
@@ -56,12 +64,15 @@ export function GitHub({ onData }: { onData: (published: string[]) => void }) {
           </div>
           {data.languages.length > 0 && <div>
             <h3>Languages in public code, without notebooks</h3>
+            <Ring languages={data.languages} />
             <ul className="languages">
-              {data.languages.map((l) => <li key={l.name}><span>{l.name}</span><span>{Math.round(l.share * 100) || '<1'}%</span><i style={{ width: `${l.share * 100}%` }} /></li>)}
+              {data.languages.map((l, i) => <li key={l.name}><i style={{ background: shades[i] }} /><span>{l.name}</span><span>{Math.round(l.share * 100) || '<1'}%</span></li>)}
+              <li><i style={{ background: 'var(--line)' }} /><span>Other</span><span>{Math.round((1 - data.languages.reduce((sum, l) => sum + l.share, 0)) * 100)}%</span></li>
             </ul>
           </div>}
         </div>
-        <div className="scroll-x" ref={(el) => el?.scrollTo(el.scrollWidth, 0)} tabIndex={0} role="group" aria-label="Contribution calendar, scrolls sideways on small screens"><Calendar {...data} /></div>
+        {/* A year with few active days says little, so it waits until there is something to see. */}
+        {data.days.filter((d) => d.count).length >= 20 && <div className="scroll-x" ref={(el) => el?.scrollTo(el.scrollWidth, 0)} tabIndex={0} role="group" aria-label="Contribution calendar, scrolls sideways on small screens"><Calendar {...data} /></div>}
         <p className="updated">{plural(data.total, 'contribution')} in the last year. Updated from GitHub on {data.updated}. <a href={profile.github}>Open my profile</a></p>
       </> : <>
         <p className="lead">Activity isn't available in this copy of the site. My profile has the live version.</p>

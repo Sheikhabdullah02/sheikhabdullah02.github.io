@@ -1,46 +1,13 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { profile } from '../content'
-import { createField, rhythms, type Field, type Rhythm } from '../field'
+import type { Rhythm } from '../rhythms'
+import { Model, type Motion } from './Model'
 import { Terminal } from './Terminal'
 
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-
-export function Hero() {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const field = useRef<Field>(null)
-  const drag = useRef({ x: 0, yaw: 0, on: false })
-  const [rhythm, setRhythm] = useState<Rhythm>('raw')
-  const [paused, setPaused] = useState(reducedMotion)
-  const [drawable, setDrawable] = useState(true)
-
-  useEffect(() => {
-    field.current = createField(canvas.current!, () => setPaused(true))
-    setDrawable(field.current !== null)
-    return () => field.current?.destroy()
-  }, [])
-  useEffect(() => { field.current?.set({ rhythm }) }, [rhythm])
-  useEffect(() => { field.current?.set({ paused }) }, [paused])
-
-  const choose = (r: Rhythm) => { setRhythm(r); if (!reducedMotion()) setPaused(false) }
-
-  const down = (e: PointerEvent<HTMLElement>) => {
-    drag.current = { ...drag.current, x: e.clientX, on: true }
-    e.currentTarget.setPointerCapture(e.pointerId)
-  }
-  const move = (e: PointerEvent) => {
-    const d = drag.current
-    if (!d.on) return
-    // Beyond about 0.5 radians the rows stop hiding each other correctly.
-    d.yaw = Math.max(-0.5, Math.min(0.5, d.yaw + (e.clientX - d.x) / 700))
-    d.x = e.clientX
-    field.current?.set({ yaw: d.yaw })
-  }
-  const up = () => { drag.current.on = false }
-
+export function Hero({ motion, onRhythm }: { motion: Motion; onRhythm: (r: Rhythm) => void }) {
   return (
     <section id="top" className="hero">
-      <h1><span>Building <b>Software.</b> </span><span>Developing <b>Intelligent Systems.</b> </span><span>Solving <b><span className="whole">Real-World</span> Problems.</b></span></h1>
       <div className="intro">
+        <h1><span>Building <b>Software.</b> </span><span>Developing <b>Intelligent Systems.</b> </span><span>Solving <b><span className="whole">Real-World</span> Problems.</b></span></h1>
         <p className="motto">I build it, then I try to break it.</p>
         <p>I'm {profile.name}, a software developer in Karachi working on AI and intelligent systems. I build software, experiment with AI, and test how both behave until I know where they fail and how to improve them.</p>
         <div className="actions">
@@ -51,18 +18,21 @@ export function Hero() {
         </div>
         <details className="console">
           <summary>Explore this site by typing</summary>
-          <Terminal onRhythm={choose} />
+          <Terminal onRhythm={onRhythm} />
         </details>
       </div>
-      <figure className="signal" hidden={!drawable}>
-        <canvas ref={canvas} role="img" aria-label="A drawing of an idea. Signal traces form a row of hills, and a small network reads points on them and joins them into one answer." onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
-        <figcaption>
-          <div className="rhythms" role="group" aria-label="Signal shape">
-            {(Object.keys(rhythms) as Rhythm[]).map((r) => <button key={r} aria-pressed={rhythm === r} onClick={() => choose(r)}>{r}</button>)}
-          </div>
-          <button onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
-        </figcaption>
-      </figure>
+      <Model name="core" shape={[1, 1.05]} motion={motion} pausable
+        label="A 3D model of a system: a ball made of layers, held inside three metal rings. Small probes on the middle ring point at the layers."
+        caption="A system, and the tests that surround it."
+        inspect={['Take it apart', 'Put it back', '']}
+        parts={[
+          ['Interface', 'What people see and use.'],
+          ['Software', 'The services that do the work.'],
+          ['Models', 'AI that has to show how it reached an answer.'],
+          ['Data', 'What everything above depends on.'],
+          ['Tests', 'Eight probes push on every layer until something gives.'],
+          ['Protection', 'Keeps out what should not get in.'],
+        ]} />
     </section>
   )
 }

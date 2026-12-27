@@ -1,6 +1,6 @@
 # Portfolio
 
-The website of Sheikh Abdullah, software developer working on AI and intelligent systems. One page in warm ivory, charcoal and terracotta, built with React, TypeScript, Vite and a hand-written canvas drawing.
+The website of Sheikh Abdullah, software developer working on AI and intelligent systems. One page in warm ivory, charcoal and terracotta, built with React, TypeScript, Vite and three.js. Each main section has its own 3D model that visitors can take apart.
 
 ## Run it
 
@@ -48,7 +48,13 @@ If the site moves to another address, update the links in `index.html`.
 | Path | Contents |
 |---|---|
 | `src/styles.css` | The whole design. Colours are the variables at the top. |
-| `src/field.ts` | The moving drawing in the hero |
+| `src/studio/models.ts` | The eight 3D models |
+| `src/studio/stage.ts` | Light, camera and motion shared by all models |
+| `src/studio/kit.ts` | Materials and basic shapes |
+| `src/studio/wines.ts` | The real wine data behind the data science model |
+| `src/studio/anatomy.ts` | Loads the brain. Its shape is the Colin 27 reference brain; the licence is in `public/models/BRAIN-LICENSE.txt`, which must stay. |
+| `scripts/brain.py` | Makes the brain file again from the original data |
+| `public/models/` | Still pictures shown with reduced motion or without 3D. Replace them when a model changes. |
 | `src/components/Diagrams.tsx` | Drawings that explain a method or a circuit |
 | `src/components/` | Page sections and the terminal |
 | `scripts/github-data.mjs` | Fetches GitHub activity at build time |

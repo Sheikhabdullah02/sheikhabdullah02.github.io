@@ -31,10 +31,10 @@ export const areas = {
 }
 export type Area = keyof typeof areas
 
-export const pillars: { name: string; text: string; detail: string; areas: Area[] }[] = [
-  { name: 'Intelligent Systems', text: 'I train models and build assistants, then test them on examples they have never seen. An assistant has to show where its answer came from.', detail: 'Machine learning, deep learning and computer vision. Now exploring language models that run on my own computer.', areas: ['ai', 'vision'] },
-  { name: 'Software & Systems Engineering', text: 'I build the whole thing, from the database to the screen, and the networks and devices under it.', detail: 'Web apps, automation, cloud and network design, connected sensors and simulation.', areas: ['apps', 'networks', 'matlab'] },
-  { name: 'Data & Applied Research', text: 'I start with a question, clean the data, and report the answer even when it is “no difference”.', detail: 'Data analytics, EEG signal processing, biomedical computing and cybersecurity.', areas: ['data', 'security'] },
+export const pillars: { name: string; text: string; model: 'network' | 'architecture' | 'data'; channels: string[]; areas: Area[] }[] = [
+  { name: 'Intelligent Systems', model: 'network', text: 'I train models and build assistants, then test them on examples they have never seen. An assistant has to show where its answer came from.', channels: ['AI and machine learning'], areas: ['ai', 'vision'] },
+  { name: 'Software & Systems Engineering', model: 'architecture', text: 'I build the whole thing, from the database to the screen, and the networks and devices under it.', channels: ['Software engineering', 'Tools and technologies'], areas: ['apps', 'networks', 'matlab'] },
+  { name: 'Data & Applied Research', model: 'data', text: 'I start with a question, clean the data, and report the answer even when it is “no difference”. That includes brain signals and security.', channels: ['Data science and analytics'], areas: ['data', 'security'] },
 ]
 
 /** `does` is practical experience, `core` the main technologies, `used` the familiar ones. */

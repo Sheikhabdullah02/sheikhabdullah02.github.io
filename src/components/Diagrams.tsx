@@ -115,15 +115,3 @@ export function Wiring() {
     </svg>
   )
 }
-
-/** The way I work, as a loop. */
-export function Loop() {
-  return (
-    <svg className="diagram loop" viewBox="0 0 340 250" role="img" aria-label="A loop with four steps: build, test, break, improve, then build again.">
-      <path className="ink" d="M112 48h84m-6-5 6 5-6 5M272 86v68m-5-6 5 6 5-6M232 196h-78m6-5-6 5 6 5" />
-      <path className="accent" d="M68 156V88m-5 6 5-6 5 6" />
-      {([['Build', 68, 48], ['Test', 238, 48], ['Break', 272, 196], ['Improve', 100, 196]] as const).map(([word, x, y]) =>
-        <text key={word} className={word === 'Break' ? 'step lit' : 'step'} x={x} y={y + 7} textAnchor="middle">{word}</text>)}
-    </svg>
-  )
-}

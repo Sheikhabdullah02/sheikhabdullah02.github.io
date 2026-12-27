@@ -32,7 +32,7 @@ export const channels = [
   { name: 'Project management', tools: ['Jira', 'Trello', 'MS Project'] },
 ] as { name: string; tools: string[] }[]
 
-export type Status = 'Completed' | 'In progress' | 'Research' | 'Prototype' | 'Private code'
+export type Status = 'Completed' | 'In progress' | 'Research' | 'Prototype'
 
 export type Project = {
   title: string
@@ -155,13 +155,6 @@ export const projects: Project[] = [
     summary: 'A shop prototype for streetwear inspired by Pakistani and South Asian craft. Customers pick a piece, then choose its colour, words, pattern and trim, and see the design before adding it to the cart.',
     stack: [],
     image: { src: './projects/streetwear.webp', width: 695, height: 763, alt: 'The customiser: a grey hoodie with a design label beside choices of colour, text, pattern, trim and size.', caption: 'Choosing a design in the customiser' },
-  },
-  {
-    title: 'Odoo KPI engine',
-    what: 'Business figures on schedule',
-    status: 'Private code',
-    summary: 'An Odoo 17 module that calculates sales, stock and invoicing KPIs on a schedule, works out which figures depend on others, and stores snapshots for a dashboard to read.',
-    stack: ['Python', 'PostgreSQL', 'JavaScript', 'Odoo'],
   },
 ]
 

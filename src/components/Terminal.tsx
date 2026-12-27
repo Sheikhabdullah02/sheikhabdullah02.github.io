@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { channels, path, profile, projects, sections } from '../content'
+import { areas, channels, profile, projects, sections } from '../content'
 import { rhythms, type Rhythm } from '../field'
 
 type Line = { input?: string; output: string }
@@ -31,11 +31,11 @@ export function Terminal({ rhythm, onRhythm }: { rhythm: Rhythm; onRhythm: (r: R
     } else if (command === 'help') {
       output = `Signal: ${Object.keys(rhythms).join(', ')}\nFacts: whoami, skills, work, clear\nGo to: ${sections.map((s) => s.id).join(', ')}`
     } else if (command === 'whoami') {
-      output = `${profile.name}. Interested in ${path.flatMap((p) => p.fields).join(', ')}.`
+      output = `${profile.name}, ${profile.title}. I work in: ${Object.values(areas).map((a) => a.name).join(', ')}.`
     } else if (command === 'skills') {
-      output = channels.filter((c) => c.tools.length).map((c) => `${c.name}: ${c.tools.join(', ')}`).join('\n')
+      output = channels.map((c) => `${c.name}: ${c.tools.join(', ')}`).join('\n')
     } else if (command === 'work') {
-      output = projects.map((p) => `${p.title} (${p.status.toLowerCase()})`).join('\n')
+      output = Object.entries(areas).map(([k, a]) => `${a.name}: ${projects.filter((p) => p.area === k).map((p) => p.title).join(', ')}`).join('\n')
     } else if (sections.some((s) => s.id === command)) {
       document.getElementById(command)?.scrollIntoView()
       output = `Going to ${command}.`

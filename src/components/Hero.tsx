@@ -28,7 +28,7 @@ export function Hero({ rhythm, onRhythm, paused, onPause, onTurn }: Props) {
         {profile.name.split(' ').map((word) => <span key={word} aria-hidden="true">{word}</span>)}
       </h1>
       <div className="intro">
-        <p>I build data and AI tools, and check whether their results hold up. Computer Systems Engineering student at UIT University, Karachi.</p>
+        <p>{profile.title} in Karachi, Pakistan. I build smart tools, defend systems, and check whether the results hold up.</p>
         <div className="actions">
           <a className="button primary" href="#projects">See projects</a>
           <a className="button" href={profile.github}>GitHub profile</a>

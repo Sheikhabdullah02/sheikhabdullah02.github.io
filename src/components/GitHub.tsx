@@ -44,12 +44,12 @@ export function GitHub({ onData }: { onData: (levels: number[], published: strin
         <Calendar {...data} />
         <div className="split">
           <div>
-            <h3>{data.repos.length ? 'Recent public repositories' : 'No public repositories yet'}</h3>
+            <h3>Recent public repositories</h3>
             <ul className="repos">
               {data.repos.map((r) => (
                 <li key={r.name}>
                   <a href={r.url}>{r.name}</a>
-                  <p>{r.description ?? 'No description yet.'}</p>
+                  {r.description && <p>{r.description}</p>}
                   <small>{[r.language, r.stars > 0 && plural(r.stars, 'star')].filter(Boolean).join(', ')}</small>
                 </li>
               ))}

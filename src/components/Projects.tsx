@@ -1,48 +1,37 @@
-import { more, profile, projects } from '../content'
-import { ProjectArt } from './ProjectArt'
+import { areas, profile, projects, type Area } from '../content'
 
-export function Projects({ selected, onSelect, published }: { selected: number; onSelect: (i: number) => void; published: string[] }) {
-  const link = (repo: string, text: string) => published.includes(repo) ? <a href={`${profile.github}/${repo}`}>{text}</a> : null
+const keys = Object.keys(areas) as Area[]
+export const inArea = (area: Area) => projects.filter((p) => p.area === area)
+
+export function Projects({ area, onSelect, published }: { area: Area; onSelect: (a: Area) => void; published: string[] }) {
   return (
     <section id="projects">
-      <h2>Project lab</h2>
-      <p className="lead">Things I built, with what they found and where they fall short.</p>
-      <div className="lab" style={{ '--count': projects.length } as React.CSSProperties}>
-        {projects.map((p, i) => (
-          <div key={p.title} className="project">
-            <h3>
-              <button aria-expanded={i === selected} aria-controls={`project-${i}`} onClick={() => onSelect(i)}>
-                <span>{p.title}</span><small>{p.what}</small>
-              </button>
-            </h3>
-            <div id={`project-${i}`} className="scope" hidden={i !== selected}>
-              {i === selected && <>
-                {p.image && <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} />}
-                {!p.image && <ProjectArt />}
-                <div className="scope-text">
-                  <p>{p.summary}</p>
-                  <dl>
-                    <div><dt>Status</dt><dd>{p.status}</dd></div>
-                    {p.stack.length > 0 && <div><dt>Built with</dt><dd>{p.stack.join(', ')}</dd></div>}
-                    {p.live && <div><dt>Try it</dt><dd><a href={p.live}>Open the prototype</a></dd></div>}
-                    <div><dt>Code</dt><dd>{(p.repo && link(p.repo, 'View repository')) || 'Not public yet'}</dd></div>
-                    <div><dt>Picture</dt><dd>{p.image?.caption ?? 'Illustration, not a screenshot'}</dd></div>
-                  </dl>
-                </div>
-              </>}
-            </div>
-          </div>
+      <h2>Projects</h2>
+      <p className="lead">{projects.length} things I built, with what they found and where they fall short. Choose an area.</p>
+      <div className="areas" role="group" aria-label="Project areas">
+        {keys.map((k) => (
+          <button key={k} aria-pressed={k === area} onClick={() => onSelect(k)}>{areas[k].name} <small>{inArea(k).length}</small></button>
         ))}
       </div>
-      <h3 className="more-title">More work</h3>
-      {more.map(({ area, repos }) => (
-        <div key={area}>
-          <h4>{area}</h4>
-          <ul className="more">
-            {repos.map(([repo, what]) => { const name = repo[0].toUpperCase() + repo.slice(1); return <li key={repo}><strong>{link(repo, name) ?? name}</strong><span>{what}</span></li> })}
-          </ul>
-        </div>
-      ))}
+      <p className="area-text" aria-live="polite">{areas[area].text}</p>
+      <ul className="work">
+        {inArea(area).map((p) => (
+          <li key={p.title}>
+            <figure>
+              {p.image && <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} data-screenshot={p.image.screenshot} loading="lazy" />}
+              {p.output && <pre tabIndex={0} aria-label={`Text from ${p.title}`}><b>{p.output.command}</b>{'\n'}{p.output.text}</pre>}
+              {p.image && <figcaption>{p.image.caption}</figcaption>}
+            </figure>
+            <div>
+              <h3>{p.title}<span>{p.what}</span></h3>
+              <p>{p.summary}</p>
+              <p className="stack">{p.stack.join(', ')}{p.status !== 'Completed' && ` (${p.status.toLowerCase()})`}</p>
+              {p.live && <a href={p.live}>Open {p.title}</a>}
+              {p.repo && published.includes(p.repo) && <a href={`${profile.github}/${p.repo}`} aria-label={`Code for ${p.title}`}>View the code</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

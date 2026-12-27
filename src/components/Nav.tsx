@@ -1,4 +1,4 @@
-import { sections } from '../content'
+import { profile, sections } from '../content'
 
 const close = () => document.getElementById('menu')?.hidePopover()
 
@@ -11,6 +11,7 @@ export function Nav({ active }: { active: string }) {
   return (
     <header className="nav">
       <a href="#top" className="home" aria-label="Sheikh Abdullah, back to top">Sheikh Abdullah</a>
+      <p className="role">{profile.title}</p>
       <nav className="nav-links" aria-label="Main"><Links active={active} /></nav>
       <button className="menu-button" popoverTarget="menu">Menu</button>
       <nav id="menu" popover="auto" aria-label="Menu">

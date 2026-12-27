@@ -1,22 +1,25 @@
 import { areas, channels, education, experience, pillars, profile, projects, type Area } from '../content'
-import { inArea, Links } from './Projects'
+import { Loop } from './Diagrams'
+import { inArea, Links, Visual } from './Projects'
 
 export function About({ onSelect }: { onSelect: (a: Area) => void }) {
   return (
-    <section id="about">
+    <section id="about" className="white">
       <div className="about">
-        <h2>I build it, then I try to break it.</h2>
         <div>
-          <p>My foundation is computer systems engineering, so I am comfortable from the circuit up to the screen: sensors and signals, networks, databases and the software that joins them.</p>
-          <p>I have seen engineering where mistakes are expensive, in aircraft maintenance at PIA, and trained image models as a data science intern at CodeAlpha. In between I build things, more than fifty so far.</p>
-          <p>I test them hard too. A model that scores 99% often has a mistake in its test, and I would rather find it myself. That is why the featured projects below state their limits.</p>
-          <p>Next, I want to do more AI engineering, applied machine learning and automation that people can rely on.</p>
+          <h2>How I work</h2>
+          <Loop />
+        </div>
+        <div>
+          <p>I like working software more than slides about software. I build a first version quickly, then look for the input that breaks it.</p>
+          <p>That habit pays off. A heart disease model of mine scored 99.5%, until I found the same patients repeated in its test. Counted once, the honest score was 82%.</p>
+          <p>I work across the whole system: models, databases, web apps, networks and circuits. I have also seen aircraft maintenance at PIA, where mistakes are expensive, and trained image models at CodeAlpha.</p>
         </div>
       </div>
       <ul className="pillars">
-        {pillars.map((pillar) => (
+        {pillars.map((pillar, i) => (
           <li key={pillar.name}>
-            <h3>{pillar.name}</h3>
+            <h3><span className="number" aria-hidden="true">{i + 1}</span>{pillar.name}</h3>
             <div>
               <p>{pillar.text}</p>
               <p>{pillar.detail}</p>
@@ -31,7 +34,7 @@ export function About({ onSelect }: { onSelect: (a: Area) => void }) {
 
 export function Skills() {
   return (
-    <section id="tools" className="alt">
+    <section id="tools" className="peach">
       <h2>What I do, and what I use</h2>
       <ul className="skills">
         {channels.map((c) => (
@@ -52,7 +55,7 @@ export function Skills() {
 
 export function Experience() {
   return (
-    <section id="experience" className="alt">
+    <section id="experience" className="white">
       <div className="career">
         <h2>Experience</h2>
         <ol>
@@ -79,12 +82,13 @@ export function Experience() {
 
 export function Research({ published }: { published: string[] | null }) {
   return (
-    <section id="research">
+    <section id="research" className="forest">
       <h2>Research, in the open</h2>
       <p className="lead">Neither study gave a clean win, and both say so. The code and results are public, so anyone can check them.</p>
       <div className="papers">
         {projects.filter((p) => p.status === 'Research').map((p) => (
           <article key={p.title}>
+            <Visual p={p} />
             <h3>{p.title}</h3>
             <p className="what">{p.what}</p>
             <p>{p.summary}</p>

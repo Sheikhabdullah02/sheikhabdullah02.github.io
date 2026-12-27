@@ -1,4 +1,5 @@
-// The signal in the hero: rows of traces in 3D, drawn back to front so near rows hide far ones.
+// The drawing in the hero: rows of signal traces in 3D, drawn back to front so near rows hide far ones,
+// with a small network above that reads them.
 // It plays for a few seconds, then rests until someone uses it. Scrolling turns it a little.
 // Every shape is generated in the browser. None of it is recorded brain data.
 export const rhythms = { raw: [1, 1], alpha: [0.75, 1.1], beta: [2.4, 0.6], noise: [3, 1.2], flat: [0.6, 0.05] } as const
@@ -7,7 +8,7 @@ export type Rhythm = keyof typeof rhythms
 const { sin, cos, exp, abs, max, min, floor } = Math
 const mix = (a: number, b: number, k: number) => a + (b - a) * k
 
-const PLAY_MS = 9000, SLOW_MS = 2500, SCROLL_TURN = 0.4
+const PLAY_MS = 9000, SLOW_MS = 2500, SCROLL_TURN = 0.4, GROUND = 0.56
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 export type Field = NonNullable<ReturnType<typeof createField>>
@@ -17,7 +18,7 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
   const ctx = canvas.getContext('2d')!
   if (!ctx) return null
   const colour = (name: string) => getComputedStyle(canvas).getPropertyValue(name)
-  const ivory = colour('--ivory'), bronze = colour('--bronze')
+  const ivory = colour('--ivory'), orange = colour('--tertiary'), ink = colour('--ink'), label = `12px ${colour('--mono')}`
   const state = { rhythm: 'raw' as Rhythm, yaw: 0, paused: false }
   const cur = { yaw: 0, freq: 1, amp: 0 }
   const pointer = { x: -999, y: -999 }
@@ -29,7 +30,43 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
     return e * cur.amp * abs(sin(u * 11 * f + r * 1.7 + t * 0.9) * 0.45 + sin(u * 27 * f - t * 1.3 + r * 4.1) * 0.32 + sin(u * 61 * f + t * 2 + r * 2.3) * 0.2)
   }
 
+  // The network above the hills: points on the signal, joined into features, then one answer.
+  function network(inputs: [number, number][], turn: number) {
+    const mid = w / 2 - sin(turn) * 60
+    const hidden = [0, 1, 2, 3].map((i): [number, number] => [mid + (i - 1.5) * w * 0.17, h * (i % 2 ? 0.27 : 0.23)])
+    const top: [number, number] = [mid - sin(turn) * 40, h * 0.07]
+    const edges = [...inputs.flatMap((a, i) => hidden.filter((_, j) => abs(i / 1.67 - j) < 1.5).map((b) => [a, b])), ...hidden.map((a) => [a, top])]
+    ctx.strokeStyle = ctx.fillStyle = orange
+    ctx.lineWidth = 1
+    edges.forEach(([a, b], i) => {
+      ctx.globalAlpha = 0.6
+      ctx.beginPath()
+      ctx.moveTo(...a)
+      ctx.lineTo(...b)
+      ctx.stroke()
+      ctx.globalAlpha = 1
+      if (i % 3) return
+      const k = (t * 0.5 + i * 0.13) % 1
+      dot(mix(a[0], b[0], k), mix(a[1], b[1], k), 2)
+    })
+    inputs.forEach(([x, y]) => dot(x, y, 4))
+    dot(...top, 8)
+    ctx.strokeStyle = ink
+    ctx.lineWidth = 1.5
+    hidden.forEach(([x, y]) => { ctx.fillStyle = ivory; dot(x, y, 5.5); ctx.stroke() })
+    ctx.fillStyle = ink
+    ctx.font = label
+    ctx.fillText('Answer', top[0] + 18, top[1] + 4)
+    ctx.fillText('Features', max(0, hidden[0][0] - 78), hidden[0][1] - 12)
+  }
+  function dot(x: number, y: number, r: number) {
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 7)
+    ctx.fill()
+  }
+
   function draw() {
+    const inputs: [number, number][] = [], reads = floor(rows * 0.45)
     ctx.clearRect(0, 0, w, h)
     const f = max(w * 0.62, 420), yaw = cur.yaw + (calm.matches ? 0 : min(1, scrollY / innerHeight) * SCROLL_TURN), sinY = sin(yaw), cosY = cos(yaw), lift = min(1, h / (f * 0.62))
     ctx.lineJoin = 'round'
@@ -44,16 +81,17 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
         const X = ((c / cols) * 2 - 1) * span
         const z = 3 + X * sinY + Z * cosY
         const sx = w / 2 + (f * (X * cosY - Z * sinY)) / z
-        const base = h * 0.3 + ((f * 0.62) / z - f * 0.13) * lift
+        const base = h * GROUND + ((f * 0.62) / z - f * 0.13) * lift
         const dx = (sx - pointer.x) / 90, dy = (base - pointer.y - 20) / 60
         const near = dx * dx + dy * dy
         const sy = base - (f * height(X / 2.6, r) * 0.55 * lift) / z - (near < 6 ? 26 * exp(-near) : 0)
+        if (r === reads && c % floor(cols / 7) === 0 && c && inputs.length < 6) inputs.push([sx, sy])
         if (c) ctx.lineTo(sx, sy)
         else { ctx.moveTo(sx, sy); x0 = sx }
         x1 = sx
       }
       const accent = r % 6 === 3
-      ctx.strokeStyle = accent ? bronze : `rgba(37,37,37,${mix(0.18, 0.8, v)})`
+      ctx.strokeStyle = accent ? orange : `rgba(37,37,37,${mix(0.18, 0.8, v)})`
       ctx.lineWidth = accent ? 1.5 : mix(0.6, 1.1, v)
       ctx.stroke()
       ctx.lineTo(x1, h + 4)
@@ -62,6 +100,7 @@ export function createField(canvas: HTMLCanvasElement, onRest: () => void) {
       ctx.fillStyle = ivory
       ctx.fill()
     }
+    network(inputs, yaw)
   }
 
   function settle(k: number) {

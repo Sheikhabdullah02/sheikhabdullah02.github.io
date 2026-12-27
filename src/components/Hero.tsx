@@ -41,16 +41,21 @@ export function Hero() {
     <section id="top" className="hero">
       <h1><span>Building Software. </span><span>Developing Intelligent Systems. </span><span>Solving <span className="whole">Real-World</span> Problems.</span></h1>
       <div className="intro">
-        <p>I'm <strong>{profile.name}, a {profile.title}</strong> in Karachi, Pakistan. My work spans machine learning, computer vision, EEG signals, data science and secure systems. I like hard technical problems, and turning ideas into things that work.</p>
+        <p className="motto">I build it, then I try to break it.</p>
+        <p>I'm {profile.name}, a software developer in Karachi working on AI and intelligent systems. I build software, experiment with AI, and test how both behave until I know where they fail and how to improve them.</p>
         <div className="actions">
           <a className="button primary" href="#projects">View my projects</a>
           {profile.cv && <a className="button" href={profile.cv} download>Download CV</a>}
           <a className="button" href={profile.github}>GitHub profile</a>
           <a className="button" href={profile.linkedin}>LinkedIn</a>
         </div>
+        <details className="console">
+          <summary>Explore this site by typing</summary>
+          <Terminal onRhythm={choose} />
+        </details>
       </div>
       <figure className="signal" hidden={!drawable}>
-        <canvas ref={canvas} role="img" aria-label="Rows of moving signal traces, drawn like hills in ink with a few in bronze." onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+        <canvas ref={canvas} role="img" aria-label="A drawing of an idea. Signal traces form a row of hills, and a small network reads points on them and joins them into one answer." onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
         <figcaption>
           <div className="rhythms" role="group" aria-label="Signal shape">
             {(Object.keys(rhythms) as Rhythm[]).map((r) => <button key={r} aria-pressed={rhythm === r} onClick={() => choose(r)}>{r}</button>)}
@@ -58,10 +63,6 @@ export function Hero() {
           <button onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
         </figcaption>
       </figure>
-      <details className="console">
-        <summary>Explore this site by typing</summary>
-        <Terminal onRhythm={choose} />
-      </details>
     </section>
   )
 }

@@ -35,10 +35,10 @@ export function GitHub({ onData }: { onData: (published: string[]) => void }) {
       .catch(() => setData(null)) // Offline or blocked: the text below points to the live profile.
   }, [onData])
 
-  if (data === 'loading') return <section id="github" className="alt waiting"><h2>On GitHub</h2><p className="lead" role="status">Loading my activity.</p></section>
+  if (data === 'loading') return <section id="github" className="waiting"><h2>On GitHub</h2><p className="lead" role="status">Loading my activity.</p></section>
 
   return (
-    <section id="github" className="alt">
+    <section id="github">
       <h2>On GitHub</h2>
       {data ? <>
         <div className="split">

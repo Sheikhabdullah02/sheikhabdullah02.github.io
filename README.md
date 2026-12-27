@@ -1,6 +1,6 @@
 # Portfolio
 
-The website of Sheikh Abdullah, software engineer and AI/ML developer. One page in warm ivory, charcoal and bronze, built with React, TypeScript, Vite and a hand-written canvas drawing.
+The website of Sheikh Abdullah, software developer working on AI and intelligent systems. One page in warm ivory, charcoal and terracotta, built with React, TypeScript, Vite and a hand-written canvas drawing.
 
 ## Run it
 
@@ -48,6 +48,7 @@ If the site moves to another address, update the links in `index.html`.
 | Path | Contents |
 |---|---|
 | `src/styles.css` | The whole design. Colours are the variables at the top. |
-| `src/field.ts` | The signal drawing in the hero |
+| `src/field.ts` | The moving drawing in the hero |
+| `src/components/Diagrams.tsx` | Drawings that explain a method |
 | `src/components/` | Page sections and the terminal |
 | `scripts/github-data.mjs` | Fetches GitHub activity at build time |

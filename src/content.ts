@@ -1,7 +1,7 @@
 // Every fact on the site lives here. Empty links are not rendered.
 export const profile = {
   name: 'Sheikh Abdullah',
-  title: 'software engineer and AI/ML developer',
+  title: 'Software Developer | AI & Intelligent Systems',
   login: 'sheikhabdullah-dev',
   github: 'https://github.com/sheikhabdullah-dev',
   linkedin: 'https://www.linkedin.com/in/sheikh-abdullah-4587b1247',
@@ -55,13 +55,13 @@ export const experience: { name: string; role: string; kind: string; text: strin
   { kind: 'Website project', name: 'Academia Assistance', role: 'Website, live', text: 'A study support service, with learning guides, a contact form and a calculator that estimates the cost.', links: [{ text: 'Visit the website', href: 'https://academiaassistance.com/' }] },
 ]
 
-export const education = { name: 'Computer Systems Engineering', where: 'UIT University, Karachi', when: 'In progress' }
+export const education = { name: 'Computer Systems Engineering', where: 'UIT University, Karachi, Pakistan', when: 'In progress' }
 
 /** Work with no public code or results yet. Add a score here only when its report can be linked. */
-export const unpublished = [
-  { kind: 'Academic research', title: 'EEG-based dementia classification', text: 'Can a short EEG recording help separate people with dementia from people without it? I recorded with a Muse 2 headset, filtered the signal into frequency bands, compared SVM and KNN classifiers, and stored the data in a database.', limit: 'A research experiment, not a way to diagnose anyone.', stack: 'Python, SVM, KNN, Muse 2, SQL' },
-  { kind: 'Internship project', title: 'Rotten Food Detection', text: 'A convolutional neural network that looks at a photo of food and decides whether it is acceptable or spoiled. It starts from a network already trained on other images, so it needs fewer food photos.', limit: 'It judges a photo, not whether food is safe to eat.', stack: 'Python, PyTorch, CNN, transfer learning' },
-  { kind: 'Prototype', title: 'StudentHubAI', text: 'An experiment in running AI on my own computer instead of in the cloud. Python connects Qwen models, served by Ollama, to small automated tasks.', limit: 'A prototype, not a released product.', stack: 'Python, Ollama, Qwen' },
+export const unpublished: { concept: 'eeg' | 'food' | 'local'; kind: string; title: string; text: string; limit: string; stack: string }[] = [
+  { concept: 'eeg', kind: 'Academic research', title: 'EEG-based dementia classification', text: 'Can a short EEG recording help separate people with dementia from people without it? I recorded with a Muse 2 headset, filtered the signal into frequency bands, compared SVM and KNN classifiers, and stored the data in a database.', limit: 'A research experiment, not a way to diagnose anyone.', stack: 'Python, SVM, KNN, Muse 2, SQL' },
+  { concept: 'food', kind: 'Internship project', title: 'Rotten Food Detection', text: 'A convolutional neural network that looks at a photo of food and decides whether it is acceptable or spoiled. It starts from a network already trained on other images, so it needs fewer food photos.', limit: 'It judges a photo, not whether food is safe to eat.', stack: 'Python, PyTorch, CNN, transfer learning' },
+  { concept: 'local', kind: 'Prototype', title: 'StudentHubAI', text: 'An experiment in running AI on my own computer instead of in the cloud. Python connects Qwen models, served by Ollama, to small automated tasks.', limit: 'A prototype, not a released product.', stack: 'Python, Ollama, Qwen' },
 ]
 
 export type Status = 'Completed' | 'In progress' | 'Research' | 'Prototype'
@@ -472,6 +472,12 @@ export const projects: Project[] = [
     status: 'Completed',
     repo: 'terravolt',
     summary: 'A meter that shows what your electricity costs, and a watering system that runs only when the soil is dry. The meter is built and running, though it still needs calibrating. The watering system is tested in simulation.',
+    study: {
+      problem: 'An electricity bill arrives too late to change anything.',
+      approach: 'An ESP32 samples voltage and current for a full second, works out the true power, and shows the cost as it adds up.',
+      result: 'The meter is built and running. The photo shows it reading 189 volts and 1.14 amps.',
+      limit: 'It still needs calibrating against a multimeter, so those readings are not exact.',
+    },
     stack: ['C++', 'ESP32', 'Arduino'],
     image: { src: './projects/terravolt.webp', width: 1200, height: 705, alt: 'The energy meter on its circuit board. Its blue display reads 189.03 volts and 1.140 amps.' },
   },

@@ -1,14 +1,15 @@
+import { Concept } from './Diagrams'
 import { areas, profile, projects, unpublished, type Area, type Project } from '../content'
 
 const keys = Object.keys(areas) as Area[]
 export const inArea = (area: Area) => projects.filter((p) => p.area === area)
 
-// The order tells the story: AI, security, checking a result, a client website, then AI for security.
-const featured = ['Clausewright', 'Breachwright', 'Mirrorbeat', 'XTREME website', 'Packetarium'].map((t) => projects.find((p) => p.title === t)!)
+// The order tells the story: AI, security, checking a result, a client website, AI for security, then hardware.
+const featured = ['Clausewright', 'Breachwright', 'Mirrorbeat', 'XTREME website', 'Packetarium', 'Terravolt'].map((t) => projects.find((p) => p.title === t)!)
 
 type Published = string[] | null
 
-function Visual({ p }: { p: Project }) {
+export function Visual({ p }: { p: Project }) {
   return (
     <figure>
       {p.image && <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} data-screenshot={p.image.screenshot} loading="lazy" />}
@@ -31,7 +32,7 @@ export function Links({ p, published }: { p: Project; published: Published }) {
 export function Projects({ area, onSelect, published }: { area: Area; onSelect: (a: Area) => void; published: Published }) {
   return (
     <section id="projects">
-      <h2>Five projects, and what they proved</h2>
+      <h2>Six projects, and what they proved</h2>
       <div className="studies">
         {featured.map((p, i) => (
           <article key={p.title} className={p.output ? 'study dark' : 'study'}>
@@ -59,11 +60,14 @@ export function Projects({ area, onSelect, published }: { area: Area; onSelect: 
         <ul>
           {unpublished.map((u) => (
             <li key={u.title}>
-              <p className="kind">{u.kind}</p>
-              <h3>{u.title}</h3>
-              <p>{u.text}</p>
-              <p>{u.limit}</p>
-              <p className="stack">{u.stack}</p>
+              <Concept name={u.concept} />
+              <div>
+                <p className="kind">{u.kind}</p>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+                <p>{u.limit}</p>
+                <p className="stack">{u.stack}</p>
+              </div>
             </li>
           ))}
         </ul>

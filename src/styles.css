@@ -38,7 +38,7 @@ a { color: inherit; text-decoration: underline 1px var(--link); text-underline-o
 a:hover { text-decoration-color: currentColor; }
 button, input { font: inherit; color: inherit; background: none; border: 0; }
 button, summary { cursor: pointer; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 ::selection { background: var(--brand); color: var(--on-brand); }
 h1, h2, h3 { font-family: var(--head); text-wrap: balance; }
 h2 { max-width: 17ch; font-size: clamp(1.95rem, 1.35rem + 2vw, 3.25rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.045em; }

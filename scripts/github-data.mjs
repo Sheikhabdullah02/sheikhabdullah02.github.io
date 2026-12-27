@@ -17,7 +17,9 @@ export function shape(user) {
   const calendar = user.contributionsCollection.contributionCalendar
   const sizes = {}
   for (const repo of user.repositories.nodes)
-    for (const { size, node } of repo.languages.edges) sizes[node.name] = (sizes[node.name] ?? 0) + size
+    for (const { size, node } of repo.languages.edges)
+      // A notebook's size is mostly its saved charts, so it would drown out the real code.
+      if (node.name !== 'Jupyter Notebook') sizes[node.name] = (sizes[node.name] ?? 0) + size
   const bytes = Object.values(sizes).reduce((a, b) => a + b, 0)
   return {
     updated: new Date().toISOString().slice(0, 10),
@@ -28,7 +30,7 @@ export function shape(user) {
       week.contributionDays.map((d) => ({ week: w, day: d.weekday, date: d.date, count: d.contributionCount, level: LEVELS.indexOf(d.contributionLevel) }))),
     languages: Object.entries(sizes).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, size]) => ({ name, share: size / bytes })),
     published: user.repositories.nodes.map((r) => r.name),
-    repos: user.repositories.nodes.filter((r) => r.name !== LOGIN).slice(0, 6)
+    repos: user.repositories.nodes.filter((r) => ![LOGIN, `${LOGIN.toLowerCase()}.github.io`].includes(r.name)).slice(0, 6)
       .map((r) => ({ name: r.name, description: r.description, url: r.url, stars: r.stargazerCount, language: r.languages.edges.toSorted((a, b) => b.size - a.size)[0]?.node.name ?? null })),
   }
 }

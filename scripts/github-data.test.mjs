@@ -9,10 +9,10 @@ const user = (nodes, counts) => ({
 })
 const repo = (name, ...langs) => ({ name, description: null, url: `https://github.com/x/${name}`, stargazerCount: 0, languages: { edges: langs.map(([n, size]) => ({ size, node: { name: n } })) } })
 
-test('shares add up, main language wins, profile repo is not listed', () => {
-  const d = shape(user([repo('a', ['CSS', 10], ['TypeScript', 60]), repo('Sheikhabdullah02', ['CSS', 30])], [0, 4]))
+test('shares add up, main language wins, profile, site and notebooks are left out', () => {
+  const d = shape(user([repo('a', ['CSS', 10], ['TypeScript', 60], ['Jupyter Notebook', 900]), repo('sheikhabdullah02.github.io'), repo('Sheikhabdullah02', ['CSS', 30])], [0, 4]))
   assert.deepEqual(d.languages, [{ name: 'TypeScript', share: 0.6 }, { name: 'CSS', share: 0.4 }])
-  assert.deepEqual(d.repos.map((r) => [r.name, r.language]), [['a', 'TypeScript']])
+  assert.deepEqual(d.repos.map((r) => [r.name, r.language]), [['a', 'Jupyter Notebook']])
   assert.deepEqual(d.days.map((x) => x.level), [0, 4])
 })
 

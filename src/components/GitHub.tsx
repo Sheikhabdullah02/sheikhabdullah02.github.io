@@ -56,7 +56,7 @@ export function GitHub({ onData }: { onData: (levels: number[], published: strin
             </ul>
           </div>
           {data.languages.length > 0 && <div>
-            <h3>Languages in public code</h3>
+            <h3>Languages in public code, without notebooks</h3>
             <ul className="languages">
               {data.languages.map((l) => <li key={l.name}><span>{l.name}</span><span>{Math.round(l.share * 100) || '<1'}%</span><i style={{ width: `${l.share * 100}%` }} /></li>)}
             </ul>

@@ -82,8 +82,9 @@ test('the brain opens, names its parts and closes again @chromium', async ({ pag
 
 for (const width of widths)
   test(`fits and looks the same at ${width} pixels @chromium`, async ({ browser }) => {
-    // Reduced motion shows still pictures, so two runs can be compared.
+    // Without the 3D room the still picture stays, so two runs can be compared.
     const page = await browser.newPage({ viewport: { width, height: width < 700 ? 800 : 900 }, reducedMotion: 'reduce' })
+    await page.route(/\/room-[^/]+\.js$/, (r) => r.abort())
     await page.goto('/')
     await expect(page.locator('.stage img')).toBeVisible()
     await page.evaluate(() => document.fonts.ready)

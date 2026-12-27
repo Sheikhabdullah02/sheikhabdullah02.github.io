@@ -20,7 +20,7 @@ export function Projects({ area, onSelect, published }: { area: Area; onSelect: 
             <figure>
               {p.image && <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} data-screenshot={p.image.screenshot} loading="lazy" />}
               {p.output && <pre tabIndex={0} aria-label={`Text from ${p.title}`}><b>{p.output.command}</b>{'\n'}{p.output.text}</pre>}
-              {p.image && <figcaption>{p.image.caption}</figcaption>}
+              {p.image?.caption && <figcaption>{p.image.caption}</figcaption>}
             </figure>
             <div>
               <h3>{p.title}<span>{p.what}</span></h3>

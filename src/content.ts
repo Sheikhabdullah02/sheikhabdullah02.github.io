@@ -58,7 +58,7 @@ export type Project = {
   /** A live version people can open. */
   live?: string
   /** A real figure or screenshot in public/. Every project has either this or output. */
-  image?: { src: string; alt: string; caption: string; width: number; height: number; screenshot?: boolean }
+  image?: { src: string; alt: string; caption?: string; width: number; height: number; screenshot?: boolean }
   /** What the program printed when it was run, shortened. */
   output?: { command: string; text: string }
 }
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     repo: 'glucosentinel',
     summary: 'Repairs messy patient measurements, then compares Random Forest with XGBoost on patients neither has seen. On 154 test patients, ROC AUC was 0.83 and 0.85. Built with AI assistance.',
     stack: ['Python', 'scikit-learn', 'XGBoost'],
-    image: { src: './projects/diabetes-precision-recall.webp', width: 859, height: 716, alt: 'Precision-recall curves. XGBoost has average precision 0.773 and Random Forest 0.696, against a baseline of 0.35.', caption: 'Precision against recall on the test patients' },
+    image: { src: './projects/diabetes-precision-recall.webp', width: 1200, height: 705, alt: 'Four scores for two models with their margins of error. XGBoost leads on ROC AUC, accuracy and F1.' },
   },
   {
     area: 'ai',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     repo: 'mirrorbeat',
     summary: 'A popular heart disease file makes a model look 99.5% accurate. The file repeats the same patients: only 302 of its 1,025 rows are different people. Count each patient once and the score drops to 82%.',
     stack: ['Python', 'scikit-learn'],
-    image: { src: './projects/mirrorbeat.webp', width: 1200, height: 630, alt: 'Bar chart of six models. Scores near 99% with repeated patients fall to between 73% and 83% when each patient is counted once.', caption: 'Scores with and without the repeats' },
+    image: { src: './projects/mirrorbeat.webp', width: 1200, height: 705, alt: 'Bar chart of six models. Scores near 99% with repeated patients fall to between 73% and 83% when each patient is counted once.' },
   },
   {
     area: 'ai',
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     repo: 'affectometer',
     summary: 'Tests two Llama 3 models on TV dialogue, Reddit comments and short texts in five languages. The best was right 62% of the time on dialogue, but never above 30% across languages. The bigger model was not always better.',
     stack: ['Python', 'Llama 3'],
-    image: { src: './projects/affectometer.webp', width: 1200, height: 587, alt: 'Bar chart of accuracy for four model setups on three sets of text. TV dialogue is highest at up to 62%.', caption: 'Accuracy by type of text' },
+    image: { src: './projects/affectometer.webp', width: 1200, height: 705, alt: 'Bar chart of accuracy for four model setups on three sets of text. TV dialogue is highest at up to 62%.' },
   },
   {
     area: 'ai',
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     repo: 'reelverdict',
     summary: 'Three models learned from 25,000 film reviews and were tested on 25,000 others. The simplest one won with 89.4%, ahead of two neural networks, and trained in 19 seconds.',
     stack: ['Python', 'TensorFlow', 'scikit-learn'],
-    image: { src: './projects/reelverdict.webp', width: 1200, height: 480, alt: 'Bar chart. Word weights with logistic regression 89.4%, CNN 87.7%, LSTM 84.7%.', caption: 'Reviews classified correctly' },
+    image: { src: './projects/reelverdict.webp', width: 1200, height: 705, alt: 'Bar chart. Word weights 89.4%, CNN 87.7%, LSTM 84.7%.' },
   },
   {
     area: 'ai',
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     repo: 'cardiokin',
     summary: 'Compares a patient with the 23 most similar ones on record. It was right for 87% of 60 patients it had never seen, and missed 6 of the 28 who were ill. A learning project, not a medical tool.',
     stack: ['Python', 'scikit-learn'],
-    image: { src: './projects/cardiokin.webp', width: 1200, height: 675, alt: 'Line chart. Accuracy on held-back patients peaks when 23 similar patients are compared.', caption: 'Choosing how many patients to compare' },
+    image: { src: './projects/cardiokin.webp', width: 1200, height: 705, alt: 'Line chart. Accuracy peaks when 23 similar patients are compared.' },
   },
   {
     area: 'ai',
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     repo: 'motorvouch',
     summary: 'Predicts whether a buyer would accept a car from six ratings, with 98.4% accuracy. An earlier version scored 74.4% because it put words like high and low in alphabetical order. Fixing that order fixed the model.',
     stack: ['Python', 'scikit-learn'],
-    image: { src: './projects/motorvouch.webp', width: 1050, height: 540, alt: 'Bar chart of what the model relies on. Safety and seats lead, doors matter least.', caption: 'What the model relies on' },
+    image: { src: './projects/motorvouch.webp', width: 1200, height: 705, alt: 'Bar chart of what the model relies on. Safety and seats lead, doors matter least.' },
   },
   {
     area: 'ai',
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     repo: 'marginalia',
     summary: 'Shows what each kernel really changes, on 178 wines from three growers. Using all 13 measurements helped far more than choosing a better kernel.',
     stack: ['Python', 'scikit-learn'],
-    image: { src: './projects/marginalia.webp', width: 1163, height: 1000, alt: 'Four maps of the same wines, each split into three regions by a different kernel.', caption: 'The same wines through four kernels' },
+    image: { src: './projects/marginalia.webp', width: 1200, height: 705, alt: 'Four maps of the same wines, each split into three regions by a different kernel.' },
   },
   {
     area: 'ai',
@@ -172,7 +172,7 @@ export const projects: Project[] = [
     repo: 'ionowarden',
     summary: 'Compares Random Forest with XGBoost on 351 radar signals bounced off the upper atmosphere. Each one wins on a different split of the data, so there is no clear winner.',
     stack: ['Python', 'XGBoost'],
-    image: { src: './projects/ionowarden.webp', width: 1200, height: 600, alt: 'Bar chart of three scores for both models on two splits of the data. All are close.', caption: 'Scores on two splits of the data' },
+    image: { src: './projects/ionowarden.webp', width: 1200, height: 705, alt: 'Bar chart of two models on two splits, between 88.6% and 93.3%.' },
   },
   {
     area: 'security',
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     repo: 'intruvane',
     summary: 'Tests whether Snort alerts improve a machine learning model on 91,830 network connections. They did not: the model alone scored best, and a careless mix raised false alarms from 3% to 64%.',
     stack: ['Python', 'XGBoost', 'Snort'],
-    image: { src: './projects/intruvane.webp', width: 1186, height: 1408, alt: 'Bar chart of the network measurements the model relies on most. Packet length and window size lead.', caption: 'What the model looks at' },
+    image: { src: './projects/intruvane.webp', width: 1200, height: 705, alt: 'Bar chart of five models. XGBoost is right 98.9% of the time, logistic regression 89.4%.' },
   },
   {
     area: 'security',
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     repo: 'packetarium',
     summary: 'Ten models on public network traffic. They score 99% on familiar attacks, so I tested five again on attacks they had never seen. The best fell to 82%, and the winner changed.',
     stack: ['Python', 'scikit-learn', 'TensorFlow'],
-    image: { src: './projects/packetarium.webp', width: 1200, height: 674, alt: 'Chart of five models. All drop on the official test, and the neural network keeps the most, at 82%.', caption: 'Familiar attacks against new ones' },
+    image: { src: './projects/packetarium.webp', width: 1200, height: 705, alt: 'Chart of five models. All drop on the official test, and the neural network keeps the most, at 82%.' },
   },
   {
     area: 'security',
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     repo: 'meshwright',
     summary: 'A connected home in Cisco Packet Tracer. Smoke sounds the siren and switches on the lamps, movement starts the webcam, and a phone controls everything through one gateway.',
     stack: ['Cisco Packet Tracer', 'IoT'],
-    image: { src: './projects/meshwright.webp', width: 913, height: 606, alt: 'Packet Tracer drawing of a smart home. Lamps, a siren, a webcam, a thermostat and other devices connect to one gateway.', caption: 'The smart home in Packet Tracer' },
+    image: { src: './projects/meshwright.webp', width: 1200, height: 705, alt: 'Packet Tracer drawing of a smart home. Lamps, a siren, a webcam, a thermostat and other devices connect to one gateway.' },
   },
   {
     area: 'networks',
@@ -262,7 +262,7 @@ export const projects: Project[] = [
     repo: 'meshwright',
     summary: 'Four departments with their own networks, joined by five switches and one router. Computers get addresses automatically, Sales cannot open a connection to Manager, and only IT can sign in to the equipment.',
     stack: ['Cisco Packet Tracer', 'VLANs', 'DHCP', 'Access lists', 'SSH'],
-    output: { command: 'router.txt', text: 'interface GigabitEthernet0/0.20\n description Sales\n encapsulation dot1Q 20\n ip address 172.16.20.1 255.255.255.0\n ip access-group SALES-IN in\n\nip access-list extended SALES-IN\n permit tcp 172.16.20.0 … established\n deny ip 172.16.20.0 0.0.0.255 172.16.10.0 0.0.0.255' },
+    image: { src: './projects/office-network.webp', width: 1200, height: 705, alt: 'Diagram of one router and a core switch joined to four department switches, each with three computers.' },
   },
   {
     area: 'networks',
@@ -272,7 +272,7 @@ export const projects: Project[] = [
     repo: 'meshwright',
     summary: 'Models a smoke alarm as separate parts that send each other messages. The fan starts above 80, the alarm above 120 and the lamp above 170.',
     stack: ['Cisco Packet Tracer', 'IoT'],
-    image: { src: './projects/smoke-alarm.webp', width: 1200, height: 454, alt: 'Four diagrams of the alarm at rising smoke levels. More devices switch on each time.', caption: 'The alarm at four smoke levels' },
+    image: { src: './projects/smoke-alarm.webp', width: 1200, height: 705, alt: 'Grid of fan, alarm and lamp at four smoke levels. One more device switches on at each step.' },
   },
   {
     area: 'networks',
@@ -282,7 +282,7 @@ export const projects: Project[] = [
     repo: 'nodeweaver',
     summary: 'Three Azure machines share one calculation and finish it 3.44 times faster on six processes. Each extra machine helped far more than a second process on the same one.',
     stack: ['Azure', 'C', 'MPI', 'Linux'],
-    image: { src: './projects/nodeweaver.webp', width: 1050, height: 616, alt: 'Line chart of measured speed against perfect speed, reaching 3.44 times on six processes.', caption: 'Measured speed against perfect speed' },
+    image: { src: './projects/nodeweaver.webp', width: 1200, height: 705, alt: 'Line chart of measured speed against perfect speed, reaching 3.44 times on six processes.' },
   },
   {
     area: 'vision',
@@ -292,7 +292,7 @@ export const projects: Project[] = [
     repo: 'numeralith',
     summary: 'A small neural network, trained from scratch, that reads digits cut from street photos. It gets 94.8% of 26,032 test photos right.',
     stack: ['Python', 'TensorFlow'],
-    image: { src: './projects/numeralith.webp', width: 1050, height: 960, alt: 'Grid showing how often each digit is read correctly, between 91% and 97%.', caption: 'How often each digit is read correctly' },
+    image: { src: './projects/numeralith.webp', width: 1200, height: 705, alt: 'Ten street photos of digits with the share read correctly, from 91% to 97%.' },
   },
   {
     area: 'vision',
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     repo: 'tiltscape',
     summary: 'Two identical networks learn to recognise outdoor scenes, and only one sees flipped and tilted photos. It got five more of 400 right, which could easily be chance.',
     stack: ['Python', 'TensorFlow'],
-    image: { src: './projects/tiltscape.webp', width: 947, height: 1000, alt: 'Nine versions of one street photo, each flipped or tilted differently.', caption: 'One photo, altered eight ways' },
+    image: { src: './projects/tiltscape.webp', width: 1200, height: 705, alt: 'Nine versions of one street photo, each flipped or tilted differently.' },
   },
   {
     area: 'vision',
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     repo: 'joulethrift',
     summary: 'Measures the electricity used to train six image models. One came within half a point of the largest model for less than a third of the energy.',
     stack: ['Python', 'PyTorch', 'CodeCarbon'],
-    image: { src: './projects/joulethrift.webp', width: 1200, height: 690, alt: 'Scatter chart of accuracy against energy. The largest model uses by far the most energy.', caption: 'Accuracy against training energy' },
+    image: { src: './projects/joulethrift.webp', width: 1200, height: 705, alt: 'Scatter chart of accuracy against energy. The largest model uses by far the most energy.' },
   },
   {
     area: 'vision',
@@ -332,7 +332,7 @@ export const projects: Project[] = [
     repo: 'ripplecortex',
     summary: 'Cleans sleep EEG from 30 patients in a public dataset, finds fast 80 to 250 Hz ripples and compares two types of epilepsy. Ripples looked more frequent in the focal group, but the difference was not statistically significant.',
     stack: ['MATLAB', 'EEGLAB'],
-    image: { src: './projects/eeg-ripple-map.webp', width: 1280, height: 640, alt: 'Two scalp maps of ripple rate. Focal epilepsy is warmer overall, strongest at the front left. Generalized epilepsy is cooler, with one peak in the centre.', caption: 'Ripple rate across the scalp. Focal on the left, generalized on the right' },
+    image: { src: './projects/eeg-ripple-map.webp', width: 1200, height: 705, alt: 'Two scalp maps of ripple rate. Focal epilepsy is warmer overall, strongest at the front left. Generalized epilepsy is cooler, with one peak in the centre.' },
   },
   {
     area: 'matlab',
@@ -342,7 +342,7 @@ export const projects: Project[] = [
     repo: 'crestfall',
     summary: 'A MATLAB model of a car leaving the ground at 120 km/h, used to choose its suspension. The chosen settings cut the highest pitch by 79% and soften the rear landing by 16%.',
     stack: ['MATLAB'],
-    image: { src: './projects/crestfall.webp', width: 1170, height: 806, alt: 'Two line charts over four seconds. With the chosen suspension the car pitches far less and its rear tyre lands with less force.', caption: 'Default and chosen suspension' },
+    image: { src: './projects/crestfall.webp', width: 1200, height: 705, alt: 'Pitch of the car over five seconds. The tuned car dips far less than before.' },
   },
   {
     area: 'matlab',
@@ -352,7 +352,7 @@ export const projects: Project[] = [
     repo: 'siftwave',
     summary: 'Designs digital filters in MATLAB, then runs the same filter in plain C. The two agree to under a billionth of a volt.',
     stack: ['MATLAB', 'C'],
-    image: { src: './projects/siftwave.webp', width: 1200, height: 573, alt: 'Line chart of how strongly each filter design blocks each frequency.', caption: 'What each filter lets through' },
+    image: { src: './projects/siftwave.webp', width: 1200, height: 705, alt: 'A noisy signal with the clean wave recovered through its middle.' },
   },
   {
     area: 'matlab',
@@ -362,7 +362,7 @@ export const projects: Project[] = [
     repo: 'crosstide',
     summary: 'Simulates two radios getting in each other\'s way. Faster signals break first, and moving one channel away fixes it.',
     stack: ['MATLAB'],
-    image: { src: './projects/crosstide.webp', width: 1200, height: 576, alt: 'Two plots of received signal points: scattered into clusters on the same channel, tight on the next one.', caption: 'Received signals on the same and the next channel' },
+    image: { src: './projects/crosstide.webp', width: 1200, height: 705, alt: 'Two plots of received signal points: scattered into clusters on the same channel, tight on the next one.' },
   },
   {
     area: 'matlab',
@@ -372,7 +372,7 @@ export const projects: Project[] = [
     repo: 'voltreserve',
     summary: 'Sizes batteries for an electric car, a solar home and backup power. With 6 kW of panels, a home using 24 kWh a day can cover 90% of it from its own solar.',
     stack: ['MATLAB'],
-    image: { src: './projects/voltreserve.webp', width: 1200, height: 516, alt: 'Two line charts over a day: solar and grid power, and battery charge.', caption: 'A solar home over one day' },
+    image: { src: './projects/voltreserve.webp', width: 1200, height: 705, alt: 'Battery charge and solar power of a home over one day.' },
   },
   {
     area: 'matlab',
@@ -382,7 +382,7 @@ export const projects: Project[] = [
     repo: 'resonaforge',
     summary: 'A 2.5 GHz antenna designed in Ansys HFSS and an oscillator in Multisim. The antenna resonates exactly where intended with 8.15 dBi of gain, but misses its bandwidth target.',
     stack: ['Ansys HFSS', 'Multisim'],
-    image: { src: './projects/resonaforge.webp', width: 1200, height: 867, alt: '3D model of a small orange patch antenna on a square base.', caption: 'The antenna model' },
+    image: { src: './projects/resonaforge.webp', width: 1200, height: 705, alt: '3D model of a small orange patch antenna on a square base.' },
   },
   {
     area: 'matlab',
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     repo: 'fulgurguard',
     summary: 'The first design short-circuited its own solar panels after a surge, because the arrester never switched off. With a realistic arrester and a bypass diode, they return to normal even after a 20,000 amp surge.',
     stack: ['MATLAB', 'Simulink'],
-    image: { src: './projects/fulgurguard.webp', width: 1200, height: 640, alt: 'Line chart after a 5 kA surge. The array spikes to about 600 V, then settles back near 190 V. The inverter side barely moves.', caption: 'Voltage after a 5,000 amp surge' },
+    image: { src: './projects/fulgurguard.webp', width: 1200, height: 705, alt: 'Line chart after a 5 kA surge. The array spikes to about 600 V, then settles back near 190 V. The inverter side barely moves.' },
   },
   {
     area: 'matlab',
@@ -422,7 +422,7 @@ export const projects: Project[] = [
     repo: 'strataforge',
     summary: 'Nine printed blocks were crushed to find which setting matters. The amount of plastic inside explains 94% of the difference. Printing faster cost almost no strength.',
     stack: ['Python', 'Statistics'],
-    image: { src: './projects/strataforge.webp', width: 1200, height: 504, alt: 'Three charts of strength against layer height, infill and speed. Only infill has a steep slope.', caption: 'Strength by print setting' },
+    image: { src: './projects/strataforge.webp', width: 1200, height: 705, alt: 'Three charts of strength against layer height, infill and speed. Only infill has a steep slope.' },
   },
   {
     area: 'data',
@@ -452,7 +452,7 @@ export const projects: Project[] = [
     repo: 'yarraledger',
     summary: 'Cleans 34,857 house sales and tests each finding before trusting it. Part of the 2017 price drop came from which homes were sold, not from falling prices.',
     stack: ['Python', 'pandas'],
-    image: { src: './projects/melbourne-price-by-type.webp', width: 698, height: 397, alt: 'Box plot of price by property type. Houses are highest, then townhouses, then units.', caption: 'Sale price by property type' },
+    image: { src: './projects/melbourne-price-by-type.webp', width: 1200, height: 705, alt: 'Bar chart of typical prices: house 1,015,000, townhouse 850,000, unit 580,000 dollars.' },
   },
   {
     area: 'data',
@@ -462,7 +462,7 @@ export const projects: Project[] = [
     repo: 'tariffquake',
     summary: 'An Excel workbook on the UK\'s biggest companies through the April 2025 tariff shock. The index rose 21% from its low, and the fear stayed in one month.',
     stack: ['Excel'],
-    image: { src: './projects/ftse100-closing-level.webp', width: 1280, height: 632, alt: 'Line chart of the index falling sharply in April 2025, then climbing to a high in August.', caption: 'Closing level, April to August 2025' },
+    image: { src: './projects/ftse100-closing-level.webp', width: 1200, height: 705, alt: 'Line chart of the index falling sharply in April 2025, then climbing to a high in August.' },
   },
   {
     area: 'data',
@@ -472,7 +472,7 @@ export const projects: Project[] = [
     repo: 'sextant',
     summary: 'Six famous datasets, each with one finding that a quick look gets wrong. The worst cut diamonds cost more than the best, until you compare stones of the same size.',
     stack: ['Python', 'pandas'],
-    image: { src: './projects/sextant.webp', width: 980, height: 602, alt: 'Bar chart of diamond prices by cut, for all sizes and for about one carat. The order reverses.', caption: 'Diamond prices by cut' },
+    image: { src: './projects/sextant.webp', width: 1200, height: 705, alt: 'Bar chart of diamond prices by cut, for all sizes and for about one carat. The order reverses.' },
   },
   {
     area: 'data',
@@ -482,7 +482,7 @@ export const projects: Project[] = [
     repo: 'hearthcount',
     summary: 'Turns a town census of 9,904 people into planning facts. Youth unemployment looks like 2.2%, but is 7.3% once students are left out.',
     stack: ['Python', 'pandas'],
-    image: { src: './projects/hearthcount.webp', width: 1120, height: 840, alt: 'Population pyramid of the town by age and sex.', caption: 'The town by age' },
+    image: { src: './projects/hearthcount.webp', width: 1200, height: 705, alt: 'Population pyramid of the town by age and sex.' },
   },
   {
     area: 'data',

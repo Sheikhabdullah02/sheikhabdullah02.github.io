@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { Wiring } from './Diagrams'
 import { areas, profile, projects, type Area, type Project } from '../content'
 
@@ -46,7 +47,17 @@ export const Study = ({ p }: { p: Project }) => (
   </dl>
 )
 
-const wide = () => matchMedia('(min-width: 761px)').matches
+// Folded in the built page, unfolded before the first paint where there is room.
+function Method({ p }: { p: Project }) {
+  const box = useRef<HTMLDetailsElement>(null)
+  useLayoutEffect(() => { box.current!.open = matchMedia('(min-width: 761px)').matches }, [])
+  return (
+    <details ref={box}>
+      <summary>Problem, method, tests and limits</summary>
+      <Study p={p} />
+    </details>
+  )
+}
 
 export function Featured({ published }: { published: Published }) {
   return (
@@ -63,10 +74,7 @@ export function Featured({ published }: { published: Published }) {
             <p className="stack">{p.stack.join(', ')}</p>
             <Links p={p} published={published} />
           </div>
-          <details open={wide()}>
-            <summary>Problem, method, tests and limits</summary>
-            <Study p={p} />
-          </details>
+          <Method p={p} />
         </article>
       ))}
     </section>
@@ -83,8 +91,9 @@ export function Archive({ area, onSelect, published }: { area: Area; onSelect: (
         ))}
       </div>
       <p className="area-text" aria-live="polite">{areas[area].text}</p>
-      <ul className="work">
-        {inArea(area).map((p) => (
+      {/* Every area is in the page, so search engines can read all projects. */}
+      {keys.map((k) => <ul key={k} className="work" hidden={k !== area}>
+        {inArea(k).map((p) => (
           <li key={p.title}>
             <details>
               <summary><h3>{p.title}</h3><span>{p.what}</span></summary>
@@ -100,7 +109,7 @@ export function Archive({ area, onSelect, published }: { area: Area; onSelect: (
             </details>
           </li>
         ))}
-      </ul>
+      </ul>)}
     </section>
   )
 }

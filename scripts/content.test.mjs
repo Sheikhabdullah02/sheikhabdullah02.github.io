@@ -1,0 +1,65 @@
+// Catches missing fields, missing pictures and broken metadata before a build is published.
+// The checks on the built page need `npm run build` first.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import { areas, profile, projects } from '../src/content.ts'
+
+test('every project is complete and its pictures exist', () => {
+  assert.equal(new Set(projects.map((p) => p.title)).size, projects.length, 'two projects share a title')
+  for (const p of projects) {
+    for (const key of ['title', 'what', 'summary', 'status']) assert.ok(p[key], `${p.title}: ${key} is missing`)
+    for (const key of ['problem', 'approach', 'tested', 'limit']) assert.ok(p.study[key], `${p.title}: study.${key} is missing`)
+    assert.ok(areas[p.area], `${p.title}: unknown area`)
+    assert.ok(p.stack.length, `${p.title}: stack is empty`)
+    assert.ok(p.image || p.output, `${p.title}: needs a picture or an output`)
+    if (p.image) assert.ok(p.image.alt.length > 15, `${p.title}: describe the picture`)
+    for (const src of [p.image?.src, p.image?.dark]) if (src) assert.ok(existsSync(`public/${src}`), `${p.title}: ${src} is missing`)
+    if (p.live) assert.equal(new URL(p.live).protocol, 'https:')
+    if (p.repo) assert.match(p.repo, /^[\w.-]+$/)
+  }
+  for (const url of [profile.github, profile.linkedin]) assert.equal(new URL(url).protocol, 'https:')
+  if (profile.cv) assert.ok(existsSync(`public/${profile.cv}`), 'the CV file is missing')
+})
+
+test('the built page can be read without JavaScript', () => {
+  const html = readFileSync('dist/index.html', 'utf8')
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!-- -->/g, '').replaceAll('&#x27;', "'").replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&gt;', '>').replaceAll('&lt;', '<')
+  assert.ok(text.includes('I build it, then I try to break it.'))
+  for (const p of projects) assert.ok(text.includes(p.summary), `${p.title} is not in the page`)
+  assert.equal(html.match(/<h1/g).length, 1)
+  assert.doesNotMatch(html, /noindex/)
+
+  const title = html.match(/<title>([^<]+)/)[1], description = html.match(/name="description" content="([^"]+)/)[1]
+  assert.ok(title.length <= 65, 'the title is too long for a search result')
+  assert.ok(description.length >= 70 && description.length <= 160, `the description has ${description.length} characters`)
+  assert.match(description, new RegExp(`\\b${projects.length} projects`), 'the description states the wrong number of projects')
+
+  const site = html.match(/rel="canonical" href="([^"]+)/)[1]
+  assert.ok(html.includes(`property="og:url" content="${site}"`))
+  assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${site}</loc>`))
+  assert.ok(readFileSync('dist/robots.txt', 'utf8').includes(`${site}sitemap.xml`))
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const ids = data.map((x) => x['@id'])
+  assert.deepEqual(data.map((x) => x['@type']), ['WebSite', 'ProfilePage', 'Person', 'ItemList'])
+  assert.ok(ids.includes(data[1].mainEntity['@id']))
+  assert.equal(data[3].itemListElement.length, projects.length)
+  for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `#${id} leads nowhere`)
+})
+
+// Compressed kilobytes. Raise a limit only for something visitors will notice.
+test('the page stays within its size budget', () => {
+  const size = (file) => gzipSync(readFileSync(file)).length / 1024
+  const built = (name) => { const f = readdirSync('dist/assets').find((x) => x.startsWith(name) && /\.(js|css)$/.test(x)); assert.ok(f, `${name} was not built`); return size(`dist/assets/${f}`) }
+  const js = readdirSync('dist/assets').find((x) => /^index-.*\.js$/.test(x)), css = readdirSync('dist/assets').find((x) => /^index-.*\.css$/.test(x))
+  for (const [what, kb, limit, least = 0] of [
+    ['page', size('dist/index.html'), 45, 20], ['first JavaScript', size(`dist/assets/${js}`), 110, 40], ['styles', size(`dist/assets/${css}`), 15, 4],
+    ['3D engine (loaded later)', built('stage'), 160], ['3D models (loaded later)', built('models'), 15],
+    ['brain, wide', size('public/models/brain-wide.bin'), 600], ['brain, phone', size('public/models/brain-phone.bin'), 300],
+  ]) {
+    console.log(`${what}: ${kb.toFixed(0)} kB of ${limit}`)
+    assert.ok(kb <= limit, `${what} is ${kb.toFixed(0)} kB, over ${limit}`)
+    assert.ok(kb >= least, `${what} is ${kb.toFixed(0)} kB, so something is missing from it`)
+  }
+})

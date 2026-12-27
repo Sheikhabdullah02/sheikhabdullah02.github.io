@@ -4,8 +4,8 @@ import type { ModelName } from '../studio/models'
 import type { View } from '../studio/stage'
 
 const media = (query: string) => {
-  const m = matchMedia(query)
-  return () => useSyncExternalStore((f) => { m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, () => m.matches)
+  const watch = (f: () => void) => { const m = matchMedia(query); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }
+  return () => useSyncExternalStore(watch, () => matchMedia(query).matches, () => false)
 }
 export const useCalm = media('(prefers-reduced-motion: reduce)')
 const useNarrow = media('(max-width: 760px)')
@@ -100,7 +100,7 @@ export function Model({ name, shape, label, caption, motion, parts, inspect, ste
         {steps && (
           <>
             <div className="chips" role="group" aria-label="Steps">{steps.map(([n], i) => <button key={n} aria-pressed={i === step} onClick={() => go(i)}>{n}</button>)}</div>
-            <p aria-live="polite">{steps[step][1]}</p>
+            <div className="texts" aria-live="polite">{steps.map(([n, text], i) => <p key={n} data-on={i === step}>{text}</p>)}</div>
           </>
         )}
         {onRhythm && <div className="chips" role="group" aria-label="Signal shape">{(Object.keys(rhythms) as Rhythm[]).map((r) => <button key={r} aria-pressed={rhythm === r} onClick={() => onRhythm(r)}>{r[0].toUpperCase() + r.slice(1)}</button>)}</div>}
@@ -110,14 +110,14 @@ export function Model({ name, shape, label, caption, motion, parts, inspect, ste
             {pausable && !calm && <button onClick={() => motion.onPause(!motion.paused)}>{motion.paused ? 'Play motion' : 'Pause motion'}</button>}
           </div>
         )}
-        {/* Both texts share one place, so opening the model never moves the page. */}
+        {/* All texts share one place, so opening the model or choosing a part never moves the page. */}
         {(caption || inspect) && (
           <div className="texts">
             <p data-on={!open}>{caption}</p>
             {inspect && (
               <div data-on={open} aria-live="polite">
                 {parts && <div className="chips" role="group" aria-label="Parts">{parts.map(([n], i) => <button key={n} aria-pressed={i === part} onClick={() => setPart(i)}><small>{i + 1}</small> {n}</button>)}</div>}
-                <p>{parts ? parts[part][1] : inspect[2]}</p>
+                {parts ? <div className="texts">{parts.map(([n, text], i) => <p key={n} data-on={open && i === part}>{text}</p>)}</div> : <p>{inspect[2]}</p>}
               </div>
             )}
           </div>

@@ -216,7 +216,7 @@ const brain = (narrow: boolean, [right, left, lower]: Anatomy): Model => {
   const filter = group(...[-0.72, 0.72].map((z) => at(box(0.07, 1.9, 0.07, coal(), 0.02), 0, 0, z * 0.4)), ...[0, 1, 2, 3, 4].map((i) => at(box(0.06, 0.05, 0.6, i % 4 ? copper() : coal(), 0.015), 0, 0.9 - i * 0.45, 0)))
   const bars = Array.from({ length: 4 }, () => group(...[0, 1, 2].map((j) => at(box(0.1, 0.1, 0.1, [ivory, orange, bronze][j](), 0.02), j * 0.15, 0, 0)))), results = group(...bars)
   filter.rotation.y = 0.75
-  label(sensors, -1.16, -0.16, -0.4); label(inside, -0.9, 0.42, 0.76); label(filter, 0, 1.05, 0); label(results, 0.15, 1.05, 0)
+  label(sensors, -1.16, -0.16, -0.4); label(inside, -0.9, 0.42, 0.76); label(filter, 0, narrow ? -1.2 : 1.05, 0); label(results, 0.15, 1.05, 0)
   const flow = group(...traces, filter, results), signal = group(), clean = group()
   const root = group(all, flow, signal, clean)
   const L = narrow ? 2.7 : 3.1, scale = narrow ? 0.8 : 1.12

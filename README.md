@@ -18,7 +18,10 @@ npm run dev
 |---|---|
 | `npm run build` | Checks types and builds the site into `dist/` |
 | `npm run preview` | Serves the built site |
-| `npm test` | Tests the GitHub data script |
+| `npm test` | Checks the content, the built page and its size (build first) |
+| `npm run e2e` | Tests the site in real browsers |
+| `npm run links` | Opens every outside link |
+| `npm run check` | Lint, build and all tests |
 
 Without a token, the GitHub section shows a link to the live profile instead. To see real activity locally, set `GITHUB_TOKEN` to a token of your own before running a command. Never commit it.
 
@@ -39,7 +42,7 @@ Everything written on the site is in [`src/content.ts`](src/content.ts).
 2. In **Settings > Pages**, set **Source** to **GitHub Actions**.
 3. In **Actions**, run **Build and deploy** once.
 
-No secrets are needed. The site then rebuilds on each push and once a day, which refreshes the contribution calendar and `signal.svg`, the trace shown in the profile README. GitHub pauses scheduled runs after 60 days without a commit; press **Enable workflow** to restart them.
+No secrets are needed. The site then rebuilds on each push to `main` and once a day, which refreshes the contribution calendar and `signal.svg`, the trace shown in the profile README. GitHub pauses scheduled runs after 60 days without a commit; press **Enable workflow** to restart them.
 
 If the site moves to another address, update the links in `index.html`.
 
@@ -58,3 +61,7 @@ If the site moves to another address, update the links in `index.html`.
 | `src/components/Diagrams.tsx` | Drawings that explain a method or a circuit |
 | `src/components/` | Page sections and the terminal |
 | `scripts/github-data.mjs` | Fetches GitHub activity at build time |
+| `scripts/prerender.mjs` | Writes the text, structured data, security policy and sitemap into the built page |
+| `tests/` | Browser tests, and the pictures they compare against |
+
+How to keep the site healthy, undo a bad change or update packages: [MAINTENANCE.md](MAINTENANCE.md). Reporting a security problem: [SECURITY.md](SECURITY.md).

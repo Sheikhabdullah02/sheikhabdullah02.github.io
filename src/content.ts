@@ -12,13 +12,6 @@ export const profile = {
 /** Other sites open in a new tab, so the portfolio stays open. */
 export const newTab = (href: string) => href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
-/** What a recruiter looks for first. */
-export const facts = [
-  ['Now', 'Software Head, Xclusive Solutions'],
-  ['Degree', 'Computer Systems Engineering, UIT-NED, 2025'],
-  ['Based in', 'Karachi, Pakistan'],
-] as const
-
 export const sections = [
   { id: 'tools', label: 'Skills' },
   { id: 'about', label: 'About' },

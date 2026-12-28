@@ -62,7 +62,7 @@ test('the hero starts, shows a topic and closes it with the keyboard @chromium',
   }
   await page.keyboard.press('Escape')
   await expect(page.locator('.note')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Cloud', exact: true })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'CLOUD & DISTRIBUTED SYSTEMS' })).toBeFocused()
   expect(errors).toEqual([])
 })
 

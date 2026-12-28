@@ -30,7 +30,7 @@ test('every project can be read without JavaScript', async ({ browser }) => {
 test('the menu, project areas and project details work', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('navigation').first().getByRole('link', { name: 'Research' }).click()
-  await expect(page.locator('#research h2').first()).toBeInViewport()
+  await expect(page.locator('#research h2').first()).toBeInViewport({ timeout: 20_000 }) // A long smooth scroll, slow without a graphics chip.
   const area = page.getByRole('group', { name: 'Project areas' }).getByRole('button', { name: /Cybersecurity/ })
   await area.click()
   await expect(area).toHaveAttribute('aria-pressed', 'true')

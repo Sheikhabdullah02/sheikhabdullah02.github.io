@@ -8,8 +8,8 @@ type Room = Awaited<ReturnType<typeof import('../studio/room').room>>
 
 export function Hero({ motion }: { motion: Motion }) {
   const calm = useCalm(), narrow = useNarrow()
-  const [chosen, setChosen] = useState(-1), [live, setLive] = useState(false), [up, setUp] = useState(false)
-  const canvas = useRef<HTMLCanvasElement>(null), scene = useRef<Room>(null), from = useRef<HTMLButtonElement>(null)
+  const [chosen, setChosen] = useState(-1), [live, setLive] = useState(false), [up, setUp] = useState(false), [seen, setSeen] = useState(true)
+  const canvas = useRef<HTMLCanvasElement>(null), scene = useRef<Room>(null), frame = useRef<HTMLDivElement>(null), from = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     let gone = false
@@ -21,6 +21,11 @@ export function Hero({ motion }: { motion: Motion }) {
     return () => { gone = true; scene.current?.destroy(); scene.current = null; setLive(false) }
   }, [narrow, calm])
   useEffect(() => { awake!.then(() => setUp(true)) }, [])
+  useEffect(() => { // The cards rest once they are scrolled away.
+    const eye = new IntersectionObserver(([e]) => setSeen(e.isIntersecting))
+    eye.observe(frame.current!)
+    return () => eye.disconnect()
+  }, [])
   useEffect(() => { scene.current?.play(!motion.paused) }, [motion.paused, live])
 
   const item = items[chosen]
@@ -48,7 +53,7 @@ export function Hero({ motion }: { motion: Motion }) {
         {item && <div className="note"><h2>{item.title}</h2><p>{item.text}</p><a href={item.link} {...newTab(item.link)}>{item.go}</a><button aria-label="Close" onClick={close}>×</button></div>}
       </div>
       </div>
-      <div className="frame"><HeroCards items={items} chosen={chosen} moving={up && !calm && !motion.paused} onPick={pick} /></div>
+      <div className="frame" ref={frame}><HeroCards items={items} chosen={chosen} moving={up && seen && !calm && !motion.paused} onPick={pick} /></div>
     </section>
   )
 }

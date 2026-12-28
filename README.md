@@ -30,7 +30,7 @@ Without a working token, the GitHub section uses the data already on the live si
 Everything written on the site is in [`src/content.ts`](src/content.ts).
 
 - **Contact:** change `linkedin` or `email` in `profile`.
-- **CV:** replace `public/Sheikh_Abdullah_Resume.pdf`. This public copy leaves out the phone number.
+- **CV:** replace `public/Sheikh_Abdullah_Resume.pdf`.
 - **Experience, education and skills:** edit `experience`, `education` and `channels`.
 - **Featured projects:** give its `study` a `result`, then add its title to `featured` in `src/components/Projects.tsx`.
 - **Projects without public results:** these are in `experiments`. Add a score only when its report can be linked.

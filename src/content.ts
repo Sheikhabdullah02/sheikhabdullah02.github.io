@@ -15,7 +15,7 @@ export const newTab = (href: string) => href.startsWith('http') ? { target: '_bl
 /** What a recruiter looks for first. */
 export const facts = [
   ['Now', 'Software Head, Xclusive Solutions'],
-  ['Degree', 'Computer Systems Engineering, UIT University, 2025'],
+  ['Degree', 'Computer Systems Engineering, UIT-NED, 2025'],
   ['Based in', 'Karachi, Pakistan'],
 ] as const
 
@@ -74,7 +74,7 @@ export const websites: { name: string; text: string; links: Link[] }[] = [
   { name: 'Academia Assistance', text: 'A study support service, with learning guides, a contact form and a calculator that estimates the cost.', links: [{ text: 'Visit the website', href: 'https://academiaassistance.com/' }] },
 ]
 
-export const education = { name: 'Computer Systems Engineering', where: 'UIT University, Karachi, Pakistan', when: 'Completed July 2025' }
+export const education = { name: 'Computer Systems Engineering', where: 'UIT-NED, Karachi, Pakistan', when: 'Completed July 2025' }
 
 export const certificates = [
   'Introduction to Cloud Security, Simplilearn, 2025',

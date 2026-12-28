@@ -102,7 +102,7 @@ const scenes: Record<Area, [ModelName, string]> = {
 }
 
 // The strongest three in each subject get a picture. The rest open from a line.
-const best = new Set(['Socratide', 'Reelverdict', 'Affectometer', 'Wardencraft', 'Intruvane', 'Ironquill', 'Smart home', 'Office network', 'Nodeweaver', 'Numeralith', 'Joulethrift', 'Foldatlas', 'Ripplecortex', 'Crestfall', 'Fulgurguard', 'Exitlume', 'Yarraledger', 'Sextant', 'Weftmarket', 'Courtlore', 'Academia Assistance'])
+const best = new Set(['Portlantern', 'Junctura', 'Socratide', 'Reelverdict', 'Affectometer', 'Wardencraft', 'Intruvane', 'Ironquill', 'Smart home', 'Office network', 'Nodeweaver', 'Numeralith', 'Joulethrift', 'Foldatlas', 'Ripplecortex', 'Crestfall', 'Fulgurguard', 'Exitlume', 'Yarraledger', 'Sextant', 'Weftmarket', 'Courtlore', 'Academia Assistance'])
 
 const Words = ({ p, published }: { p: Project; published: Published }) => (
   <>

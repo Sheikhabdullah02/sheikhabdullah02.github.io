@@ -9,6 +9,9 @@ export const profile = {
   cv: './Sheikh_Abdullah_Resume.pdf',
 }
 
+/** Other sites open in a new tab, so the portfolio stays open. */
+export const newTab = (href: string) => href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+
 /** What a recruiter looks for first. */
 export const facts = [
   ['Now', 'Software Head, Xclusive Solutions'],

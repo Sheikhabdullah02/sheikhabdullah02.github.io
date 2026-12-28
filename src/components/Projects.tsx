@@ -1,7 +1,7 @@
 import { Wiring } from './Diagrams'
 import { Model, type Motion } from './Model'
 import type { ModelName } from '../studio/models'
-import { areas, caseStudies, profile, projects, type Area, type Project } from '../content'
+import { areas, caseStudies, newTab, profile, projects, type Area, type Project } from '../content'
 
 const keys = Object.keys(areas) as Area[]
 export const inArea = (area: Area) => projects.filter((p) => p.area === area)
@@ -48,8 +48,8 @@ export function Links({ p, published }: { p: Project; published: Published }) {
   return (
     <p className="go">
       {caseStudies[p.title] && <a href={`./work/${caseStudies[p.title]}/`} aria-label={`Read the case study: ${p.title}`}>Read the case study</a>}
-      {p.live && <a href={p.live}>Open {p.title}</a>}
-      {p.repo && (!published || published.includes(p.repo)) && <a href={`${profile.github}/${p.repo}${p.folder ? `/tree/main/${p.folder}` : ''}`} aria-label={`${text}: ${p.title}`}>{text}</a>}
+      {p.live && <a href={p.live} {...newTab(p.live)}>Open {p.title}</a>}
+      {p.repo && (!published || published.includes(p.repo)) && <a href={`${profile.github}/${p.repo}${p.folder ? `/tree/main/${p.folder}` : ''}`} aria-label={`${text}: ${p.title}`} {...newTab(profile.github)}>{text}</a>}
     </p>
   )
 }

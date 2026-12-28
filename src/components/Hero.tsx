@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { facts, profile } from '../content'
+import { facts, newTab, profile } from '../content'
 import { items } from '../hero-topics'
 import { awake, useCalm, useNarrow, type Motion } from './Model'
 
@@ -49,7 +49,7 @@ export function Hero({ motion }: { motion: Motion }) {
         </div>
       </div>
       <div className="note-place" aria-live="polite">
-        {item && <div className="note"><h2>{item.title}</h2><p>{item.text}</p><a href={item.link}>{item.go}</a><button aria-label="Close" onClick={close}>×</button></div>}
+        {item && <div className="note"><h2>{item.title}</h2><p>{item.text}</p><a href={item.link} {...newTab(item.link)}>{item.go}</a><button aria-label="Close" onClick={close}>×</button></div>}
       </div>
       <dl className="glance">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>

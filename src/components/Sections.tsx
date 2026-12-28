@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { areas, certificates, channels, education, experience, experiments, pillars, profile, projects, type Area, notes, websites } from '../content'
+import { areas, certificates, channels, education, experience, experiments, newTab, pillars, profile, projects, type Area, notes, websites } from '../content'
 import type { Rhythm } from '../rhythms'
 import { Terminal } from './Terminal'
 import { Pipeline } from './Diagrams'
@@ -220,7 +220,7 @@ export function Experience() {
               <div>
                 <h3>{w.name}</h3>
                 <p>{w.text}</p>
-                <p className="go">{w.links.map((l) => <a key={l.href} href={l.href} aria-label={`${l.text}: ${w.name}`}>{l.text}</a>)}</p>
+                <p className="go">{w.links.map((l) => <a key={l.href} href={l.href} {...newTab(l.href)} aria-label={`${l.text}: ${w.name}`}>{l.text}</a>)}</p>
               </div>
             </li>
           ))}
@@ -302,7 +302,7 @@ export function Contact({ motion }: { motion: Motion }) {
         {asks.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
       </ul>
       <ul className="links">
-        {links.map((l) => <li key={l.label}><a href={l.href}><span>{l.label}</span><strong>{l.text}</strong></a></li>)}
+        {links.map((l) => <li key={l.label}><a href={l.href} {...newTab(l.href)}><span>{l.label}</span><strong>{l.text}</strong></a></li>)}
       </ul>
       <footer>
         <p>The 3D models are drawn in your browser. None of them shows a recorded brain signal.</p>

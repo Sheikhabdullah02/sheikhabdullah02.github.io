@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { profile } from '../content'
+import { newTab, profile } from '../content'
 
 type Data = {
   updated: string; total: number; repoCount: number
@@ -55,7 +55,7 @@ export function GitHub({ onData }: { onData: (published: string[]) => void }) {
             <ul className="repos">
               {data.repos.map((r) => (
                 <li key={r.name}>
-                  <a href={r.url}>{r.name}</a>
+                  <a href={r.url} {...newTab(r.url)}>{r.name}</a>
                   {r.description && <p>{r.description}</p>}
                   <small>{[r.language, r.stars > 0 && plural(r.stars, 'star')].filter(Boolean).join(', ')}</small>
                 </li>
@@ -73,10 +73,10 @@ export function GitHub({ onData }: { onData: (published: string[]) => void }) {
         </div>
         {/* A year with few active days says little, so it waits until there is something to see. */}
         {data.days.filter((d) => d.count).length >= 20 && <div className="scroll-x" ref={(el) => el?.scrollTo(el.scrollWidth, 0)} tabIndex={0} role="group" aria-label="Contribution calendar, scrolls sideways on small screens"><Calendar {...data} /></div>}
-        <p className="updated">{plural(data.total, 'contribution')} in the last year. Updated from GitHub on {data.updated}. <a href={profile.github}>Open my profile</a></p>
+        <p className="updated">{plural(data.total, 'contribution')} in the last year. Updated from GitHub on {data.updated}. <a href={profile.github} {...newTab(profile.github)}>Open my profile</a></p>
       </> : <>
         <p className="lead">Activity isn't available in this copy of the site. My profile has the live version.</p>
-        <a className="button" href={profile.github}>Open my GitHub profile</a>
+        <a className="button" href={profile.github} {...newTab(profile.github)}>Open my GitHub profile</a>
       </>}
     </section>
   )

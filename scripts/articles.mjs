@@ -60,7 +60,7 @@ export function writeArticles({ site, profile, policy, css }) {
     <footer class="article-end green"><p>Next: <a href="${up}${a.kind}/${after.slug}/">${esc(after.title)}</a></p><p>${profile.name}, <a href="mailto:${profile.email}">${profile.email}</a></p></footer>
   </body>
 </html>
-`)
+`.replaceAll('<a href="http', '<a target="_blank" rel="noopener noreferrer" href="http'))
     a.url = url
   }
   return all.map((a) => ({ url: a.url, date: a.date }))

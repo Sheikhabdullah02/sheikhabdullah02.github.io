@@ -109,3 +109,12 @@ for (const width of [390, 1440])
       expect(errors).toEqual([])
     }
   })
+
+test('links to other sites open in a new tab', async ({ page }) => {
+  for (const path of ['/', '/work/clausewright/']) {
+    await page.goto(path)
+    const links = page.locator('a[href^="http"]')
+    await expect(links.first()).toBeAttached()
+    expect(await links.evaluateAll((all) => all.filter((a) => a.getAttribute('target') !== '_blank' || a.getAttribute('rel') !== 'noopener noreferrer').map((a) => a.outerHTML))).toEqual([])
+  }
+})

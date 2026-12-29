@@ -6,7 +6,7 @@ export const profile = {
   github: 'https://github.com/sheikhabdullah-dev',
   linkedin: 'https://www.linkedin.com/in/sheikh-abdullah-4587b1247',
   email: 'sheikhabdullah098760@gmail.com',
-  cv: './Sheikh_Abdullah_Resume.pdf',
+  cv: './Sheikh Abdullah Resume.pdf',,
 }
 
 /** Other sites open in a new tab, so the portfolio stays open. */
